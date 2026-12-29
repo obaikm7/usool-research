@@ -397,6 +397,8 @@ function renderFeesTab() {
     if (fees && fees.total_expense_ratio != null) {
         const terGrid = document.getElementById('ter-grid');
         terGrid.style.display = '';
+        const terNote = document.getElementById('ter-note');
+        if (terNote) terNote.style.display = '';
         const pa = fundData.peer_averages;
         const peerTer = pa && pa.total_expense_ratio != null ? (pa.total_expense_ratio * 100).toFixed(2) + '%' : null;
         terGrid.innerHTML =
@@ -425,7 +427,7 @@ function renderFeesTab() {
     // Actual expense table
     if (fees) {
         const currency = escapeHtml(fees.currency || fundData.profile.fund_currency || 'SAR');
-        const aum = fees.net_asset_value;
+        const aum = fees.average_net_assets || fees.net_asset_value;
         const rows = [
             { label: getLabel('management_fees') || 'Management Fees', value: fees.actual_management_fees },
             { label: getLabel('custody_fee') || 'Custody Fee', value: fees.actual_custody_fee },
@@ -443,7 +445,7 @@ function renderFeesTab() {
         }).join('');
 
         if (fees.actual_total_expenses != null) {
-            const totalPct = (aum && aum > 0) ? ((fees.actual_total_expenses / aum) * 100).toFixed(2) + '%' : '--';
+            const totalPct = fees.total_expense_ratio != null ? (fees.total_expense_ratio * 100).toFixed(2) + '%' : ((aum && aum > 0) ? ((fees.actual_total_expenses / aum) * 100).toFixed(2) + '%' : '--');
             html += `<tr class="total-row"><td>${getLabel('total_expenses') || 'Total Expenses'}</td><td>${fmtNum(fees.actual_total_expenses)} ${currency}</td><td>${totalPct}</td></tr>`;
         }
         document.getElementById('expense-table-body').innerHTML = html || '<tr><td colspan="3" style="text-align:center;">No expense data</td></tr>';

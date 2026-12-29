@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="../../demo.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../../assets/logo-icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Saudi Mutual Funds: 2025 Performance Review | Usool Research</title>
+    <meta name="description" content="Data-driven analysis ranking 212 Saudi mutual funds by full-year 2025 performance. Top and worst performers across equity, money market, and multi-asset categories.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="../../landing.css">
+    <style>
+        body { visibility: hidden; }
+        /* ── Article layout ───────────────────────────────────────── */
+        .article-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 140px 32px 80px;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeInUp 0.6s var(--ease-out) 0.1s forwards;
+        }
+
+        .article-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(10, 186, 181, 0.08);
+            border: 1px solid rgba(10, 186, 181, 0.2);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ur-teal-dark);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .article-tag .tag-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--ur-teal);
+        }
+
+        .article-date {
+            font-size: 13px;
+            color: var(--ur-text-secondary);
+            font-weight: 500;
+        }
+
+        .article-reading-time {
+            font-size: 13px;
+            color: var(--ur-text-secondary);
+            font-weight: 500;
+        }
+
+        .article-title {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 800;
+            color: var(--ur-green);
+            letter-spacing: -1.5px;
+            line-height: 1.12;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.6s var(--ease-out) 0.2s forwards;
+        }
+
+        .article-title .accent {
+            color: var(--ur-teal);
+        }
+
+        .article-subtitle {
+            font-size: clamp(15px, 1.8vw, 18px);
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.6s var(--ease-out) 0.3s forwards;
+        }
+
+        .article-divider {
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ur-green), var(--ur-teal));
+            border-radius: 2px;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.6s var(--ease-out) 0.35s forwards;
+        }
+
+        /* ── Content sections ─────────────────────────────────────── */
+        .article-section {
+            margin-bottom: 48px;
+        }
+
+        .article-section h2 {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            color: var(--ur-green);
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+        }
+
+        .article-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--ur-green);
+            margin-bottom: 12px;
+        }
+
+        .article-section p {
+            font-size: 15px;
+            color: var(--ur-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .article-section ul,
+        .article-section ol {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .article-section li {
+            font-size: 15px;
+            color: var(--ur-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .article-section li strong {
+            color: var(--ur-green);
+        }
+
+        .highlight-number {
+            font-weight: 800;
+            color: var(--ur-teal-dark);
+        }
+
+        /* ── Key stat cards ───────────────────────────────────────── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--ur-white);
+            border: 1px solid rgba(26, 77, 46, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(26, 77, 46, 0.06);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 4px;
+        }
+
+        .stat-value.positive {
+            color: var(--ur-teal-dark);
+        }
+
+        .stat-value.negative {
+            color: #d94f4f;
+        }
+
+        .stat-value.neutral {
+            color: var(--ur-green);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ur-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ── Data tables ──────────────────────────────────────────── */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid rgba(26, 77, 46, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .data-table thead th {
+            background: var(--ur-green);
+            color: #fff;
+            font-weight: 600;
+            padding: 14px 16px;
+            text-align: left;
+            white-space: nowrap;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        [data-lang="ar"] .data-table thead th {
+            text-align: right;
+        }
+
+        .data-table tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(26, 77, 46, 0.06);
+            white-space: nowrap;
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(10, 186, 181, 0.03);
+        }
+
+        .data-table .rank-cell {
+            font-weight: 700;
+            color: var(--ur-text-secondary);
+            text-align: center;
+            width: 40px;
+        }
+
+        .data-table .fund-name-cell {
+            font-weight: 600;
+            color: var(--ur-green);
+            min-width: 220px;
+            white-space: normal;
+        }
+
+        .data-table .category-cell {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ur-text-secondary);
+        }
+
+        .data-table .return-cell {
+            font-weight: 700;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .data-table .return-cell.positive {
+            color: var(--ur-teal-dark);
+        }
+
+        .data-table .return-cell.negative {
+            color: #d94f4f;
+        }
+
+        .data-table .nav-cell {
+            font-variant-numeric: tabular-nums;
+            color: var(--ur-text-secondary);
+            text-align: right;
+        }
+
+        /* Category summary table */
+        .cat-table .bar-cell {
+            width: 140px;
+        }
+
+        .cat-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-bar {
+            height: 8px;
+            border-radius: 4px;
+            min-width: 2px;
+            transition: width 0.6s var(--ease-out);
+        }
+
+        .cat-bar.positive {
+            background: var(--ur-teal);
+        }
+
+        .cat-bar.negative {
+            background: #d94f4f;
+        }
+
+        /* ── Methodology box ──────────────────────────────────────── */
+        .method-box {
+            background: rgba(10, 186, 181, 0.04);
+            border: 1px solid rgba(10, 186, 181, 0.12);
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+        }
+
+        .method-box p {
+            margin-bottom: 8px;
+        }
+
+        .method-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ── Peer comparison table extras ─────────────────────────── */
+        .data-table .peer-cell {
+            font-weight: 600;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-size: 13px;
+            color: var(--ur-text-secondary);
+        }
+
+        .data-table .peer-cell.outperform {
+            color: var(--ur-teal-dark);
+        }
+
+        .data-table .peer-cell.underperform {
+            color: #d94f4f;
+        }
+
+        .data-table .family-cell {
+            font-size: 13px;
+            color: var(--ur-text-secondary);
+            white-space: nowrap;
+        }
+
+        .data-table .aum-cell {
+            font-variant-numeric: tabular-nums;
+            color: var(--ur-text-secondary);
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .sub-header-row td {
+            background: rgba(26, 77, 46, 0.04);
+            font-weight: 700;
+            color: var(--ur-green) !important;
+            font-size: 13px !important;
+            letter-spacing: 0.5px;
+            padding-top: 16px !important;
+            padding-bottom: 10px !important;
+            border-bottom: 2px solid rgba(26, 77, 46, 0.1) !important;
+        }
+
+        .section-intro {
+            font-size: 15px;
+            color: var(--ur-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        /* ── Takeaway blocks ──────────────────────────────────────── */
+        .takeaway-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .takeaway-card {
+            background: var(--ur-white);
+            border: 1px solid rgba(26, 77, 46, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.3s var(--ease-out);
+        }
+
+        .takeaway-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .takeaway-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            background: rgba(10, 186, 181, 0.08);
+            color: var(--ur-teal-dark);
+        }
+
+        .takeaway-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ur-green);
+            margin-bottom: 8px;
+        }
+
+        .takeaway-card p {
+            font-size: 13.5px;
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ── Disclaimer ───────────────────────────────────────────── */
+        .disclaimer-box {
+            background: rgba(26, 77, 46, 0.03);
+            border: 1px solid rgba(26, 77, 46, 0.08);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-top: 48px;
+        }
+
+        .disclaimer-box p {
+            font-size: 12px;
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ── CTA Box ─────────────────────────────────────────────── */
+        .cta-box {
+            background: linear-gradient(135deg, rgba(26, 77, 46, 0.06) 0%, rgba(26, 77, 46, 0.02) 100%);
+            border: 1px solid rgba(26, 77, 46, 0.12);
+            border-radius: 16px;
+            padding: 32px 36px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ur-text-primary);
+            margin: 0 0 12px;
+        }
+
+        .cta-box p {
+            font-size: 14px;
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin: 0 0 20px;
+            max-width: 540px;
+            margin-inline: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--ur-green);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .cta-btn:hover {
+            background: #15693a;
+            transform: translateY(-1px);
+        }
+
+        .cta-section {
+            padding: 0;
+            margin-top: 0;
+            margin-bottom: 24px;
+        }
+
+        .sources-section {
+            margin-bottom: 24px;
+        }
+
+        /* ── Back link ────────────────────────────────────────────── */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ur-teal-dark);
+            text-decoration: none;
+            margin-bottom: 24px;
+            transition: gap 0.3s;
+        }
+
+        .back-link:hover {
+            gap: 12px;
+        }
+
+        /* ── Compact Tables ──────────────────────────────────────── */
+        .data-table.compact td,
+        .data-table.compact th {
+            padding: 6px 8px;
+            font-size: 13px;
+        }
+
+        .benchmark-cell {
+            font-size: 12px;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        /* ── Sources ─────────────────────────────────────────────── */
+        .sources-section {
+            border-top: 1px solid rgba(39, 74, 58, 0.1);
+            padding-top: 24px;
+        }
+
+        .sources-list {
+            padding-left: 20px;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .sources-list li {
+            margin-bottom: 6px;
+        }
+
+        .sources-list a {
+            color: var(--ur-teal, #0ABAB5);
+            text-decoration: none;
+        }
+
+        .sources-list a:hover {
+            text-decoration: underline;
+        }
+
+        sup a {
+            color: var(--ur-teal, #0ABAB5);
+            text-decoration: none;
+            font-size: 11px;
+        }
+
+        /* ── Responsive ───────────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .article-wrapper {
+                padding: 110px 20px 60px;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .data-table {
+                font-size: 13px;
+            }
+
+            .data-table thead th,
+            .data-table tbody td {
+                padding: 10px 12px;
+            }
+
+            .data-table .fund-name-cell {
+                min-width: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+        [data-lang="ar"] .article-title, [data-lang="ar"] .article-section h2 { letter-spacing: 0; line-height: 1.45; }
+        [data-lang="ar"] .stat-value { direction: ltr; font-family: Montserrat, 'Noto Kufi Arabic', sans-serif; }
+        [data-lang="ar"] .chart-caption, [data-lang="ar"] figcaption { font-style: normal; }
+        .cta-box .cta-tagline { margin: 16px auto 0; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="landing-nav" id="landing-nav">
+        <a href="../../homepage.html" class="nav-brand" aria-label="Usool Research"><img src="../../assets/logo-ar.svg" alt="Usool Research" class="nav-brand-logo"></a>
+        <div class="nav-primary" id="nav-primary">
+            <a href="../../homepage.html" class="nav-link" data-i18n="nav_companies">Companies</a>
+            <a href="../../homepage.html?view=funds" class="nav-link" data-i18n="nav_funds">Funds</a>
+            <a href="../index.html" class="nav-link" data-i18n="nav_articles" aria-current="page">Articles</a>
+            <a href="../../tools/valuation-snapshot/index.html" class="nav-link" data-i18n="nav_tools">Tools</a>
+        </div>
+        <div class="nav-actions">
+            <button class="lang-toggle" id="lang-toggle" onclick="toggleLanguage()">عربي</button>
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-primary"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <article class="article-wrapper">
+<a class="back-link" data-i18n="back_link" href="../index.html">← All Articles</a>
+
+<div class="article-meta">
+<span class="article-tag"><span class="tag-dot"></span> <span data-i18n="tag_label">Research</span></span>
+<span class="article-date" data-i18n="pub_date">February 14, 2026 · Updated December 29, 2026</span>
+<span class="article-reading-time" data-i18n="read_time">10 min read</span>
+</div>
+
+<h1 class="article-title" data-i18n="article_title">Saudi Mutual Funds<span class="accent">:</span><br/>2025 Performance Review</h1>
+<p class="article-subtitle" data-i18n="article_subtitle">Saudi Arabia's fund industry surpassed SAR 1 trillion in assets under management in 2024. As the market opens to foreign capital and retirement reform shifts more responsibility onto individual savers, fund performance has never mattered more. Here is how 212 publicly listed funds performed last year.</p>
+<div class="article-divider"></div>
+
+<section class="article-section">
+<div class="stats-row">
+<div class="stat-card">
+<div class="stat-value neutral">212</div>
+<div class="stat-label" data-i18n="stat_funds">Funds Analyzed</div>
+</div>
+<div class="stat-card">
+<div class="stat-value positive">+29.4%</div>
+<div class="stat-label" data-i18n="stat_best">Best Return</div>
+</div>
+<div class="stat-card">
+<div class="stat-value negative">−29.5%</div>
+<div class="stat-label" data-i18n="stat_worst">Worst Return</div>
+</div>
+</div>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_context">Why This Matters</h2>
+<p data-i18n="context_1">The Saudi fund industry is entering a new era. Total assets under management surpassed SAR 1 trillion in 2024, a 20% year-on-year increase, reaching approximately $295 billion by early 2025. S&amp;P Global Ratings projects AUM will exceed $400 billion by 2030. The number of investment funds (including mutual funds, ETFs, and closed-end funds) has nearly tripled since 2017, reaching 1,549 by end of 2024.<sup><a href="#sources">[1][2]</a></sup></p>
+<p data-i18n="context_2">At the same time, the Capital Market Authority abolished the Qualified Foreign Investor (QFI) regime effective February 2026, opening Tadawul to all categories of foreign investors without qualification thresholds.<sup><a href="#sources">[3]</a></sup> Foreign ownership in listed equities already stands at approximately SAR 460 billion, or nearly 13% of free-float shares.<sup><a href="#sources">[5]</a></sup> Greater foreign participation raises the competitive bar for domestic fund managers.<sup><a href="#sources">[3]</a></sup></p>
+<p data-i18n="context_3">On the demand side, the 2024 reform of the Social Insurance Law is gradually raising the statutory retirement age from 58 to 65 and extending the qualifying period for early retirement from 25 to 30 years. Contribution rates for new entrants are increasing through 2028. The shift signals a structural move: reliance on state pensions alone may not be sufficient, and individuals will need to take a more active role in building long-term savings.<sup><a href="#sources">[4]</a></sup></p>
+<p data-i18n="context_4">Vision 2030's Financial Sector Development Program explicitly targets deeper capital markets, broader savings participation, and a more competitive asset management industry. The implication is clear: the fund industry must deliver measurable value to retain domestic capital and attract international flows. This report examines which funds did exactly that, and which fell short.</p>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_method">Methodology</h2>
+<div class="method-box">
+<p data-i18n="method_1"><strong>Data Source:</strong> Public filings and NAV data covering 344 publicly listed mutual funds.</p>
+<p data-i18n="method_2"><strong>Return Calculation:</strong> Full-year 2025 net return = (NAV on last trading day of 2025 + income paid out during the year − NAV on first trading day of 2025) ÷ NAV on first trading day × 100. When a fund pays income out, its NAV falls by the amount paid, even though the investor has received it. In 2025, 31 of the funds paid income out. We add these payouts back, using the amounts in the funds' annual reports and quarterly statements. Because NAV already reflects deducted management fees and expenses, all returns in this report are net of fees.</p>
+<p data-i18n="method_3"><strong>Coverage:</strong> This report covers open-ended mutual funds only (excluding ETFs, CEFs, and commodity funds), in the three categories with at least 20 funds with full-year data: equity, money market, and multi-asset. Of those, 212 had sufficient data for the full year. Unit classes with their own price are counted separately, so the 212 belong to 192 different funds. Funds returning exactly 0% (typically charity endowments or inactive vehicles) were excluded, as were funds with limited 2025 data (e.g., newly launched or suspended). Net assets in the tables are those at the end of 2025.</p>
+<p data-i18n="method_4"><strong>Peer Comparison:</strong> Each fund's stated benchmark was standardized into broad index groups (e.g., all SAIBOR/SAIBID tenors become "SAR Interbank Rate"; all S&amp;P Saudi Arabia variants become "Saudi Equity Index"). Funds are then grouped by <em>category + benchmark index</em>, forming peer cohorts of funds with similar mandates. Only groups with at least 10 peers are included in the ranking tables. A fund's peer average leaves out the fund itself. The Sharpe ratio measures how much return a fund earned per unit of risk taken. Here it is the 2025 return minus 4.55%, the average rate on 52-week Saudi Central Bank bills in 2025, divided by the volatility of the unit price over the year. Higher is better, and negative values indicate the fund earned less than this risk-free alternative.</p>
+</div>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_category">Performance by Category</h2>
+<p data-i18n="cat_intro">The 212 funds with full-year data fall into three broad categories. Money market funds delivered consistent positive returns, while equity funds, the largest group, averaged a −7.5% loss amid a challenging year for Saudi equities. The best return came from SNB Capital China Equity Fund (+29.4%) and the lowest from SEDCO Capital IPO Fund (−29.5%). Their benchmark groups have fewer than 10 funds, so neither appears in the rankings below.</p>
+<div class="table-container">
+<table class="data-table cat-table compact" id="category-table">
+<thead>
+<tr>
+<th data-i18n="th_category">Category</th>
+<th data-i18n="th_funds"># Funds</th>
+<th data-i18n="th_avg">Avg Return</th>
+<th data-i18n="th_best_cat">Best</th>
+<th data-i18n="th_worst_cat">Worst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-i18n="cat_equity">Equity</td>
+<td>135</td>
+<td class="negative">−7.5%</td>
+<td class="positive">+29.4%</td>
+<td class="negative">−29.5%</td>
+</tr>
+<tr>
+<td data-i18n="cat_mm">Money Market</td>
+<td>49</td>
+<td class="positive">+4.6%</td>
+<td class="positive">+5.9%</td>
+<td class="positive">+1.8%</td>
+</tr>
+<tr>
+<td data-i18n="cat_multi">Multi-Asset</td>
+<td>28</td>
+<td class="positive">+3.2%</td>
+<td class="positive">+16.2%</td>
+<td class="negative">−12.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_peer_intro">Peer Comparison: Same Mandate, Different Results</h2>
+<p data-i18n="peer_intro_1">Category averages provide a useful starting point, but they obscure meaningful differences. The 135 equity funds span a wide range of mandates, from Saudi TASI trackers to GCC regional strategies and global Islamic equity indices. Comparing a Saudi small-cap fund against one tracking the MSCI ACWI reveals little about genuine skill.</p>
+<p data-i18n="peer_intro_2">To isolate manager value-add, we group funds by category × standardized benchmark index. Each fund's stated benchmark is mapped to one of eight broad index families (e.g., "SAR Interbank Rate," "Saudi Equity Index," "GCC Equity Index"). Funds are then compared only against peers sharing the same mandate. Only peer groups with at least 10 funds are included to ensure statistical relevance, which is why some categories (Fixed Income, Multi-Asset) do not appear in the rankings below.</p>
+<p data-i18n="peer_intro_3">The tables below rank the top three and bottom three performers within each qualifying peer group: first by net return, then by Sharpe ratio (return per unit of risk).</p>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_eq_return">Equity Funds: Winners &amp; Losers by Net Return</h2>
+<p class="section-intro" data-i18n="eq_return_intro">Among the 135 equity funds, two benchmark peer groups are large enough to rank: 15 funds (GCC Equity Index) and 78 (Saudi Equity Index). The table below shows the top 3 and bottom 3 by absolute return, alongside their peer group average. Two funds share third place.</p>
+<div class="table-container">
+<table class="data-table compact" id="eq-return-table">
+<thead>
+<tr>
+<th>#</th>
+<th data-i18n="th_fund">Fund Name</th>
+<th data-i18n="th_family">Family</th>
+<th data-i18n="th_aum">Assets (SAR)</th>
+<th data-i18n="th_benchmark">Benchmark</th>
+<th data-i18n="th_return">2025 Return</th>
+<th data-i18n="th_peer_avg">Peer Avg</th>
+<th data-i18n="th_vs_peers">vs Peers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="sub-header-row">
+<td colspan="8" data-i18n="lbl_winners">▲ Winners</td>
+</tr>
+<tr>
+<td class="rank-cell">1</td>
+<td class="fund-name-cell">Riyad Gulf Equity Fund (ex-Saudi)</td>
+<td class="family-cell">Riyad Capital</td>
+<td class="aum-cell">159.7M</td>
+<td class="benchmark-cell">GCC Equity</td>
+<td class="return-cell positive">+12.21%</td>
+<td class="peer-cell">−1.54%</td>
+<td class="peer-cell outperform">+13.75%</td>
+</tr>
+<tr>
+<td class="rank-cell">2</td>
+<td class="fund-name-cell">SAB Invest GCC Conventional Equity Fund</td>
+<td class="family-cell">SAB Invest</td>
+<td class="aum-cell">31.5M</td>
+<td class="benchmark-cell">GCC Equity</td>
+<td class="return-cell positive">+9.18%</td>
+<td class="peer-cell">−1.32%</td>
+<td class="peer-cell outperform">+10.50%</td>
+</tr>
+<tr>
+<td class="rank-cell">3</td>
+<td class="fund-name-cell">SAB Invest GCC Companies Equity Income Fund</td>
+<td class="family-cell">SAB Invest</td>
+<td class="aum-cell">197.6M</td>
+<td class="benchmark-cell">GCC Equity</td>
+<td class="return-cell positive">+7.03%</td>
+<td class="peer-cell">−1.17%</td>
+<td class="peer-cell outperform">+8.20%</td>
+</tr>
+<tr>
+<td class="rank-cell">3</td>
+<td class="fund-name-cell">SAB Invest GCC Equity Fund</td>
+<td class="family-cell">SAB Invest</td>
+<td class="aum-cell">399.3M</td>
+<td class="benchmark-cell">GCC Equity</td>
+<td class="return-cell positive">+7.03%</td>
+<td class="peer-cell">−1.17%</td>
+<td class="peer-cell outperform">+8.20%</td>
+</tr>
+<tr class="sub-header-row">
+<td colspan="8" data-i18n="lbl_losers">▼ Losers</td>
+</tr>
+<tr>
+<td class="rank-cell">1</td>
+<td class="fund-name-cell">Musharaka Saudi Equity Fund</td>
+<td class="family-cell">Musharaka Capital</td>
+<td class="aum-cell">2.2M</td>
+<td class="benchmark-cell">Saudi Equity</td>
+<td class="return-cell negative">−18.30%</td>
+<td class="peer-cell">−9.92%</td>
+<td class="peer-cell underperform">−8.38%</td>
+</tr>
+<tr>
+<td class="rank-cell">2</td>
+<td class="fund-name-cell">Rassanah Flexible Saudi Equity Fund</td>
+<td class="family-cell">Rassanah Capital</td>
+<td class="aum-cell">4.7M</td>
+<td class="benchmark-cell">Saudi Equity</td>
+<td class="return-cell negative">−20.64%</td>
+<td class="peer-cell">−9.89%</td>
+<td class="peer-cell underperform">−10.75%</td>
+</tr>
+<tr>
+<td class="rank-cell">3</td>
+<td class="fund-name-cell">Itqan Capital Saudi Equity Fund</td>
+<td class="family-cell">Itqan Capital</td>
+<td class="aum-cell">3.0M</td>
+<td class="benchmark-cell">Saudi Equity</td>
+<td class="return-cell negative">−23.48%</td>
+<td class="peer-cell">−9.86%</td>
+<td class="peer-cell underperform">−13.62%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_eq_sharpe">Equity Funds: Winners &amp; Losers by Sharpe Ratio</h2>
+<p class="section-intro" data-i18n="eq_sharpe_intro">The Sharpe ratio measures return per unit of risk. Put simply, it asks: "Was the return worth the volatility?" A fund with a high return but extreme swings may rank lower than a steadier performer. Among the equity funds in the two ranked peer groups (93 of 135), here are the best and worst risk-adjusted performers.</p>
+<div class="table-container">
+<table class="data-table compact" id="eq-sharpe-table">
+<thead>
+<tr>
+<th>#</th>
+<th data-i18n="th_fund">Fund Name</th>
+<th data-i18n="th_family">Family</th>
+<th data-i18n="th_aum">Assets (SAR)</th>
+<th data-i18n="th_benchmark">Benchmark</th>
+<th data-i18n="th_sharpe">Sharpe</th>
+<th data-i18n="th_peer_avg_sharpe">Peer Avg</th>
+<th data-i18n="th_vs_peers">vs Peers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="sub-header-row">
+<td colspan="8" data-i18n="lbl_winners">▲ Winners</td>
+</tr>
+<tr>
+<td class="rank-cell">1</td>
+<td class="fund-name-cell">Riyad Gulf Equity Fund (ex-Saudi)</td>
+<td class="family-cell">Riyad Capital</td>
+<td class="aum-cell">159.7M</td>
+<td class="benchmark-cell">GCC Equity</td>
+<td class="return-cell positive">+0.75</td>
+<td class="peer-cell">−0.45</td>
+<td class="peer-cell outperform">+1.20</td>
+</tr>
+<tr>
+<td class="rank-cell">2</td>
+<td class="fund-name-cell">SAB Invest GCC Conventional Equity Fund</td>
+<td class="family-cell">SAB Invest</td>
+<td class="aum-cell">31.5M</td>
+<td class="benchmark-cell">GCC Equity</td>
+<td class="return-cell positive">+0.37</td>
+<td class="peer-cell">−0.42</td>
+<td class="peer-cell outperform">+0.79</td>
+</tr>
+<tr>
+<td class="rank-cell">3</td>
+<td class="fund-name-cell">SAB Invest GCC Equity Fund</td>
+<td class="family-cell">SAB Invest</td>
+<td class="aum-cell">399.3M</td>
+<td class="benchmark-cell">GCC Equity</td>
+<td class="return-cell positive">+0.20</td>
+<td class="peer-cell">−0.41</td>
+<td class="peer-cell outperform">+0.61</td>
+</tr>
+<tr class="sub-header-row">
+<td colspan="8" data-i18n="lbl_losers">▼ Losers</td>
+</tr>
+<tr>
+<td class="rank-cell">1</td>
+<td class="fund-name-cell">Saudi Fransi Capital Saudi Equity Income Fund</td>
+<td class="family-cell">Saudi Fransi Capital</td>
+<td class="aum-cell">28.3M</td>
+<td class="benchmark-cell">Saudi Equity</td>
+<td class="return-cell negative">−1.51</td>
+<td class="peer-cell">−0.93</td>
+<td class="peer-cell underperform">−0.58</td>
+</tr>
+<tr>
+<td class="rank-cell">2</td>
+<td class="fund-name-cell">Musharaka Saudi Equity Fund</td>
+<td class="family-cell">Musharaka Capital</td>
+<td class="aum-cell">2.2M</td>
+<td class="benchmark-cell">Saudi Equity</td>
+<td class="return-cell negative">−1.52</td>
+<td class="peer-cell">−0.93</td>
+<td class="peer-cell underperform">−0.59</td>
+</tr>
+<tr>
+<td class="rank-cell">3</td>
+<td class="fund-name-cell">Rassanah Flexible Saudi Equity Fund</td>
+<td class="family-cell">Rassanah Capital</td>
+<td class="aum-cell">4.7M</td>
+<td class="benchmark-cell">Saudi Equity</td>
+<td class="return-cell negative">−1.68</td>
+<td class="peer-cell">−0.92</td>
+<td class="peer-cell underperform">−0.76</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_mm_return">Money Market Funds: Winners &amp; Losers by Net Return</h2>
+<p class="section-intro" data-i18n="mm_return_intro">The 49 money market / murabaha funds had a tight performance range, but differences still matter when absolute returns are low. The dominant peer group (38 funds) benchmarks against the SAR Interbank Rate.</p>
+<div class="table-container">
+<table class="data-table compact" id="mm-return-table">
+<thead>
+<tr>
+<th>#</th>
+<th data-i18n="th_fund">Fund Name</th>
+<th data-i18n="th_family">Family</th>
+<th data-i18n="th_aum">Assets (SAR)</th>
+<th data-i18n="th_benchmark">Benchmark</th>
+<th data-i18n="th_return">2025 Return</th>
+<th data-i18n="th_peer_avg">Peer Avg</th>
+<th data-i18n="th_vs_peers">vs Peers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="sub-header-row">
+<td colspan="8" data-i18n="lbl_winners">▲ Winners</td>
+</tr>
+<tr>
+<td class="rank-cell">1</td>
+<td class="fund-name-cell">Al Rajhi Awaeed Fund</td>
+<td class="family-cell">Al Rajhi Capital</td>
+<td class="aum-cell">21.5B</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell positive">+5.87%</td>
+<td class="peer-cell">+4.77%</td>
+<td class="peer-cell outperform">+1.10%</td>
+</tr>
+<tr>
+<td class="rank-cell">2</td>
+<td class="fund-name-cell">SNB Capital Al Sunbullah SAR Fund</td>
+<td class="family-cell">SNB Capital</td>
+<td class="aum-cell">22.8B</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell positive">+5.83%</td>
+<td class="peer-cell">+4.78%</td>
+<td class="peer-cell outperform">+1.05%</td>
+</tr>
+<tr>
+<td class="rank-cell">3</td>
+<td class="fund-name-cell">Alpha Murabaha Fund</td>
+<td class="family-cell">Alpha Capital</td>
+<td class="aum-cell">7.0B</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell positive">+5.79%</td>
+<td class="peer-cell">+4.78%</td>
+<td class="peer-cell outperform">+1.01%</td>
+</tr>
+<tr class="sub-header-row">
+<td colspan="8" data-i18n="lbl_losers">▼ Losers</td>
+</tr>
+<tr>
+<td class="rank-cell">1</td>
+<td class="fund-name-cell">Riyad SAR Trade Fund</td>
+<td class="family-cell">Riyad Capital</td>
+<td class="aum-cell">1.3B</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell positive">+2.70%</td>
+<td class="peer-cell">+4.86%</td>
+<td class="peer-cell underperform">−2.16%</td>
+</tr>
+<tr>
+<td class="rank-cell">2</td>
+<td class="fund-name-cell">Riyad USD Diversified Trade Fund</td>
+<td class="family-cell">Riyad Capital</td>
+<td class="aum-cell">60.8M</td>
+<td class="benchmark-cell">USD Short-Term</td>
+<td class="return-cell positive">+1.97%</td>
+<td class="peer-cell">+4.18%</td>
+<td class="peer-cell underperform">−2.21%</td>
+</tr>
+<tr>
+<td class="rank-cell">3</td>
+<td class="fund-name-cell">Riyad SAR Diversified Trade Fund</td>
+<td class="family-cell">Riyad Capital</td>
+<td class="aum-cell">4.4B</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell positive">+1.76%</td>
+<td class="peer-cell">+4.89%</td>
+<td class="peer-cell underperform">−3.13%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_mm_sharpe">Money Market Funds: Winners &amp; Losers by Sharpe Ratio</h2>
+<p class="section-intro" data-i18n="mm_sharpe_intro">In money market, Sharpe ratios are especially revealing: a fund that delivers 5% with near-zero volatility looks vastly different from one that delivers 4% with weekly swings. The spread is dramatic, ranging from +7.5 to −30.8. A fund with several unit classes appears once.</p>
+<div class="table-container">
+<table class="data-table compact" id="mm-sharpe-table">
+<thead>
+<tr>
+<th>#</th>
+<th data-i18n="th_fund">Fund Name</th>
+<th data-i18n="th_family">Family</th>
+<th data-i18n="th_aum">Assets (SAR)</th>
+<th data-i18n="th_benchmark">Benchmark</th>
+<th data-i18n="th_sharpe">Sharpe</th>
+<th data-i18n="th_peer_avg_sharpe">Peer Avg</th>
+<th data-i18n="th_vs_peers">vs Peers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="sub-header-row">
+<td colspan="8" data-i18n="lbl_winners">▲ Winners</td>
+</tr>
+<tr>
+<td class="rank-cell">1</td>
+<td class="fund-name-cell">Artal Murabaha Fund (Class B)</td>
+<td class="family-cell">Artal Capital</td>
+<td class="aum-cell">389.5M</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell positive">+7.47</td>
+<td class="peer-cell">+0.21</td>
+<td class="peer-cell outperform">+7.26</td>
+</tr>
+<tr>
+<td class="rank-cell">2</td>
+<td class="fund-name-cell">Yaqeen SAR Murabaha Fund</td>
+<td class="family-cell">Yaqeen Capital</td>
+<td class="aum-cell">516.7M</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell positive">+5.65</td>
+<td class="peer-cell">+0.26</td>
+<td class="peer-cell outperform">+5.39</td>
+</tr>
+<tr>
+<td class="rank-cell">3</td>
+<td class="fund-name-cell">SNB Capital Al Sunbullah SAR Fund</td>
+<td class="family-cell">SNB Capital</td>
+<td class="aum-cell">22.8B</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell positive">+5.51</td>
+<td class="peer-cell">+0.27</td>
+<td class="peer-cell outperform">+5.24</td>
+</tr>
+<tr class="sub-header-row">
+<td colspan="8" data-i18n="lbl_losers">▼ Losers</td>
+</tr>
+<tr>
+<td class="rank-cell">1</td>
+<td class="fund-name-cell">Riyad SAR Trade Fund</td>
+<td class="family-cell">Riyad Capital</td>
+<td class="aum-cell">1.3B</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell negative">−15.69</td>
+<td class="peer-cell">+0.84</td>
+<td class="peer-cell underperform">−16.53</td>
+</tr>
+<tr>
+<td class="rank-cell">2</td>
+<td class="fund-name-cell">Riyad USD Diversified Trade Fund</td>
+<td class="family-cell">Riyad Capital</td>
+<td class="aum-cell">60.8M</td>
+<td class="benchmark-cell">USD Short-Term</td>
+<td class="return-cell negative">−25.12</td>
+<td class="peer-cell">−2.80</td>
+<td class="peer-cell underperform">−22.32</td>
+</tr>
+<tr>
+<td class="rank-cell">3</td>
+<td class="fund-name-cell">Riyad SAR Diversified Trade Fund</td>
+<td class="family-cell">Riyad Capital</td>
+<td class="aum-cell">4.4B</td>
+<td class="benchmark-cell">SAR Interbank</td>
+<td class="return-cell negative">−30.79</td>
+<td class="peer-cell">+1.25</td>
+<td class="peer-cell underperform">−32.04</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_takeaways">Key Takeaways</h2>
+<div class="takeaway-grid">
+<div class="takeaway-card">
+<span class="takeaway-icon">01</span>
+<h4 data-i18n="tk1_title">GCC Equity Led the Pack</h4>
+<p data-i18n="tk1_body">The top equity winners, Riyad Gulf (ex-Saudi) at +12.2% and SAB Invest GCC Conventional at +9.2%, outperformed the average of their GCC Equity Index peers by about 14 and 11 percentage points. In a year when 112 of the 135 equity funds posted losses, that gap represents significant outperformance.</p>
+</div>
+<div class="takeaway-card">
+<span class="takeaway-icon">02</span>
+<h4 data-i18n="tk2_title">Bottom Equity Funds Trailed Sharply</h4>
+<p data-i18n="tk2_body">The three worst funds in the Saudi equity group (Musharaka, Rassanah, and Itqan) fell 18–23%, trailing their peer group average of −9.9% by 8–14 percentage points. All three are small, with net assets of SAR 2 to 5 million.</p>
+</div>
+<div class="takeaway-card">
+<span class="takeaway-icon">03</span>
+<h4 data-i18n="tk3_title">Money Market: Scale Advantage</h4>
+<p data-i18n="tk3_body">The leading money market funds, Al Rajhi Awaeed (SAR 21.5B in net assets) and SNB Al Sunbullah (SAR 22.8B), are also the two largest, and across the 49 funds the larger ones tended to earn more. Scale alone is no guarantee: Riyad SAR Diversified, with SAR 4.4B, earned the least.</p>
+</div>
+<div class="takeaway-card">
+<span class="takeaway-icon">04</span>
+<h4 data-i18n="tk4_title">Sharpe Ratio Extremes</h4>
+<p data-i18n="tk4_body">Three Riyad Capital trade funds posted extreme negative Sharpe ratios (−16 to −31). The reason is not large price swings: their volatility was only about 0.1% a year. They returned 1.8% to 2.7%, below the 4.55% bill rate, and with volatility this small a shortfall of 2 to 3 percentage points gives a very large negative ratio. For such funds, compare the return itself.</p>
+</div>
+</div>
+</section>
+
+<section class="article-section cta-section">
+<div class="cta-box">
+<h3 data-i18n="cta_heading">Need Deeper Insights?</h3>
+<p data-i18n="cta_body">Usool Research provides in-depth analytics for Saudi companies and mutual funds, including detailed financials, valuation metrics, peer comparisons, and screening tools. Whether you're a portfolio manager, research analyst, or individual investor, our platform delivers the data you need.</p>
+<a class="cta-btn" data-i18n="cta_button" href="../../homepage.html?view=funds">Start Exploring →</a>
+</div>
+</section>
+
+<section class="article-section sources-section" id="sources">
+<h2 data-i18n="h_sources">Sources</h2>
+<ol class="sources-list">
+<li data-i18n="source_1">Capital Market Authority, <em>"CMA: Assets Under Management Surpass SAR 1 Trillion for the First Time,"</em> GOV.SA, May 20, 2025. <a href="https://my.gov.sa/en/news/341144" rel="noopener" target="_blank">my.gov.sa/en/news/341144</a></li>
+<li data-i18n="source_2">S&amp;P Global Ratings, <em>"Saudi Arabia's Asset Management Industry in a Global Context,"</em> 2025. <a href="https://www.spglobal.com/ratings/en/regulatory/article/saudi-arabias-asset-management-industry-in-a-global-context-s101644285" rel="noopener" target="_blank">spglobal.com</a></li>
+<li data-i18n="source_3">Capital Market Authority, <em>"CMA Announces Abolition of the Qualified Foreign Investor (QFI) Regime,"</em> effective February 1, 2026. <a href="https://cma.gov.sa/en/MediaCenter/NEWS/Pages/CMA_N_3974.aspx" rel="noopener" target="_blank">cma.gov.sa</a></li>
+<li data-i18n="source_4">Saudi Gazette, <em>"New Social Insurance Law Comes into Force on Tuesday,"</em> July 1, 2025. <a href="https://saudigazette.com.sa" rel="noopener" target="_blank">saudigazette.com.sa</a></li>
+<li data-i18n="source_5">Saudi Exchange, <em>"Weekly Stock Market Ownership and Trading Activity Report,"</em> Week Ending 12 February 2026. <a href="https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/annual-reports" rel="noopener" target="_blank">saudiexchange.sa</a></li>
+</ol>
+</section>
+
+<div class="disclaimer-box">
+<p data-i18n="disclaimer"><strong>Note:</strong> Return figures are based on publicly available fund NAV records and on the payouts the funds disclose. Past performance does not guarantee future results.</p>
+</div>
+</article>
+
+    <footer class="landing-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="../../assets/logo-ar.svg" alt="Usool Research" class="footer-logo"></div>
+            <div class="footer-links">
+                <a href="../../homepage.html" data-i18n="nav_companies">Companies</a>
+                <a href="../../homepage.html?view=funds" data-i18n="nav_funds">Funds</a>
+                <a href="../index.html" data-i18n="nav_articles">Articles</a>
+                <a href="../../tools/valuation-snapshot/index.html" data-i18n="nav_tools">Tools</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><span data-i18n="footer_disclaimer">For informational purposes only. Not investment advice.</span> &nbsp;·&nbsp; © 2026 Usool Research</div>
+    </footer>
+
+    <script>const content = { en: {}, ar: {} };</script>
+    <script src="i18n-en.js"></script>
+    <script src="i18n-ar.js"></script>
+    <script src="../page.js"></script>
+</body>
+
+</html>

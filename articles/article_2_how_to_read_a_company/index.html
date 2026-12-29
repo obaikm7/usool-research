@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="../../demo.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../../assets/logo-icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>How to Read a Company: Before You Buy Its Stock | Usool Research</title>
+    <meta name="description" content="Six fundamentals every investor should check before buying any stock. Profitability, value creation, payback, governance, screening, and valuation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="../../landing.css">
+    <style>
+        body { visibility: hidden; }
+        .article-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 140px 32px 80px
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeInUp .6s var(--ease-out) .1s forwards
+        }
+
+        .article-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(10, 186, 181, .08);
+            border: 1px solid rgba(10, 186, 181, .2);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ur-teal-dark);
+            letter-spacing: 1.5px;
+            text-transform: uppercase
+        }
+
+        .article-tag .tag-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--ur-teal)
+        }
+
+        .article-date,
+        .article-reading-time {
+            font-size: 13px;
+            color: var(--ur-text-secondary);
+            font-weight: 500
+        }
+
+        .article-title {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 800;
+            color: var(--ur-green);
+            letter-spacing: -1.5px;
+            line-height: 1.12;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp .6s var(--ease-out) .2s forwards
+        }
+
+        .article-title .accent {
+            color: var(--ur-teal)
+        }
+
+        .article-subtitle {
+            font-size: clamp(15px, 1.8vw, 18px);
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp .6s var(--ease-out) .3s forwards
+        }
+
+        .article-divider {
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ur-green), var(--ur-teal));
+            border-radius: 2px;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp .6s var(--ease-out) .35s forwards
+        }
+
+        .article-section {
+            margin-bottom: 48px
+        }
+
+        .article-section h2 {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            color: var(--ur-green);
+            letter-spacing: -.5px;
+            margin-bottom: 18px
+        }
+
+        .article-section p {
+            font-size: 15px;
+            color: var(--ur-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 16px
+        }
+
+        .article-section ul,
+        .article-section ol {
+            padding-left: 24px;
+            margin-bottom: 16px
+        }
+
+        .article-section li {
+            font-size: 15px;
+            color: var(--ur-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 8px
+        }
+
+        .article-section li strong {
+            color: var(--ur-green)
+        }
+
+        .article-figure {
+            margin: 32px 0
+        }
+
+        .article-figure img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid rgba(26, 77, 46, .08);
+            display: block
+        }
+
+        .article-figure figcaption {
+            font-size: 13px;
+            color: var(--ur-text-secondary);
+            text-align: center;
+            margin-top: 12px;
+            font-style: italic
+        }
+
+        [data-lang="en"] .img-ar {
+            display: none
+        }
+
+        [data-lang="ar"] .img-en {
+            display: none
+        }
+
+        .flag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 20px 0 24px
+        }
+
+        .flag-card {
+            background: var(--ur-white);
+            border: 1px solid rgba(26, 77, 46, .08);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform .3s var(--ease-out)
+        }
+
+        .flag-card:hover {
+            transform: translateY(-2px)
+        }
+
+        .flag-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ur-green);
+            margin-bottom: 8px
+        }
+
+        .flag-card p {
+            font-size: 13.5px;
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin: 0
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            background: rgba(217, 79, 79, .08);
+            color: #d94f4f
+        }
+
+        .multiple-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 20px 0 24px
+        }
+
+        .multiple-card {
+            background: var(--ur-white);
+            border: 1px solid rgba(26, 77, 46, .08);
+            border-radius: 16px;
+            padding: 24px
+        }
+
+        .multiple-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ur-green);
+            margin-bottom: 8px
+        }
+
+        .multiple-card p {
+            font-size: 13.5px;
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin: 0
+        }
+
+        .multiple-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            background: rgba(10, 186, 181, .08);
+            color: var(--ur-teal-dark)
+        }
+
+        .recap-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 24px;
+            counter-reset: recap
+        }
+
+        .recap-list li {
+            counter-increment: recap;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            font-size: 15px;
+            color: var(--ur-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 6px
+        }
+
+        .recap-list li::before {
+            content: counter(recap);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: rgba(10, 186, 181, .08);
+            color: var(--ur-teal-dark);
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(26, 77, 46, .06) 0%, rgba(26, 77, 46, .02) 100%);
+            border: 1px solid rgba(26, 77, 46, .12);
+            border-radius: 16px;
+            padding: 32px 36px;
+            text-align: center;
+            margin-bottom: 24px
+        }
+
+        .cta-box h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ur-text-primary);
+            margin: 0 0 12px
+        }
+
+        .cta-box p {
+            font-size: 14px;
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin: 0 0 16px;
+            max-width: 540px;
+            margin-inline: auto
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--ur-green);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background .2s ease, transform .15s ease
+        }
+
+        .cta-btn:hover {
+            background: #15693a;
+            transform: translateY(-1px)
+        }
+
+        .cta-tagline {
+            font-size: 13px;
+            color: var(--ur-text-secondary);
+            margin-top: 16px;
+            font-weight: 500
+        }
+
+        .disclaimer-box {
+            background: rgba(26, 77, 46, .03);
+            border: 1px solid rgba(26, 77, 46, .08);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-top: 48px
+        }
+
+        .disclaimer-box p {
+            font-size: 12px;
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin: 0
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ur-teal-dark);
+            text-decoration: none;
+            margin-bottom: 24px;
+            transition: gap .3s
+        }
+
+        .back-link:hover {
+            gap: 12px
+        }
+
+        .screener-table-wrap {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(26, 77, 46, .10)
+        }
+
+        .screener-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            white-space: nowrap
+        }
+
+        .screener-table thead {
+            background: rgba(26, 77, 46, .04)
+        }
+
+        .screener-table th {
+            padding: 10px 14px;
+            font-weight: 700;
+            color: var(--ur-green);
+            text-align: left;
+            font-size: 12px;
+            letter-spacing: .3px
+        }
+
+        [data-lang="ar"] .screener-table th,
+        [data-lang="ar"] .screener-table td {
+            text-align: right
+        }
+
+        .screener-table td {
+            padding: 9px 14px;
+            color: var(--ur-text-secondary);
+            border-top: 1px solid rgba(26, 77, 46, .06)
+        }
+
+        .screener-table tbody tr:hover {
+            background: rgba(10, 186, 181, .04)
+        }
+
+        .screener-table .ticker-col {
+            font-weight: 600;
+            color: var(--ur-text-primary)
+        }
+
+        .screener-table .positive {
+            color: #0a9a6e
+        }
+
+        .screener-caption {
+            font-size: 12px;
+            color: var(--ur-text-secondary);
+            text-align: center;
+            margin-top: 8px;
+            font-style: italic
+        }
+
+        @media(max-width:768px) {
+            .article-wrapper {
+                padding: 110px 20px 60px
+            }
+
+            .flag-grid,
+            .multiple-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    
+        [data-lang="ar"] .article-title, [data-lang="ar"] .article-section h2 { letter-spacing: 0; line-height: 1.45; }
+        [data-lang="ar"] .stat-value { direction: ltr; font-family: Montserrat, 'Noto Kufi Arabic', sans-serif; }
+        [data-lang="ar"] .chart-caption, [data-lang="ar"] figcaption { font-style: normal; }
+        .cta-box .cta-tagline { margin: 16px auto 0; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="landing-nav" id="landing-nav">
+        <a href="../../homepage.html" class="nav-brand" aria-label="Usool Research"><img src="../../assets/logo-ar.svg" alt="Usool Research" class="nav-brand-logo"></a>
+        <div class="nav-primary" id="nav-primary">
+            <a href="../../homepage.html" class="nav-link" data-i18n="nav_companies">Companies</a>
+            <a href="../../homepage.html?view=funds" class="nav-link" data-i18n="nav_funds">Funds</a>
+            <a href="../index.html" class="nav-link" data-i18n="nav_articles" aria-current="page">Articles</a>
+            <a href="../../tools/valuation-snapshot/index.html" class="nav-link" data-i18n="nav_tools">Tools</a>
+        </div>
+        <div class="nav-actions">
+            <button class="lang-toggle" id="lang-toggle" onclick="toggleLanguage()">عربي</button>
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-primary"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <article class="article-wrapper">
+<a class="back-link" data-i18n="back_link" href="../index.html">← All Articles</a>
+<div class="article-meta">
+<span class="article-tag"><span class="tag-dot"></span> <span data-i18n="tag_label">Guide</span></span>
+<span class="article-date" data-i18n="pub_date">February 18, 2026 · Updated December 29, 2026</span>
+<span class="article-reading-time" data-i18n="read_time">8 min read</span>
+</div>
+<h1 class="article-title" data-i18n="article_title">How to Read a Company<span class="accent">:</span><br/>Before You Buy Its Stock</h1>
+<p class="article-subtitle" data-i18n="article_subtitle">Most people enter the market the same way. They heard a stock was "promising," saw it trending in group chats, or went with a gut feeling. But years of savings deserve better than luck and guesswork. These are the six fundamentals that separate an informed decision from a costly mistake.</p>
+<div class="article-divider"></div>
+
+<section class="article-section">
+<h2 data-i18n="h_s1">Is the Company Actually Profitable?</h2>
+<p data-i18n="s1_p1">It seems like an obvious question, but you'd be surprised how many listed companies are actually losing money. High revenue does not necessarily mean profit.</p>
+<p data-i18n="s1_p2">What matters is the net profit margin, which is what the company actually keeps from every riyal after all expenses.</p>
+<p data-i18n="s1_p3">A company generating SAR 500 million in revenue but keeping only 2%? That's a fundamentally different business from one retaining 25%.</p>
+<p data-i18n="s1_p5">One more step before you trust the margin: ask whether the profit will repeat. Companies sometimes book one-time items, such as a gain on selling a subsidiary or the reversal of an old provision. <strong>Normalizing</strong> means taking those items out: a one-time gain is subtracted, and a one-time loss is added back. What remains is closer to what the business earns in an ordinary year.</p>
+<p data-i18n="s1_p6">stc shows why this matters. In 2024 it reported a net profit of SAR 24.9 billion, about 33% of its revenue. But SAR 12.9 billion of that was a one-time gain on selling a controlling stake in its towers company. Without it, the profit was about SAR 12.0 billion, or 16% of revenue. In 2025 it reported SAR 15.1 billion, and about SAR 13.7 billion without one-time items. So the reported profit fell by 39%, while the normalized profit rose by about 14%.</p>
+<p data-i18n="s1_p7">Both numbers are correct. The reported profit is what the audited accounts show. The normalized profit is a judgment, so look at what was taken out, and compare a normalized year only with another normalized year.</p>
+<p data-i18n="s1_p4">Start here. Everything else builds on this foundation.</p>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_s2">Is the Company Building Wealth or Wasting It?</h2>
+<p data-i18n="s2_p1">There's a concept most individual investors overlook, but professionals consider one of the most important metrics of all:</p>
+<p data-i18n="s2_p2">Is the company earning more than its cost of capital?</p>
+<p data-i18n="s2_p3">Every company has a cost of capital. Think of it as the "minimum required return," the return an investor should demand as compensation for risking their money in this stock instead of putting it somewhere safe.</p>
+<p data-i18n="s2_p4">Compare that threshold with the Return on Invested Capital (ROIC), the actual return the company generates on every riyal it has invested:</p>
+<ul>
+<li data-i18n="s2_b1">Return above cost: The company is building wealth. Every invested riyal returns more than it cost. This is the real engine of long-term growth.</li>
+<li data-i18n="s2_b2">Return below cost: The company is destroying value. It would have been better off distributing profits to shareholders rather than reinvesting this way.</li>
+</ul>
+<p data-i18n="s2_p5">This single comparison, what we call value creation, tells you more about a company's quality than any stock tip you'll ever hear.</p>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_s3">If You Bought the Entire Company, How Long to Get Your Money Back?</h2>
+<p data-i18n="s3_p1">When you buy a property and rent it out, the first question you ask is: "How many years of rent until I recover my investment?"</p>
+<p data-i18n="s3_p2">The same logic applies to stocks.</p>
+<p data-i18n="s3_p3">The cash flow payback period takes the company's total enterprise value and divides it by the actual free cash flow it generates each year. The result? A number in years.</p>
+<ul>
+<li data-i18n="s3_b1">8 years: The company recovers its value at a reasonable pace. The market is pricing it logically relative to the cash it generates.</li>
+<li data-i18n="s3_b2">25 years: You're paying a large premium. The market is betting on future growth that hasn't materialized yet.</li>
+<li data-i18n="s3_b3">Negative or N/A: The company isn't generating free cash flow. It's consuming capital instead of creating it.</li>
+</ul>
+<p data-i18n="s3_p4">This metric doesn't tell you to buy or sell. But it gives you perspective. And perspective is what separates the investor from the speculator.</p>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_s4">The Numbers Don't Matter If Management Isn't Working for You</h2>
+<p data-i18n="s4_p1">You might find a company with excellent numbers: high profit margins, strong cash flows, and a growing market. And still lose money on it.</p>
+<p data-i18n="s4_p2">How? Weak governance.</p>
+<p data-i18n="s4_p3">Governance is straightforward in principle: who runs the company, and are their decisions in the interest of all shareholders, or just a select few? Here are the key warning signs:</p>
+<div class="flag-grid">
+<div class="flag-card">
+<div class="flag-icon">!</div>
+<h4 data-i18n="s4_f1_title">Contracts with Related Parties</h4>
+<p data-i18n="s4_f1_body">Company funds and contracts flowing to related parties (rentals, loans, purchases) on terms that don't serve the remaining shareholders.</p>
+</div>
+<div class="flag-card">
+<div class="flag-icon">!</div>
+<h4 data-i18n="s4_f3_title">Guarantees for Others’ Debts</h4>
+<p data-i18n="s4_f3_body">Company assets used as collateral for debts of related parties. Your investment carries risks that have nothing to do with you.</p>
+</div>
+</div>
+<p data-i18n="s4_p4">These aren't guesses. They're in the official disclosures. But most investors don't read them.</p>
+<p data-i18n="s4_p5">Financial statements tell you how much the company earned. Governance tells you whether you'll actually get your share of those earnings.</p>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_s5">Over 220 Companies. How Do You Find the Ones Worth Your Time?</h2>
+<p data-i18n="s5_p1">The Saudi market has over 220 listed companies across more than 20 sectors.</p>
+<p data-i18n="s5_p2">You can't study them all. So how do professionals narrow the field? They use a screener.</p>
+<p data-i18n="s5_p3">A screener lets you set specific criteria and instantly shows you the companies that pass. Think of it as a search engine for quality:</p>
+<ul>
+<li data-i18n="s5_b1">Companies whose return on capital exceeds its cost (actually creating value)</li>
+<li data-i18n="s5_b2">Companies with profit margins above 15% (high operating efficiency)</li>
+<li data-i18n="s5_b3">Companies with low debt (conservative balance sheet)</li>
+<li data-i18n="s5_b4">Companies with dividends above 4% (consistent income)</li>
+</ul>
+<p data-i18n="s5_p_table_intro">Here is what that filter actually looks like when applied to the Saudi market in February 2026:</p>
+<div class="screener-table-wrap">
+<table class="screener-table">
+<thead>
+<tr>
+<th data-i18n="s5_th_ticker">Ticker</th>
+<th data-i18n="s5_th_company">Company</th>
+<th data-i18n="s5_th_sector">Sector</th>
+<th data-i18n="s5_th_margin">Margin</th>
+<th data-i18n="s5_th_roic">ROIC</th>
+<th data-i18n="s5_th_cost">Cost of Capital</th>
+<th data-i18n="s5_th_de">D/E</th>
+<th data-i18n="s5_th_divyield">Div Yield</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="ticker-col">2222</td>
+<td>Saudi Aramco</td>
+<td data-i18n="s5_sector_energy">Energy</td>
+<td>23.5%</td>
+<td class="positive">30.8%</td>
+<td>8.5%</td>
+<td>0.06x</td>
+<td class="positive">5.7%</td>
+</tr>
+<tr>
+<td class="ticker-col">2286</td>
+<td data-i18n="s5_name_fourth_milling">Fourth Milling</td>
+<td data-i18n="s5_sector_food">Food &amp; Beverages</td>
+<td>28.0%</td>
+<td class="positive">22.4%</td>
+<td>6.8%</td>
+<td>0.19x</td>
+<td class="positive">9.2%</td>
+</tr>
+<tr>
+<td class="ticker-col">1321</td>
+<td data-i18n="s5_name_east_pipes">East Pipes</td>
+<td data-i18n="s5_sector_materials">Materials</td>
+<td>24.8%</td>
+<td class="positive">21.9%</td>
+<td>8.6%</td>
+<td>0.01x</td>
+<td class="positive">4.1%</td>
+</tr>
+<tr>
+<td class="ticker-col">7010</td>
+<td>STC</td>
+<td data-i18n="s5_sector_telecom">Telecom</td>
+<td>17.6%</td>
+<td class="positive">19.2%</td>
+<td>7.3%</td>
+<td>0.08x</td>
+<td class="positive">9.4%</td>
+</tr>
+<tr>
+<td class="ticker-col">3030</td>
+<td data-i18n="s5_name_saudi_cement">Saudi Cement</td>
+<td data-i18n="s5_sector_materials2">Materials</td>
+<td>22.3%</td>
+<td class="positive">16.9%</td>
+<td>8.5%</td>
+<td>0.07x</td>
+<td class="positive">7.4%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-i18n="s5_note" style="font-size:13px">Figures as of February 22, 2026, for the latest twelve months then published. D/E is borrowings divided by the market value of the shares. ROIC is the average of the last five years, so it differs from the figure for 2025 alone in our article on stc. For stc, the margin is for 2025 without one-time items (19.4% as reported). Over the twelve months to September 2025 it showed 32.7%, because that period still held the gain on the towers company. stc's dividend yield includes a special payout of SAR 2 per share. Without it, the yield is about 5%.</p>
+<p data-i18n="s5_p4">In seconds, you go from 220 companies to a focused list that meets your criteria.</p>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_s6">A Great Company at the Wrong Price Is Still a Bad Deal</h2>
+<p data-i18n="s6_p1">Finding a great company is only half the equation. The other half? How much you pay for it.</p>
+<p data-i18n="s6_p2">This is where valuation multiples come in. They don't tell you whether a company is "great" or not. They tell you how the market is pricing it relative to its financial fundamentals. Two multiples worth your attention:</p>
+<div class="multiple-grid">
+<div class="multiple-card">
+<div class="multiple-icon">P/E</div>
+<h4 data-i18n="s6_pe_title">P/E Ratio (Price-to-Earnings)</h4>
+<p data-i18n="s6_pe_body">How many years of current earnings you're paying upfront. A P/E of 30 means you're paying 30 years' worth of earnings. Is there growth to justify that? A P/E of 12 means lower expectations, but are they realistic? If the year held a large one-time item, use the normalized earnings.</p>
+</div>
+<div class="multiple-card">
+<div class="multiple-icon">EV</div>
+<h4 data-i18n="s6_ev_title">EV/EBITDA</h4>
+<p data-i18n="s6_ev_body">Strips out the effect of debt and taxes, giving you a cleaner picture of the core operations' value. Especially useful when comparing companies with different capital structures.</p>
+</div>
+</div>
+<p data-i18n="s6_p3">High multiples mean the market expects a lot. Low multiples mean it doesn't expect much. Your job is to decide: are those expectations reasonable, or inflated?</p>
+</section>
+
+<section class="article-section">
+<h2 data-i18n="h_closing">Putting It All Together</h2>
+<p data-i18n="recap_intro">Here's a summary of what we covered:</p>
+<ol class="recap-list">
+<li data-i18n="recap_1">Is the company actually profitable? (Profit margins)</li>
+<li data-i18n="recap_2">Is it building wealth or wasting it? (ROIC vs. cost of capital)</li>
+<li data-i18n="recap_3">How long to recover your investment? (Cash flow payback)</li>
+<li data-i18n="recap_4">Who benefits from the company's decisions? (Governance)</li>
+<li data-i18n="recap_5">How to filter 220+ companies to a focused list (Screener)</li>
+<li data-i18n="recap_6">How much are you paying for what you get? (Valuation multiples)</li>
+</ol>
+<p data-i18n="closing_p1">The goal of this article was not to tell you what to buy, but to give you the right framework for thinking before any purchase decision.</p>
+<p data-i18n="closing_p2">The Saudi market is growing, with more companies listing and more investors entering. That's a positive development, but only if the capital flowing in is backed by understanding rather than momentum.</p>
+<p data-i18n="closing_p5">Do the research. Read the numbers. Understand the company. Then decide.</p>
+<p data-i18n="closing_p6">That's what investing looks like. And that's why we built Usool Research.</p>
+</section>
+
+<div class="cta-box">
+<h3 data-i18n="cta_heading">See It for Yourself</h3>
+<p data-i18n="cta_body">Usool Research organizes every company's story: financials, governance, and key metrics, structured and ready for analysis. So you spend your time thinking, not searching for information.</p>
+
+<a class="cta-btn" data-i18n="cta_button" href="../../homepage.html">Start Exploring →</a>
+<p class="cta-tagline" data-i18n="cta_tagline">Look for value. Cut through the noise.</p>
+</div>
+
+<div class="disclaimer-box">
+<p data-i18n="disclaimer">Disclaimer: This article is for informational and educational purposes only. It does not constitute investment advice, a recommendation, or a solicitation to buy or sell any securities. Usool Research is not a licensed investment advisor.</p>
+</div>
+</article>
+
+    <footer class="landing-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="../../assets/logo-ar.svg" alt="Usool Research" class="footer-logo"></div>
+            <div class="footer-links">
+                <a href="../../homepage.html" data-i18n="nav_companies">Companies</a>
+                <a href="../../homepage.html?view=funds" data-i18n="nav_funds">Funds</a>
+                <a href="../index.html" data-i18n="nav_articles">Articles</a>
+                <a href="../../tools/valuation-snapshot/index.html" data-i18n="nav_tools">Tools</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><span data-i18n="footer_disclaimer">For informational purposes only. Not investment advice.</span> &nbsp;·&nbsp; © 2026 Usool Research</div>
+    </footer>
+
+    <script>const content = { en: {}, ar: {} };</script>
+    <script src="i18n-en.js"></script>
+    <script src="i18n-ar.js"></script>
+    <script src="../page.js"></script>
+</body>
+
+</html>

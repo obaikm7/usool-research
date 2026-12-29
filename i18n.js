@@ -87,6 +87,7 @@ const LABELS = {
         invested_capital: "Invested Capital*",
         ebit_reported: "Reported EBIT",
         nr_adjustment: "Non-Recurring Adj.",
+        profit_rule: "Net income for the last twelve months, 2025 and 2024 leaves out one-time gains and losses, after zakat, where the filings name them. Each is taken out of the year in which it fell. Earlier years are as reported. Sector tables and the screener use net income as reported.",
         adjusted_metrics_note: "Derived or adjusted metrics.",
 
         // Bank Financials
@@ -176,6 +177,8 @@ const LABELS = {
         return_1y: "1 Year",
         chart: "Chart",
         company_profile: "Company Profile",
+        revenue_by_geography: "Revenue by Geography",
+        customer_concentration: "Customer Concentration",
         stock_screener: "Stock Screener",
 
         // Stock Performance Tab
@@ -610,6 +613,7 @@ const LABELS = {
         period_5y: "5 Years (Ann.)",
         peer_avg: "Peer Avg",
         fund_ter: "Fund TER",
+        ter_note: "Total expense ratio: the ratio printed in the fund's annual report, otherwise the year's expenses over average daily net assets. Where the average is not published, net assets at the end of the year are used.",
         of_initial: "of initial investment",
         sharpe_ratio_5y: "Reward for Risk (5Y)",
         fof_notice_title: "Fund of Funds",
@@ -858,6 +862,7 @@ const LABELS = {
         period_5y: "5 سنوات (سنوي)",
         peer_avg: "متوسط النظراء",
         fund_ter: "نسبة مصروفات الصندوق",
+        ter_note: "نسبة مصروفات الصندوق: النسبة المنشورة في التقرير السنوي للصندوق، وإلا فمصروفات السنة مقسومة على متوسط صافي الأصول اليومي. وعند عدم نشر المتوسط يُستخدم صافي الأصول في نهاية السنة.",
         of_initial: "من الاستثمار الأولي",
         sharpe_ratio_5y: "العائد مقابل المخاطر (5 سنوات)",
         fof_notice_title: "صندوق صناديق",
@@ -936,6 +941,7 @@ const LABELS = {
         invested_capital: "*رأس المال المستثمر",
         ebit_reported: "الربح التشغيلي المُعلن",
         nr_adjustment: "تعديل البنود غير المتكررة",
+        profit_rule: "لا يشمل صافي الدخل لآخر اثني عشر شهرًا ولعامي 2025 و2024 المكاسب والخسائر غير المتكررة بعد الزكاة، متى ذكرتها القوائم المالية، ويُستبعد كل بند من السنة التي وقع فيها. أما السنوات الأسبق فكما أُعلنت. وتعتمد جداول القطاعات وأداة الفرز على صافي الدخل المعلن.",
         adjusted_metrics_note: "مؤشرات محسوبة أو معدلة.",
 
         // Bank Financials
@@ -1025,6 +1031,8 @@ const LABELS = {
         return_1y: "سنة واحدة",
         chart: "الرسم البياني",
         company_profile: "نبذة عن الشركة",
+        revenue_by_geography: "الإيرادات حسب المنطقة",
+        customer_concentration: "تركّز العملاء",
         stock_screener: "فرز الأسهم",
         
         // Research Hub

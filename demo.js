@@ -46,7 +46,7 @@
     window.getUserProfile = async () => PROFILE; window.getAccessToken = async () => VISITOR.access_token;
     window.authSignOut = window.startCheckout = () => {};
 
-    if (/\/index\.html$|\/$/.test(location.pathname) && !/tools/.test(location.pathname) && !new URLSearchParams(location.search).get('ticker')) { location.replace(HERE + 'homepage.html'); return; }
+    if (/\/index\.html$|\/$/.test(location.pathname) && !/\/(tools|articles)\//.test(location.pathname) && !new URLSearchParams(location.search).get('ticker')) { location.replace(HERE + 'homepage.html'); return; }
 
     const style = document.createElement('style');
     style.textContent = `html, body { overflow-x: clip; } .skip-link:not(:focus), .skip-to-content:not(:focus) { left: 0 !important; clip-path: inset(50%) !important; }
@@ -59,8 +59,21 @@
     document.documentElement.appendChild(style);
     let open = false; try { open = localStorage.getItem('usool_open') === '1'; } catch (e) {}
     const word = new URLSearchParams(location.search).get('w'); if (word && WORDS.includes(word.toLowerCase())) open = true;
+    /* the way to the articles on every page, and the menu button of pages with a menu row */
+    function articles() {
+        let ar = false; try { ar = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('usool_lang') || localStorage.getItem('language')) === 'ar'; } catch (e) {}
+        const link = kind => { const a = document.createElement('a'); a.href = HERE + 'articles/index.html'; a.className = kind; a.textContent = ar ? 'المقالات' : 'Articles'; return a; };
+        document.querySelectorAll('.sidebar-header .nav-section').forEach(s => { const a = link('nav-item'); a.style.cssText = 'font-weight: 600; color: var(--accent);'; s.appendChild(a); });
+        const row = document.getElementById('nav-primary'), button = document.getElementById('nav-hamburger'); if (!row) return;
+        if (!row.querySelector('a[href*="articles"], a[data-i18n="nav_articles"]')) row.insertBefore(link('nav-link'), row.querySelector('a[href*="tools/"]'));
+        if (!button) return;
+        const open = on => { row.classList.toggle('open', on); button.classList.toggle('open', on); button.setAttribute('aria-expanded', String(on)); };
+        button.addEventListener('click', e => { e.stopPropagation(); open(!row.classList.contains('open')); });
+        document.addEventListener('click', e => { if (!row.contains(e.target)) open(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+    }
     document.addEventListener('DOMContentLoaded', () => {
-        document.body.style.visibility = 'visible';
+        document.body.style.visibility = 'visible'; articles();
         if (open) { try { localStorage.setItem('usool_open', '1'); } catch (e) {} return; }
         const gate = document.createElement('div'); gate.id = 'demo-gate';
         gate.innerHTML = `<form><img src="${HERE}assets/logo-icon.svg" alt="" width="44"><h1>Usool Research</h1><p>Saudi companies and funds. Prices to 28 May 2026.<br>أدخل كلمة الدخول</p><input id="demo-word" autocomplete="off" autocapitalize="off" placeholder="Access word" aria-label="Access word"><button>Enter</button><small></small></form>`;

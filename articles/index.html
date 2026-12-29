@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="../demo.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo-icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Articles | Usool Research</title>
+    <meta name="description" content="Independent, data-driven research on Saudi listed companies and mutual funds.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="../landing.css">
+    <style>
+        body { visibility: hidden; }
+        /* ---- Research page-specific styles ---- */
+        .research-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 48px 60px;
+        }
+
+        .research-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .coming-soon-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(10, 186, 181, 0.08);
+            border: 1px solid rgba(10, 186, 181, 0.2);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ur-teal-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out) 0.2s forwards;
+        }
+
+        .coming-soon-badge .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ur-teal);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        .research-title {
+            font-size: clamp(48px, 7vw, 88px);
+            font-weight: 800;
+            color: var(--ur-green);
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out) 0.4s forwards;
+        }
+
+        .research-title .sand-dot {
+            color: var(--ur-teal);
+        }
+
+        .research-subtitle {
+            font-size: clamp(16px, 2vw, 20px);
+            font-weight: 400;
+            color: var(--ur-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out) 0.6s forwards;
+        }
+
+        .research-topics {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out) 0.8s forwards;
+        }
+
+        .topic-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--ur-white);
+            border: 1px solid rgba(26, 77, 46, 0.1);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ur-green);
+            transition: all 0.3s var(--ease-out);
+        }
+
+        .topic-tag:hover {
+            border-color: var(--ur-teal);
+            background: rgba(10, 186, 181, 0.04);
+            transform: translateY(-2px);
+        }
+
+        .topic-tag .tag-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--ur-sand);
+        }
+
+        .research-cta {
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out) 1s forwards;
+        }
+
+        /* ---- Decorative line ---- */
+        .deco-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ur-green), var(--ur-teal));
+            border-radius: 2px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out) 0.55s forwards;
+        }
+
+        /* ---- Articles section ---- */
+        .articles-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 48px 80px;
+        }
+
+        .articles-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .article-card {
+            display: block;
+            text-decoration: none;
+            background: var(--ur-white);
+            border: 1px solid rgba(26, 77, 46, 0.08);
+            border-radius: 20px;
+            padding: 36px 32px;
+            transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+            opacity: 0;
+            animation: fadeInUp 0.6s var(--ease-out) 0.4s forwards;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(26, 77, 46, 0.08);
+        }
+
+        .card-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ur-teal-dark);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .card-tag-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--ur-teal);
+        }
+
+        .card-title {
+            font-size: clamp(22px, 3vw, 28px);
+            font-weight: 700;
+            color: var(--ur-green);
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .card-excerpt {
+            font-size: 14px;
+            color: var(--ur-text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-date,
+        .card-read {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ur-text-secondary);
+        }
+
+        .card-cta {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ur-teal-dark);
+            transition: letter-spacing 0.3s;
+        }
+
+        .article-card:hover .card-cta {
+            letter-spacing: 0.5px;
+        }
+
+        /* ---- Filter bar ---- */
+        .filter-bar {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 48px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .filter-search {
+            position: relative;
+        }
+
+        .filter-search input {
+            width: 100%;
+            padding: 14px 20px 14px 44px;
+            border: 1px solid rgba(26, 77, 46, 0.12);
+            border-radius: 14px;
+            background: var(--ur-white);
+            color: var(--ur-green);
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 500;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+        }
+
+        .filter-search input:focus {
+            outline: none;
+            border-color: var(--ur-teal);
+            box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.08);
+        }
+
+        .filter-search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ur-text-secondary);
+            pointer-events: none;
+            font-size: 16px;
+            opacity: 0.5;
+        }
+
+        [data-lang="ar"] .filter-search input {
+            padding: 14px 44px 14px 20px;
+            text-align: right;
+        }
+
+        [data-lang="ar"] .filter-search-icon {
+            left: auto;
+            right: 16px;
+        }
+
+        .filter-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 7px 18px;
+            border: 1px solid rgba(26, 77, 46, 0.12);
+            border-radius: 100px;
+            background: transparent;
+            color: var(--ur-text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--ur-teal);
+            color: var(--ur-green);
+        }
+
+        .filter-pill.active {
+            background: var(--ur-green);
+            border-color: var(--ur-green);
+            color: #fff;
+        }
+
+        .filter-sort {
+            margin-left: auto;
+            padding: 7px 16px;
+            border: 1px solid rgba(26, 77, 46, 0.12);
+            border-radius: 100px;
+            background: transparent;
+            color: var(--ur-text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-sort:hover {
+            border-color: var(--ur-teal);
+            color: var(--ur-green);
+        }
+
+        [data-lang="ar"] .filter-sort {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--ur-text-secondary);
+            font-size: 15px;
+            display: none;
+        }
+
+        .no-results .no-results-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            opacity: 0.4;
+        }
+
+        .article-card.hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .research-hero {
+                padding: 100px 24px 40px;
+            }
+
+            .articles-section {
+                padding: 0 20px 60px;
+            }
+
+            .article-card {
+                padding: 28px 24px;
+            }
+
+            .filter-bar {
+                padding: 0 20px 24px;
+            }
+
+            .filter-controls {
+                gap: 6px;
+            }
+
+            .filter-pill {
+                padding: 6px 14px;
+                font-size: 12px;
+            }
+        }
+        .research-hero { min-height: auto; padding: 120px 48px 24px; }
+        .research-title { font-size: clamp(40px, 6vw, 68px); }
+        [data-lang="ar"] .research-title, [data-lang="ar"] .card-title { letter-spacing: 0; line-height: 1.4; }
+        @media (max-width: 768px) { .research-hero { padding: 96px 24px 16px; } }
+        [data-lang="ar"] .article-title, [data-lang="ar"] .article-section h2 { letter-spacing: 0; line-height: 1.45; }
+        [data-lang="ar"] .stat-value { direction: ltr; font-family: Montserrat, 'Noto Kufi Arabic', sans-serif; }
+        [data-lang="ar"] .chart-caption, [data-lang="ar"] figcaption { font-style: normal; }
+        .cta-box .cta-tagline { margin: 16px auto 0; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="landing-nav" id="landing-nav">
+        <a href="../homepage.html" class="nav-brand" aria-label="Usool Research"><img src="../assets/logo-ar.svg" alt="Usool Research" class="nav-brand-logo"></a>
+        <div class="nav-primary" id="nav-primary">
+            <a href="../homepage.html" class="nav-link" data-i18n="nav_companies">Companies</a>
+            <a href="../homepage.html?view=funds" class="nav-link" data-i18n="nav_funds">Funds</a>
+            <a href="index.html" class="nav-link" data-i18n="nav_articles" aria-current="page">Articles</a>
+            <a href="../tools/valuation-snapshot/index.html" class="nav-link" data-i18n="nav_tools">Tools</a>
+        </div>
+        <div class="nav-actions">
+            <button class="lang-toggle" id="lang-toggle" onclick="toggleLanguage()">عربي</button>
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-primary"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="research-hero">
+        <div class="hero-bg"></div>
+        <div class="research-content">
+            <div class="coming-soon-badge"><span class="badge-dot"></span> <span data-i18n="badge_label">Research &amp; Insights</span></div>
+            <h1 class="research-title"><span data-i18n="headline">Articles</span><span class="sand-dot">.</span></h1>
+            <div class="deco-line"></div>
+            <p class="research-subtitle" data-i18n="research_subtitle">Independent, data-driven research on the Saudi capital market.</p>
+            <div class="research-topics"><span class="topic-tag"><span class="tag-dot"></span> <span data-i18n="topic_1">Saudi Equities</span></span><span class="topic-tag"><span class="tag-dot"></span> <span data-i18n="topic_2">Mutual Funds</span></span><span class="topic-tag"><span class="tag-dot"></span> <span data-i18n="topic_3">Annual Reports</span></span><span class="topic-tag"><span class="tag-dot"></span> <span data-i18n="topic_4">Valuation</span></span></div>
+        </div>
+    </section>
+
+    <div class="filter-bar">
+        <div class="filter-search">
+            <span class="filter-search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input type="text" id="search-input" data-i18n-placeholder="filter_search" placeholder="Search articles..." aria-label="Search">
+        </div>
+        <div class="filter-controls">
+            <button class="filter-pill active" data-filter="all" data-i18n="filter_all">All</button>
+            <button class="filter-pill" data-filter="company" data-i18n="filter_company">Company Analysis</button>
+            <button class="filter-pill" data-filter="guide" data-i18n="filter_guide">Guide</button>
+            <button class="filter-pill" data-filter="research" data-i18n="filter_research">Research</button>
+            <button class="filter-sort" id="sort-btn">Newest ↓</button>
+        </div>
+    </div>
+
+    <section class="articles-section">
+        <div class="articles-grid">
+        <a href="article_12_fund_diversification/index.html" class="article-card" data-category="research" data-date="2026-05-01">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_12">Mutual Funds</span></div>
+            <h2 class="card-title" data-i18n="title_12">Saudi Mutual Fund Market: A Guide to Diversification</h2>
+            <p class="card-excerpt" data-i18n="text_12">198 funds and 10 years of data. One common factor explains about 69% of the movement of equity funds. How investors can achieve true portfolio diversification.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_12">May 1, 2026</span><span class="card-read" data-i18n="read_12">12 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_9_cenomi_retail/index.html" class="article-card" data-category="company" data-date="2026-04-10">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_9">Company Analysis</span></div>
+            <h2 class="card-title" data-i18n="title_9">Cenomi Retail (4240) Annual Report 2025: A Significant Turnaround and Ownership Shift</h2>
+            <p class="card-excerpt" data-i18n="text_9">Cenomi Retail is navigating one of the most significant structural turnarounds in the Saudi market. Burdened by debt and negative operating margins, the company saw a pivotal shift in 2025 as Al Futtaim Retail Company acquired a controlling 49.95% stake.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_9">April 10, 2026</span><span class="card-read" data-i18n="read_9">9 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_11_amiantit/index.html" class="article-card" data-category="company" data-date="2026-04-10">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_11">Company Analysis</span></div>
+            <h2 class="card-title" data-i18n="title_11">Amiantit (2160) Annual Report 2025: Covenant Breaches and a Restructured Balance Sheet</h2>
+            <p class="card-excerpt" data-i18n="text_11">Saudi Arabian Amiantit Co. spent the last two years engineering a significant debt restructuring, settling over SAR 885 million in bank obligations. However, the core pipe manufacturing operations remain loss-making, with a reported net loss of SAR 86.0 million in 2025, or SAR 50.0 million without one-time items.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_11">April 10, 2026</span><span class="card-read" data-i18n="read_11">7 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_10_americana_6015/index.html" class="article-card" data-category="company" data-date="2026-04-10">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_10">Company Analysis</span></div>
+            <h2 class="card-title" data-i18n="title_10">Americana Restaurants (6015) Annual Report 2025: Cash Flow and High Capital Efficiency</h2>
+            <p class="card-excerpt" data-i18n="text_10">Americana Restaurants operates as a large-scale regional franchise operator. The 2025 report reveals a business that generates high returns on capital by pairing iconic global brands with operational leverage.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_10">April 10, 2026</span><span class="card-read" data-i18n="read_10">7 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_8_jamjoom_pharma/index.html" class="article-card" data-category="company" data-date="2026-03-10">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_8">Company Analysis</span></div>
+            <h2 class="card-title" data-i18n="title_8">Jamjoom Pharma (4015) Annual Report 2025: Strong Growth, Concentrated Distribution</h2>
+            <p class="card-excerpt" data-i18n="text_8">Revenue doubled since 2021, ROIC of about 34%, and a net cash balance sheet. But gross sales equal to about 55% of net revenue go through a single affiliated distributor.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_8">March 10, 2026</span><span class="card-read" data-i18n="read_8">10 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_7_alaseel/index.html" class="article-card" data-category="company" data-date="2026-03-09">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_7">Company Analysis</span></div>
+            <h2 class="card-title" data-i18n="title_7">Thob Al Aseel (4012) Annual Report 2025: Flat Revenue, Profit Lifted by Receivables</h2>
+            <p class="card-excerpt" data-i18n="text_7">Revenue is stable. Reported net income rose 19%, but slipped 3% without one-time items. Zero bank debt, SAR 284M in cash, and a growing dividend. A closer look at Saudi Arabia’s leading thobe retailer.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_7">March 9, 2026</span><span class="card-read" data-i18n="read_7">10 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_6_leejam_sports/index.html" class="article-card" data-category="company" data-date="2026-03-05">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_6">Company Analysis</span></div>
+            <h2 class="card-title" data-i18n="title_6">Leejam Sports Annual Report 2025: Revenue Doubles, Profits Hit a Wall</h2>
+            <p class="card-excerpt" data-i18n="text_6">Revenue has nearly doubled since 2021, but 2025 net income dropped 34% as reported, and 19% without one-time items. A look at the expansion engine, lease leverage, and governance behind Fitness Time.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_6">March 5, 2026</span><span class="card-read" data-i18n="read_6">10 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_5_jarir/index.html" class="article-card" data-category="company" data-date="2026-03-04">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_5">Company Analysis</span></div>
+            <h2 class="card-title" data-i18n="title_5">Jarir Marketing: Revenue Grows, Margins Stay Put</h2>
+            <p class="card-excerpt" data-i18n="text_5">Revenue has climbed 22% from 2020 to 2025, yet reported net income is only 5% higher. A closer look at margin compression, capital efficiency, and the near-100% dividend payout.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_5">March 4, 2026</span><span class="card-read" data-i18n="read_5">10 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_4_alsaif_gallery/index.html" class="article-card" data-category="company" data-date="2026-03-02">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_4">Company Analysis</span></div>
+            <h2 class="card-title" data-i18n="title_4">AlSaif Gallery (4192) Annual Report 2025: Margins Recover, with a Look at Related-Party Transactions</h2>
+            <p class="card-excerpt" data-i18n="text_4">Revenue, profitability, and the related-party transactions listed in AlSaif Gallery’s 2025 annual report.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_4">March 2, 2026</span><span class="card-read" data-i18n="read_4">10 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_3_stc_annual_2025/index.html" class="article-card" data-category="company" data-date="2026-03-02">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_3">Company Analysis</span></div>
+            <h2 class="card-title" data-i18n="title_3">stc Group Annual Report 2025: Beyond the Record Headlines</h2>
+            <p class="card-excerpt" data-i18n="text_3">What the 2025 annual report actually shows about normalized profit, cash flow, and dividends — beyond the SAR 77.8 billion revenue headline.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_3">March 2, 2026</span><span class="card-read" data-i18n="read_3">10 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_2_how_to_read_a_company/index.html" class="article-card" data-category="guide" data-date="2026-02-18">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_2">Guide</span></div>
+            <h2 class="card-title" data-i18n="title_2">How to Read a Company: Before You Buy Its Stock</h2>
+            <p class="card-excerpt" data-i18n="text_2">Six fundamentals every investor should check before buying any stock.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_2">February 18, 2026</span><span class="card-read" data-i18n="read_2">8 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        <a href="article_1_mutual_funds_2025/index.html" class="article-card" data-category="research" data-date="2026-02-14">
+            <div class="card-tag"><span class="card-tag-dot"></span> <span data-i18n="tag_1">Research</span></div>
+            <h2 class="card-title" data-i18n="title_1">Saudi Mutual Funds: 2025 Performance Review</h2>
+            <p class="card-excerpt" data-i18n="text_1">How 212 Saudi mutual funds performed in 2025. Who won, who lost, and what the numbers say.</p>
+            <div class="card-meta"><span class="card-date" data-i18n="date_1">February 14, 2026</span><span class="card-read" data-i18n="read_1">10 min read</span></div>
+            <span class="card-cta" data-i18n="card_cta">Read Article →</span>
+        </a>
+        </div>
+        <div class="no-results" id="no-results"><p data-i18n="filter_no_results">No articles match your search.</p></div>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="../assets/logo-ar.svg" alt="Usool Research" class="footer-logo"></div>
+            <div class="footer-links">
+                <a href="../homepage.html" data-i18n="nav_companies">Companies</a>
+                <a href="../homepage.html?view=funds" data-i18n="nav_funds">Funds</a>
+                <a href="index.html" data-i18n="nav_articles">Articles</a>
+                <a href="../tools/valuation-snapshot/index.html" data-i18n="nav_tools">Tools</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><span data-i18n="footer_disclaimer">For informational purposes only. Not investment advice.</span> &nbsp;·&nbsp; © 2026 Usool Research</div>
+    </footer>
+
+    <script>
+        const content = {
+  "en": {
+    "badge_label": "Research & Insights",
+    "research_subtitle": "Independent, data-driven research on the Saudi capital market.",
+    "card_cta": "Read Article →",
+    "filter_all": "All",
+    "filter_company": "Company Analysis",
+    "filter_guide": "Guide",
+    "filter_research": "Research",
+    "filter_newest": "Newest ↓",
+    "filter_oldest": "Oldest ↓",
+    "filter_search": "Search articles...",
+    "filter_no_results": "No articles match your search.",
+    "headline": "Articles",
+    "page_title": "Articles | Usool Research",
+    "title_12": "Saudi Mutual Fund Market: A Guide to Diversification",
+    "text_12": "198 funds and 10 years of data. One common factor explains about 69% of the movement of equity funds. How investors can achieve true portfolio diversification.",
+    "date_12": "May 1, 2026",
+    "read_12": "12 min read",
+    "tag_12": "Mutual Funds",
+    "title_9": "Cenomi Retail (4240) Annual Report 2025: A Significant Turnaround and Ownership Shift",
+    "text_9": "Cenomi Retail is navigating one of the most significant structural turnarounds in the Saudi market. Burdened by debt and negative operating margins, the company saw a pivotal shift in 2025 as Al Futtaim Retail Company acquired a controlling 49.95% stake.",
+    "date_9": "April 10, 2026",
+    "read_9": "9 min read",
+    "tag_9": "Company Analysis",
+    "title_11": "Amiantit (2160) Annual Report 2025: Covenant Breaches and a Restructured Balance Sheet",
+    "text_11": "Saudi Arabian Amiantit Co. spent the last two years engineering a significant debt restructuring, settling over SAR 885 million in bank obligations. However, the core pipe manufacturing operations remain loss-making, with a reported net loss of SAR 86.0 million in 2025, or SAR 50.0 million without one-time items.",
+    "date_11": "April 10, 2026",
+    "read_11": "7 min read",
+    "tag_11": "Company Analysis",
+    "title_10": "Americana Restaurants (6015) Annual Report 2025: Cash Flow and High Capital Efficiency",
+    "text_10": "Americana Restaurants operates as a large-scale regional franchise operator. The 2025 report reveals a business that generates high returns on capital by pairing iconic global brands with operational leverage.",
+    "date_10": "April 10, 2026",
+    "read_10": "7 min read",
+    "tag_10": "Company Analysis",
+    "title_8": "Jamjoom Pharma (4015) Annual Report 2025: Strong Growth, Concentrated Distribution",
+    "text_8": "Revenue doubled since 2021, ROIC of about 34%, and a net cash balance sheet. But gross sales equal to about 55% of net revenue go through a single affiliated distributor.",
+    "date_8": "March 10, 2026",
+    "read_8": "10 min read",
+    "tag_8": "Company Analysis",
+    "title_7": "Thob Al Aseel (4012) Annual Report 2025: Flat Revenue, Profit Lifted by Receivables",
+    "text_7": "Revenue is stable. Reported net income rose 19%, but slipped 3% without one-time items. Zero bank debt, SAR 284M in cash, and a growing dividend. A closer look at Saudi Arabia’s leading thobe retailer.",
+    "date_7": "March 9, 2026",
+    "read_7": "10 min read",
+    "tag_7": "Company Analysis",
+    "title_6": "Leejam Sports Annual Report 2025: Revenue Doubles, Profits Hit a Wall",
+    "text_6": "Revenue has nearly doubled since 2021, but 2025 net income dropped 34% as reported, and 19% without one-time items. A look at the expansion engine, lease leverage, and governance behind Fitness Time.",
+    "date_6": "March 5, 2026",
+    "read_6": "10 min read",
+    "tag_6": "Company Analysis",
+    "title_5": "Jarir Marketing: Revenue Grows, Margins Stay Put",
+    "text_5": "Revenue has climbed 22% from 2020 to 2025, yet reported net income is only 5% higher. A closer look at margin compression, capital efficiency, and the near-100% dividend payout.",
+    "date_5": "March 4, 2026",
+    "read_5": "10 min read",
+    "tag_5": "Company Analysis",
+    "title_4": "AlSaif Gallery (4192) Annual Report 2025: Margins Recover, with a Look at Related-Party Transactions",
+    "text_4": "Revenue, profitability, and the related-party transactions listed in AlSaif Gallery’s 2025 annual report.",
+    "date_4": "March 2, 2026",
+    "read_4": "10 min read",
+    "tag_4": "Company Analysis",
+    "title_3": "stc Group Annual Report 2025: Beyond the Record Headlines",
+    "text_3": "What the 2025 annual report actually shows about normalized profit, cash flow, and dividends — beyond the SAR 77.8 billion revenue headline.",
+    "date_3": "March 2, 2026",
+    "read_3": "10 min read",
+    "tag_3": "Company Analysis",
+    "title_2": "How to Read a Company: Before You Buy Its Stock",
+    "text_2": "Six fundamentals every investor should check before buying any stock.",
+    "date_2": "February 18, 2026",
+    "read_2": "8 min read",
+    "tag_2": "Guide",
+    "title_1": "Saudi Mutual Funds: 2025 Performance Review",
+    "text_1": "How 212 Saudi mutual funds performed in 2025. Who won, who lost, and what the numbers say.",
+    "date_1": "February 14, 2026",
+    "read_1": "10 min read",
+    "tag_1": "Research",
+    "topic_1": "Saudi Equities",
+    "topic_2": "Mutual Funds",
+    "topic_3": "Annual Reports",
+    "topic_4": "Valuation"
+  },
+  "ar": {
+    "badge_label": "أبحاث ورؤى",
+    "research_subtitle": "أبحاث مستقلة مبنية على البيانات حول سوق المال السعودي.",
+    "card_cta": "اقرأ المقال ←",
+    "filter_all": "الكل",
+    "filter_company": "تحليل شركة",
+    "filter_guide": "دليل",
+    "filter_research": "بحث",
+    "filter_newest": "الأحدث ↓",
+    "filter_oldest": "الأقدم ↓",
+    "filter_search": "ابحث في المقالات...",
+    "filter_no_results": "لا توجد مقالات مطابقة لبحثك.",
+    "headline": "المقالات",
+    "page_title": "المقالات | أصول ريسيرش",
+    "title_12": "سوق الصناديق الاستثمارية السعودية: دليل التنويع",
+    "text_12": "198 صندوقاً و10 سنوات من البيانات. عامل مشترك واحد يفسّر نحو 69% من حركة صناديق الأسهم. كيف يحقق المستثمر تنويعاً حقيقياً. (المقال بالإنجليزية)",
+    "date_12": "١ مايو ٢٠٢٦",
+    "read_12": "١٢ دقيقة قراءة",
+    "tag_12": "الصناديق الاستثمارية",
+    "title_9": "سينومي ريتيل (4240) — التقرير السنوي 2025: تحول هيكلي وتغير في الملكية",
+    "text_9": "تخوض سينومي ريتيل واحدة من أهم التحولات الهيكلية في السوق السعودي. ورغم أعباء الديون والهوامش التشغيلية السالبة، شهدت الشركة في 2025 تغيراً جوهرياً استحوذت بموجبه شركة الفطيم على حصة مسيطرة بنسبة 49.95%.",
+    "date_9": "١٠ أبريل ٢٠٢٦",
+    "read_9": "٩ دقائق قراءة",
+    "tag_9": "تحليل شركة",
+    "title_11": "أميانتيت (2160) — التقرير السنوي 2025: خرق المواثيق المالية وميزانية أُعيدت هيكلتها",
+    "text_11": "أمضت شركة أميانتيت العربية السعودية العامين الماضيين في هندسة إعادة هيكلة واسعة لديونها، مسوّية التزامات بنكية تجاوزت 885 مليون ريال. إلا أن عمليات تصنيع الأنابيب الأساسية لا تزال تسجل خسائر، بخسارة صافية معلنة بلغت 86.0 مليون ريال في 2025، أو 50.0 مليون ريال بعد استبعاد البنود غير المتكررة.",
+    "date_11": "١٠ أبريل ٢٠٢٦",
+    "read_11": "٧ دقائق قراءة",
+    "tag_11": "تحليل شركة",
+    "title_10": "أمريكانا للمطاعم (6015) — التقرير السنوي 2025: تدفقات نقدية قوية وكفاءة رأسمالية عالية",
+    "text_10": "تعمل أمريكانا للمطاعم كمحرك إقليمي ضخم وعالي السرعة للامتيازات التجارية. ويظهر تقرير 2025 عملاً يولد عوائد متميزة على رأس المال.",
+    "date_10": "١٠ أبريل ٢٠٢٦",
+    "read_10": "٧ دقائق قراءة",
+    "tag_10": "تحليل شركة",
+    "title_8": "جمجوم فارما (4015) — التقرير السنوي 2025: نمو قوي، توزيع مركّز",
+    "text_8": "الإيرادات تضاعفت منذ 2021، وعائد على رأس المال المستثمر نحو 34%، وميزانية خالية من الديون. لكن مبيعات إجمالية تعادل نحو 55% من صافي الإيرادات تمر عبر موزع واحد ذي علاقة.",
+    "date_8": "١٠ مارس ٢٠٢٦",
+    "read_8": "١٠ دقائق قراءة",
+    "tag_8": "تحليل شركة",
+    "title_7": "ثوب الأصيل (4012) — التقرير السنوي 2025: إيرادات مستقرة، وربح رفعته الذمم المدينة",
+    "text_7": "إيرادات مستقرة. الربح المعلن ارتفع 19% لكنه تراجع 3% بعد استبعاد البنود غير المتكررة. صفر ديون مصرفية، و284 مليون ريال نقداً، وتوزيعات متنامية. نظرة على الشركة الرائدة في الأثواب في المملكة.",
+    "date_7": "٩ مارس ٢٠٢٦",
+    "read_7": "١٠ دقائق قراءة",
+    "tag_7": "تحليل شركة",
+    "title_6": "لجام للرياضة — التقرير السنوي 2025: الإيرادات تتضاعف.. لكن أين الأرباح؟",
+    "text_6": "الإيرادات تضاعفت تقريباً منذ ٢٠٢١، لكن صافي الربح المعلن انخفض ٣٤٪ في ٢٠٢٥، و١٩٪ بعد استبعاد البنود غير المتكررة. نظرة على محرك التوسع والرافعة المالية والحوكمة.",
+    "date_6": "٥ مارس ٢٠٢٦",
+    "read_6": "١٠ دقائق قراءة",
+    "tag_6": "تحليل شركة",
+    "title_5": "جرير: الإيرادات تنمو والهوامش تراوح مكانها",
+    "text_5": "نمت الإيرادات ٢٢٪ بين ٢٠٢٠ و٢٠٢٥، لكن صافي الربح المعلن لم يزد سوى ٥٪. نظرة معمّقة في ضغط الهوامش وكفاءة رأس المال وسياسة التوزيعات.",
+    "date_5": "٤ مارس ٢٠٢٦",
+    "read_5": "١٠ دقائق قراءة",
+    "tag_5": "تحليل شركة",
+    "title_4": "السيف غاليري (4192) — التقرير السنوي 2025: تعافي الهوامش، ونظرة على المعاملات مع الأطراف ذات العلاقة",
+    "text_4": "الإيرادات والربحية والمعاملات مع الأطراف ذات العلاقة التي يوردها التقرير السنوي 2025.",
+    "date_4": "٢ مارس ٢٠٢٦",
+    "read_4": "١٠ دقائق قراءة",
+    "tag_4": "تحليل شركة",
+    "title_3": "مجموعة stc — التقرير السنوي 2025: ما وراء العناوين القياسية",
+    "text_3": "ما يكشفه التقرير السنوي ٢٠٢٥ عن الربح بعد استبعاد البنود غير المتكررة والتدفقات النقدية والتوزيعات، وراء عنوان الإيرادات البالغة ٧٧.٨ مليار ريال.",
+    "date_3": "٢ مارس ٢٠٢٦",
+    "read_3": "١٠ دقائق قراءة",
+    "tag_3": "تحليل شركة",
+    "title_2": "كيف تقرأ الشركة: قبل أن تشتري سهمها",
+    "text_2": "ستة أمور يحتاج كل مستثمر أن يتأكد منها قبل أن يشتري أي سهم.",
+    "date_2": "١٨ فبراير ٢٠٢٦",
+    "read_2": "٨ دقائق قراءة",
+    "tag_2": "دليل",
+    "title_1": "الصناديق الاستثمارية السعودية: مراجعة أداء ٢٠٢٥",
+    "text_1": "أداء ٢١٢ صندوقاً استثمارياً سعودياً في ٢٠٢٥. مَن ربح، ومَن خسر، وماذا تقول الأرقام.",
+    "date_1": "١٤ فبراير ٢٠٢٦",
+    "read_1": "١٠ دقائق قراءة",
+    "tag_1": "أبحاث",
+    "topic_1": "الأسهم السعودية",
+    "topic_2": "الصناديق الاستثمارية",
+    "topic_3": "التقارير السنوية",
+    "topic_4": "التقييم"
+  }
+};
+        (function () {
+            const grid = document.querySelector('.articles-grid'), search = document.getElementById('search-input'), sort = document.getElementById('sort-btn');
+            let newest = true, kind = 'all';
+            const label = () => { sort.textContent = window.pageWord ? pageWord(newest ? 'filter_newest' : 'filter_oldest') : sort.textContent; };
+            function show() {
+                const q = search.value.toLowerCase().trim(); let n = 0;
+                grid.querySelectorAll('.article-card').forEach(c => { const on = (kind === 'all' || c.dataset.category === kind) && (!q || c.textContent.toLowerCase().includes(q)); c.classList.toggle('hidden', !on); n += on; });
+                document.getElementById('no-results').style.display = n ? 'none' : 'block';
+            }
+            document.querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => { document.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x === p)); kind = p.dataset.filter; show(); }));
+            search.addEventListener('input', show);
+            sort.addEventListener('click', () => { newest = !newest; label(); [...grid.children].sort((a, b) => (newest ? -1 : 1) * a.dataset.date.localeCompare(b.dataset.date)).forEach(c => grid.appendChild(c)); });
+            document.addEventListener('language', () => { setTimeout(label); show(); });
+        })();
+    </script>
+    <script src="page.js"></script>
+</body>
+
+</html>

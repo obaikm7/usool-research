@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-only="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="../../demo.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../../assets/logo-icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Saudi Mutual Fund Market: A Guide to Diversification | Usool Research</title>
+    <meta name="description" content="198 funds and 10 years of data. One common factor explains about 69% of the movement of equity funds. How investors can achieve true portfolio diversification.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="../../landing.css">
+    <style>
+        body { visibility: hidden; }
+        .article-wrapper { max-width: 860px; margin: 0 auto; padding: 140px 32px 80px; }
+        .article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; opacity: 0; animation: fadeInUp 0.6s var(--ease-out) 0.1s forwards; }
+        .article-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(10,186,181,0.08); border: 1px solid rgba(10,186,181,0.2); padding: 6px 16px; border-radius: 100px; font-size: 12px; font-weight: 700; color: var(--ur-teal-dark); letter-spacing: 1.5px; text-transform: uppercase; }
+        .article-tag .tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ur-teal); }
+        .article-date, .article-reading-time { font-size: 13px; color: var(--ur-text-secondary); font-weight: 500; }
+        .article-title { font-size: clamp(32px,5vw,52px); font-weight: 800; color: var(--ur-green); letter-spacing: -1.5px; line-height: 1.12; margin-bottom: 20px; opacity: 0; animation: fadeInUp 0.6s var(--ease-out) 0.2s forwards; }
+        .article-title .accent { color: var(--ur-teal); }
+        .article-subtitle { font-size: clamp(15px,1.8vw,18px); color: var(--ur-text-secondary); line-height: 1.7; margin-bottom: 40px; opacity: 0; animation: fadeInUp 0.6s var(--ease-out) 0.3s forwards; }
+        .article-divider { width: 50px; height: 3px; background: linear-gradient(90deg, var(--ur-green), var(--ur-teal)); border-radius: 2px; margin-bottom: 40px; opacity: 0; animation: fadeInUp 0.6s var(--ease-out) 0.35s forwards; }
+        .article-section { margin-bottom: 48px; }
+        .article-section h2 { font-size: clamp(20px,3vw,28px); font-weight: 700; color: var(--ur-green); letter-spacing: -0.5px; margin-bottom: 18px; }
+        .article-section p { font-size: 15px; color: var(--ur-text-secondary); line-height: 1.8; margin-bottom: 16px; }
+        .highlight-number { font-weight: 800; color: var(--ur-teal-dark); }
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 16px; margin-bottom: 32px; }
+        .stat-card { background: var(--ur-white); border: 1px solid rgba(26,77,46,0.08); border-radius: 16px; padding: 24px; text-align: center; transition: transform 0.3s var(--ease-out), box-shadow 0.3s; }
+        .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,77,46,0.06); }
+        .stat-value { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px; }
+        .stat-value.positive { color: var(--ur-teal-dark); }
+        .stat-value.negative { color: #d94f4f; }
+        .stat-value.neutral { color: var(--ur-green); }
+        .stat-label { font-size: 12px; font-weight: 600; color: var(--ur-text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+        .chart-figure { margin: 32px 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(26,77,46,0.08); }
+        .chart-figure img { width: 100%; height: auto; display: block; }
+        .chart-caption { padding: 12px 20px; font-size: 13px; color: var(--ur-text-secondary); background: rgba(26,77,46,0.02); line-height: 1.6; }
+        .takeaway-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; margin: 32px 0; }
+        .takeaway-card { background: var(--ur-white); border: 1px solid rgba(26,77,46,0.08); border-radius: 16px; padding: 28px; transition: transform 0.3s; }
+        .takeaway-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,77,46,0.06); }
+        .takeaway-card .takeaway-num { font-size: 32px; font-weight: 800; color: var(--ur-teal); margin-bottom: 8px; }
+        .takeaway-card h3 { font-size: 16px; font-weight: 700; color: var(--ur-green); margin-bottom: 8px; }
+        .takeaway-card p { font-size: 14px; color: var(--ur-text-secondary); line-height: 1.7; margin: 0; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .data-table thead th { background: var(--ur-green); color: #fff; font-weight: 600; padding: 14px 16px; text-align: left; white-space: nowrap; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .data-table tbody td { padding: 12px 16px; border-bottom: 1px solid rgba(26,77,46,0.06); }
+        .data-table tbody tr:hover { background: rgba(10,186,181,0.03); }
+        .table-container { overflow-x: auto; border-radius: 16px; border: 1px solid rgba(26,77,46,0.08); margin-bottom: 24px; }
+        .methodology-box { background: rgba(26,77,46,0.03); border: 1px solid rgba(26,77,46,0.1); border-radius: 16px; padding: 28px 32px; margin: 32px 0; }
+        .methodology-box h3 { font-size: 16px; font-weight: 700; color: var(--ur-green); margin-bottom: 12px; }
+        .methodology-box p, .methodology-box li { font-size: 13px; color: var(--ur-text-secondary); line-height: 1.7; }
+        .methodology-box ul { padding-left: 20px; margin: 8px 0; }
+        .disclaimer-box { background: rgba(217,79,79,0.04); border: 1px solid rgba(217,79,79,0.12); border-radius: 16px; padding: 24px 28px; margin: 32px 0; }
+        .disclaimer-box h3 { font-size: 14px; font-weight: 700; color: #d94f4f; margin-bottom: 8px; }
+        .disclaimer-box p { font-size: 13px; color: var(--ur-text-secondary); line-height: 1.7; margin: 0; }
+        
+        .cta-box { background: linear-gradient(135deg, rgba(26, 77, 46, .06) 0%, rgba(26, 77, 46, .02) 100%); border: 1px solid rgba(26, 77, 46, .12); border-radius: 16px; padding: 32px 36px; text-align: center; margin-bottom: 24px; }
+        .cta-box h3 { font-size: 20px; font-weight: 700; color: var(--ur-text-primary, #1a4d2e); margin: 0 0 12px; }
+        .cta-box p { font-size: 14px; color: var(--ur-text-secondary); line-height: 1.7; margin: 0 auto 16px; max-width: 540px; }
+        .cta-btn { display: inline-block; padding: 12px 28px; background: var(--ur-green); color: #fff; font-size: 14px; font-weight: 600; border-radius: 8px; text-decoration: none; transition: background .2s ease, transform .15s ease; }
+        .cta-btn:hover { background: #15693a; transform: translateY(-1px); }
+        .cta-tagline { font-size: 13px; color: var(--ur-text-secondary); margin-top: 16px; font-weight: 500; }
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ur-teal-dark); text-decoration: none; margin-bottom: 24px; }
+        .back-link:hover { color: var(--ur-green); }
+        @media (max-width: 768px) { .article-wrapper { padding: 120px 20px 60px; } .stats-row { grid-template-columns: repeat(2,1fr); } }
+    
+        [data-lang="ar"] .article-title, [data-lang="ar"] .article-section h2 { letter-spacing: 0; line-height: 1.45; }
+        [data-lang="ar"] .stat-value { direction: ltr; font-family: Montserrat, 'Noto Kufi Arabic', sans-serif; }
+        [data-lang="ar"] .chart-caption, [data-lang="ar"] figcaption { font-style: normal; }
+        .cta-box .cta-tagline { margin: 16px auto 0; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="landing-nav" id="landing-nav">
+        <a href="../../homepage.html" class="nav-brand" aria-label="Usool Research"><img src="../../assets/logo-ar.svg" alt="Usool Research" class="nav-brand-logo"></a>
+        <div class="nav-primary" id="nav-primary">
+            <a href="../../homepage.html" class="nav-link" data-i18n="nav_companies">Companies</a>
+            <a href="../../homepage.html?view=funds" class="nav-link" data-i18n="nav_funds">Funds</a>
+            <a href="../index.html" class="nav-link" data-i18n="nav_articles" aria-current="page">Articles</a>
+            <a href="../../tools/valuation-snapshot/index.html" class="nav-link" data-i18n="nav_tools">Tools</a>
+        </div>
+        <div class="nav-actions">
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-primary"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <article class="article-wrapper">
+<a class="back-link" data-i18n="back_link" href="../index.html">← All Articles</a>
+<p id="english-only" dir="rtl" lang="ar" hidden style="font-size:14px;color:var(--ur-text-secondary);margin:0 0 20px">هذا المقال متاح باللغة الإنجليزية فقط.</p>
+        <div class="article-meta">
+<span class="article-tag"><span class="tag-dot"></span>Mutual Funds</span>
+<span class="article-date">May 2026 · Updated December 29, 2026</span>
+<span class="article-reading-time">12 min read</span>
+</div>
+<h1 class="article-title">
+            Saudi Mutual Fund Market:<br/><span class="accent">A Guide to Diversification</span>
+</h1>
+<p class="article-subtitle">
+            198 funds. 10 years of data. How investors can achieve true portfolio diversification using the funds currently offered in the Saudi market.
+        </p>
+<div class="article-divider"></div>
+
+<div class="stats-row" id="hero-stats">
+<div class="stat-card"><div class="stat-value neutral">198</div><div class="stat-label">Funds Analyzed</div></div>
+<div class="stat-card"><div class="stat-value negative">0.80</div><div class="stat-label">Avg Equity Correlation</div></div>
+<div class="stat-card"><div class="stat-value negative">69%</div><div class="stat-label">Explained by One Factor</div></div>
+<div class="stat-card"><div class="stat-value positive">0.24</div><div class="stat-label">Best 5-Fund Basket Corr.</div></div>
+</div>
+
+<section class="article-section" id="s1-illusion">
+<h2>The State of Fund Diversification</h2>
+<p>The Saudi mutual fund market has grown significantly, offering investors access to local, regional, and global asset classes. The question for investors: <strong>how can one achieve true portfolio diversification using the current fund offerings?</strong></p>
+<p>We analyzed <span class="highlight-number">198 open-ended mutual funds</span> offered by asset managers in the Saudi market, counting a fund with several unit classes once and requiring at least three years of weekly return data from 2015 to 2026. The data reveals that holding multiple funds does not inherently guarantee diversification.</p>
+<h2>The Illusion of Choice</h2>
+<p>The 30 largest funds that invest in Saudi equities share an average pairwise correlation of <span class="highlight-number">0.80</span>. In practical terms, they move together. Holding five domestic equity funds from five different managers provides redundancy, not diversification.</p>
+<figure class="chart-figure">
+<img alt="Correlation heatmap of the 30 largest Saudi equity funds, average 0.80" loading="lazy" src="images/correlation_heatmap.png"/>
+<figcaption class="chart-caption">Pairwise correlation among the 30 largest Saudi equity funds by AUM, 2015-2026. Warmer colors indicate higher correlation. The clustering reveals blocks of near-identical behavior.</figcaption>
+</figure>
+<p>The heatmap above illustrates this. Ordered by hierarchical clustering, the funds form tight blocks of orange and red. A few funds at the edges, such as the two GIB funds, the Kamco fund and the anb capital IPO fund, move somewhat less closely with the rest, at about 0.7 on average. However, the core of the domestic equity fund market behaves as a single trade.</p>
+</section>
+
+<section class="article-section" id="s2-hidden-factor">
+<h2>One Common Factor</h2>
+<p>These funds move together because they load on a single factor: the broad Saudi market. Using principal component analysis (PCA) on the weekly returns of 85 equity funds, we find that the first principal component explains approximately <span class="highlight-number">69%</span> of all equity fund variance on average. It follows the market closely: its correlation with TASI is 0.92. The first five components together explain about 87%.</p>
+<p>We track this concentration over time using the <strong>Absorption Ratio</strong>, a measure that captures how much of a market's total variance is explained by its dominant factors, here the first five. A high Absorption Ratio means everything moves in lockstep. A lower ratio signals genuine dispersion.</p>
+<figure class="chart-figure">
+<img alt="Share of the variance of 85 equity funds explained by the first factor (69% on average) and by the first five factors (87% on average)" loading="lazy" src="images/absorption_ratio.png"/>
+<figcaption class="chart-caption">Share of variance explained in rolling 52-week windows across 85 equity funds. Dark line: the first factor alone, between 60% and 82%. Light line: the first five factors together (the Absorption Ratio), between 79% and 94%. Shaded zones mark the 2015 oil crash, COVID-19, and the 2022 rate shock.</figcaption>
+</figure>
+<p>The first factor never explains less than about 60% of the movement. Even in calm periods, these equity funds are dominated by a single factor. In the windows that hold the COVID-19 fall, its share rises to about 80%, and the first five factors together reach 94%.</p>
+</section>
+
+<section class="article-section" id="s3-crisis">
+<h2>When Diversification Fails</h2>
+<p>Correlations between assets tend to increase during market downturns. We tested this in the Saudi fund market by splitting our sample into up-market weeks (top 25% of market returns) and down-market weeks (bottom 25%).</p>
+<figure class="chart-figure">
+<img alt="Correlation of each fund category with TASI in the best and in the worst 25% of weeks" loading="lazy" src="images/crisis_correlations.png"/>
+<figcaption class="chart-caption">Average correlation of each fund category with the broad market during up-market weeks vs. down-market weeks. Equity and multi-asset correlations rise in downturns. Money market and sukuk funds stay at 0.21 or below in both regimes.</figcaption>
+</figure>
+<p>Equity funds show a correlation of 0.79 with the broad market in up weeks, rising to 0.85 in down weeks. Multi-asset funds follow a similar pattern, from 0.51 to 0.61. Money market and fixed income funds show low correlation, slightly below zero in up weeks and about 0.2 in down weeks, as they are different asset classes entirely. Within equities, the dominant market factor persists during a downturn.</p>
+<figure class="chart-figure">
+<img alt="Maximum drawdown and recovery time by category" loading="lazy" src="images/drawdown_recovery.png"/>
+<figcaption class="chart-caption">Maximum drawdown and recovery time by fund category, 2015-2026. Equity funds experienced a 35% drawdown and needed 246 weeks (nearly 5 years) from the low to recover. Money market funds lost less than 1% and recovered in 8 weeks. Unit prices, before any income paid out.</figcaption>
+</figure>
+<div class="table-container">
+<table class="data-table" id="drawdown-table">
+<thead><tr><th>Category</th><th>Max Drawdown</th><th>Recovery</th><th>Total Return</th></tr></thead>
+<tbody>
+<tr><td><strong>Equity</strong></td><td style="color:#d94f4f">-35.0%</td><td>246 weeks</td><td>+111.0%</td></tr>
+<tr><td>Balanced</td><td style="color:#d94f4f">-16.8%</td><td>124 weeks</td><td>+71.3%</td></tr>
+<tr><td>Multi-Asset</td><td style="color:#d94f4f">-14.9%</td><td>101 weeks</td><td>+73.6%</td></tr>
+<tr><td>Fixed Income / Sukuk</td><td>-6.2%</td><td>91 weeks</td><td>+20.1%</td></tr>
+<tr><td><strong>Money Market</strong></td><td>-0.2%</td><td>8 weeks</td><td>+31.9%</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="article-section" id="s3b-ceiling">
+<h2>The Equity Diversification Ceiling</h2>
+<p>To test if careful fund selection can reduce correlation, we built minimum-correlation equity baskets of increasing size using a greedy algorithm that selects each additional fund to minimize the portfolio's average pairwise correlation.</p>
+<figure class="chart-figure">
+<img alt="Average correlation by basket size: largest funds against funds chosen for low correlation" loading="lazy" src="images/equity_ceiling.png"/>
+<figcaption class="chart-caption">The diversification ceiling within equity funds. The optimized basket (green) achieves dramatically lower correlation than naïve top-AUM selection (red), but the optimized 20-fund equity basket already stands at 0.38 average correlation.</figcaption>
+</figure>
+<p>Two findings stand out. First, an optimized 5-fund basket achieves an average correlation of <span class="highlight-number">0.24</span>, compared to 0.86 for a top-5 by AUM. Buying the largest funds provides minimal diversification benefit. Second, as the basket grows, even optimized selection rises toward 0.38. Full diversification requires stepping outside the equity category.</p>
+<div class="methodology-box" style="margin-top: 32px; border-left: 3px solid var(--ur-teal-dark);">
+<h3>Why Optimize for Correlation Instead of Returns?</h3>
+<p>When building a basket of funds, it can be tempting to select those with the highest historical returns. However, past performance is famously difficult to project into the future. In contrast, the correlation between different markets is structurally much more stable over time. By optimizing for low correlation, we focus on genuine diversification—ensuring the portfolio includes assets that react differently to economic events, rather than simply concentrating risk in recent top performers. We tested this: five funds chosen on the first half of the period only (0.24) still show an average correlation of 0.27 in the second half.</p>
+</div>
+</section>
+
+<section class="article-section" id="s4-basket">
+<h2>Building a Smarter Equity Portfolio</h2>
+<p>The funds that provide this diversification rely on <strong>other markets and newly listed companies</strong>. The optimized baskets selected by the algorithm include:</p>
+<div class="table-container">
+<table class="data-table" id="basket-table">
+<thead><tr><th>#</th><th>Fund</th><th>Diversification Role</th></tr></thead>
+<tbody>
+<tr style="background-color: rgba(13,148,136,0.08);"><td colspan="3" style="text-align: center; font-weight: 600; color: var(--ur-teal-dark); font-size: 0.9em; letter-spacing: 0.5px; text-transform: uppercase;">The 5-Fund Core Basket (Equal Weight: 20% Each)</td></tr>
+<tr><td>1</td><td><strong>Jadwa Saudi Equity Fund</strong></td><td>Core Saudi large-cap exposure</td></tr>
+<tr><td>2</td><td><strong>SNB Capital China Equity Fund</strong></td><td>China market exposure, low correlation</td></tr>
+<tr><td>3</td><td><strong>BMK IPO Fund</strong></td><td>Newly listed company exposure</td></tr>
+<tr><td>4</td><td><strong>Aljazira Japanese Equities Fund</strong></td><td>Japanese market exposure, low correlation</td></tr>
+<tr><td>5</td><td><strong>Yaqeen IPO Fund</strong></td><td>Newly listed company exposure</td></tr>
+<tr style="background-color: rgba(13,148,136,0.08); border-top: 2px solid var(--ur-teal-light);"><td colspan="3" style="text-align: center; font-weight: 600; color: var(--ur-teal-dark); font-size: 0.9em; letter-spacing: 0.5px; text-transform: uppercase;">Expanded 10-Fund Basket (Equal Weight: 10% Each)</td></tr>
+<tr><td>6</td><td><strong>Riyad Gulf Equity Fund (ex-Saudi)</strong></td><td>Regional GCC exposure outside Saudi</td></tr>
+<tr><td>7</td><td><strong>BMK Saudi Equity Fund</strong></td><td>Active domestic equity exposure</td></tr>
+<tr><td>8</td><td><strong>Aljazira European Equities Fund</strong></td><td>European market exposure, low correlation</td></tr>
+<tr><td>9</td><td><strong>Alawwal Periodical Income Fund</strong></td><td>Saudi equities with periodic income</td></tr>
+<tr><td>10</td><td><strong>SAB Invest China and India Equity Freestyle Fund</strong></td><td>China and India market exposure</td></tr>
+</tbody>
+</table>
+</div>
+<p>The algorithm assumes a simple <strong>equal-weight allocation</strong> (20% per fund for the 5-fund basket, 10% for the 10-fund basket) and selects <strong>structurally different exposures</strong>. The core 5-fund basket relies heavily on international markets (China and Japan) and two IPO funds. When expanding to 10 funds, the algorithm continues to seek <strong>geographic or structural differentiation</strong>, adding GCC ex-Saudi, European, and China and India equity funds, rather than piling on redundant domestic managers. The average correlation of the 10 funds is 0.31. Some of these funds are small: the BMK IPO Fund held about SAR 2 million in March 2026.</p>
+<div class="methodology-box" style="margin-top: 32px; border-left: 3px solid var(--ur-teal-dark);">
+<h3>The Investor's Rule of Thumb</h3>
+<p>Before adding an equity fund to a portfolio, investors should consider if the fund provides exposure to a different market, sector, or asset segment. Adding another domestic large-cap equity fund, regardless of the manager, increases correlation. One domestic equity fund provides sufficient local large-cap exposure. The remaining allocations can target international, sector-specific, or thematic strategies.</p>
+</div>
+</section>
+
+<section class="article-section" id="s5-takeaways">
+<h2>What This Means for Your Portfolio</h2>
+<div class="takeaway-grid">
+<div class="takeaway-card">
+<div class="takeaway-num">01</div>
+<h3>Fund Volume Does Not Guarantee Diversification</h3>
+<p>While the Saudi fund market offers hundreds of products, holding multiple funds does not inherently provide diversification. The data indicates that domestic equity funds remain highly correlated.</p>
+</div>
+<div class="takeaway-card">
+<div class="takeaway-num">02</div>
+<h3>Prioritize Asset Allocation Over Manager Selection</h3>
+<p>Holding multiple domestic equity funds from different managers yields an average correlation of 0.86 among the five largest. In contrast, combining a single broad domestic fund with international and IPO funds reduces the correlation to 0.24, demonstrating that true diversification stems from varying underlying market exposure.</p>
+</div>
+<div class="takeaway-card">
+<div class="takeaway-num">03</div>
+<h3>The Role of International Funds</h3>
+<p>China, Japan, European, and global equity funds offered by local managers provide returns with a low correlation to the Saudi market (between 0.2 and 0.4), making them effective diversification tools within the Saudi fund ecosystem.</p>
+</div>
+<div class="takeaway-card">
+<div class="takeaway-num">04</div>
+<h3>The Equity Diversification Ceiling</h3>
+<p>Even with careful fund selection, the average correlation of an equity-only basket rises to about 0.38 at 20 funds. To achieve further portfolio protection, investors must allocate to structurally different asset classes, such as fixed income or money markets.</p>
+</div>
+</div>
+</section>
+
+<div class="cta-box">
+<h3 data-i18n="cta_heading">Build Better Portfolios</h3>
+<p data-i18n="cta_body">Usool Research provides institutional-grade data on Saudi mutual funds, allowing you to track performance, holdings, and risk metrics across the entire market.</p>
+
+<a class="cta-btn" data-i18n="cta_button" href="../../homepage.html?view=funds">Start Exploring →</a>
+<p class="cta-tagline" data-i18n="cta_tagline">Look for value. Cut through the noise.</p>
+</div>
+
+<div class="methodology-box">
+<h3>Methodology &amp; Sources</h3>
+<ul>
+<li><strong>Data window:</strong> January 2015 to March 2026 (586 weeks). Funds with fewer than 3 years of data excluded. A fund with several unit classes is counted once. Single-day price errors and changes in the size of the unit are left out.</li>
+<li><strong>Returns:</strong> Weekly returns computed from NAV per unit, taking the last price up to Thursday (Saudi trading week), before any income paid out. Category-level returns are the plain average of the funds.</li>
+<li><strong>Correlation:</strong> Pearson pairwise correlation on weekly returns. Hierarchical clustering via Ward's method. Many funds publish a price only twice a week, which lowers weekly correlations somewhat. On monthly returns the 5-fund basket stands at 0.26 and the five largest funds at 0.91.</li>
+<li><strong>PCA / Absorption Ratio:</strong> Rolling 52-week PCA on the 85 equity funds with prices in at least 80% of the weeks. The first component is shown on its own. AR = variance explained by top 5 principal components.</li>
+<li><strong>Crisis correlations:</strong> Quartile split on weekly TASI returns.</li>
+<li><strong>Drawdown and recovery:</strong> Largest fall of the category average from an earlier high. Recovery is counted in weeks from the low until that high is reached again.</li>
+<li><strong>Equity ceiling:</strong> Greedy minimum-correlation basket selection. For each basket size N, iteratively selects the fund that minimizes average pairwise correlation.</li>
+</ul>
+</div>
+
+<div class="disclaimer-box">
+<h3>Important Disclaimer</h3>
+<p>This article is for informational and educational purposes only. It does not constitute investment advice, a recommendation, or an offer to buy or sell any financial instrument. The portfolio weights presented are the output of an academic model and should not be interpreted as a specific investment recommendation. Past performance is not indicative of future results. All investors should conduct their own due diligence and consult with a licensed financial advisor before making investment decisions. Usool Research is not licensed by the Capital Market Authority (CMA) to provide investment advisory services.</p>
+</div>
+
+</article>
+
+    <footer class="landing-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="../../assets/logo-ar.svg" alt="Usool Research" class="footer-logo"></div>
+            <div class="footer-links">
+                <a href="../../homepage.html" data-i18n="nav_companies">Companies</a>
+                <a href="../../homepage.html?view=funds" data-i18n="nav_funds">Funds</a>
+                <a href="../index.html" data-i18n="nav_articles">Articles</a>
+                <a href="../../tools/valuation-snapshot/index.html" data-i18n="nav_tools">Tools</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><span data-i18n="footer_disclaimer">For informational purposes only. Not investment advice.</span> &nbsp;·&nbsp; © 2026 Usool Research</div>
+    </footer>
+
+    <script src="../page.js"></script>
+</body>
+
+</html>

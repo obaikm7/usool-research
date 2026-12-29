@@ -341,10 +341,9 @@ function renderDashboard(data) {
         }
     }
 
-    const secLabel = (typeof getLabel === 'function') ? getLabel('sector') : 'Sector';
     const _secAr = (typeof getCurrentLanguage === 'function' && getCurrentLanguage() === 'ar');
     const secName = (_secAr && typeof getIndustryName === 'function') ? getIndustryName(data.sector || '') : (data.sector || '').replace(/_/g, ' ');
-    elements.companySector.textContent = `${secLabel}: ${secName}`;
+    elements.companySector.textContent = secName;
 
     // --- Sector-specific card adaptations ---
     const isNonStandard = companyType === 'bank' || companyType === 'insurance';
@@ -1230,7 +1229,7 @@ function renderQualityRadar(data) {
         poly = `<polygon points="${ptstr}" fill="rgba(10,186,181,0.16)" stroke="#0ABAB5" stroke-width="2"/>`
             + pts.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#0ABAB5"/>`).join('');
     }
-    const svg = `<svg viewBox="-34 0 332 248" width="100%" style="max-width:340px;height:auto;" role="img" aria-label="Quality radar versus sector peers">${rings}${spokes}${poly}${labels}</svg>`;
+    const svg = `<svg viewBox="-34 0 332 248" width="100%" style="max-width:340px;height:auto;direction:ltr;" role="img" aria-label="Quality radar versus sector peers">${rings}${spokes}${poly}${labels}</svg>`;
 
     // --- score badges ---
     function qrBadge(lblKey, valueHtml, subKey) {
