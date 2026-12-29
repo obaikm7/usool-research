@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="demo.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fund Detail | Usool Research</title>
+    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <script src="libs/lightweight-charts.js" defer></script>
+    <style>
+        body {
+            visibility: hidden;
+        }
+
+        /* Loading skeleton (shimmer placeholder shown while fund data loads) */
+        .skeleton {
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-secondary, rgba(0, 0, 0, 0.04));
+            border-radius: 6px;
+            color: transparent !important;
+        }
+
+        .skeleton::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.18),
+                    transparent);
+            animation: skeleton-shimmer 1.4s ease-in-out infinite;
+        }
+
+        [data-theme="dark"] .skeleton::after {
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.07),
+                    transparent);
+        }
+
+        @keyframes skeleton-shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* While loading: show skeleton, hide the real content */
+        #fund-skeleton {
+            display: none;
+        }
+
+        body.fund-loading #fund-skeleton {
+            display: block;
+        }
+
+        body.fund-loading #dashboard-view>.fund-hero,
+        body.fund-loading #dashboard-view>.fund-profile,
+        body.fund-loading #dashboard-view>.tabs-section,
+        body.fund-loading #dashboard-view>.tab-content {
+            display: none;
+        }
+
+        .skeleton-hero {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .skeleton-panel {
+            margin-bottom: 24px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .skeleton::after {
+                animation: none;
+            }
+        }
+
+        .skeleton-line {
+            display: block;
+            height: 14px;
+            margin: 8px 0;
+            border-radius: 6px;
+        }
+
+        .skeleton-block {
+            min-height: 120px;
+            border-radius: 10px;
+        }
+
+        /* NAV staleness warning (latest NAV date older than threshold) */
+        .nav-date.is-stale {
+            color: var(--danger, #e74c3c);
+        }
+
+        .nav-stale-flag {
+            display: inline-block;
+            margin-top: 2px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--danger, #e74c3c);
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 4px;
+            padding: 1px 6px;
+        }
+
+        /* Hero */
+        .fund-hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .fund-hero-info h1 {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin: 0 0 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .fund-hero-info .fund-manager {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .fund-slug-tag {
+            background: var(--accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .fund-nav-block {
+            text-align: right;
+        }
+
+        [dir="rtl"] .fund-nav-block {
+            text-align: left;
+        }
+
+        .fund-nav-block .nav-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .fund-nav-block .nav-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .fund-nav-block .nav-date {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .return-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        [dir="rtl"] .return-badges {
+            justify-content: flex-start;
+        }
+
+        .return-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .return-badge.positive {
+            background: rgba(39, 174, 96, 0.12);
+            color: var(--success);
+        }
+
+        .return-badge.negative {
+            background: rgba(231, 76, 60, 0.12);
+            color: var(--danger);
+        }
+
+        .return-badge .badge-label {
+            font-weight: 400;
+            opacity: 0.7;
+            margin-right: 4px;
+        }
+
+        [dir="rtl"] .return-badge .badge-label {
+            margin-right: 0;
+            margin-left: 4px;
+        }
+
+        /* Profile */
+        .fund-profile {
+            margin-bottom: 24px;
+        }
+
+        .fund-objective {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* Fee cards */
+        .fee-schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .fee-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .fee-card .fee-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .fee-card .fee-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .fee-card .fee-source {
+            font-size: 9px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Expense table */
+        .expense-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .expense-table th,
+        .expense-table td {
+            padding: 10px 14px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .expense-table th:first-child,
+        .expense-table td:first-child {
+            text-align: left;
+        }
+
+        [dir="rtl"] .expense-table th:first-child,
+        [dir="rtl"] .expense-table td:first-child {
+            text-align: right;
+        }
+
+        .expense-table th {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            background: var(--bg-secondary);
+        }
+
+        .expense-table td {
+            color: var(--text-secondary);
+        }
+
+        .expense-table td:not(:first-child) {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .expense-table tr.total-row {
+            font-weight: 700;
+            color: var(--text-primary);
+            border-top: 2px solid var(--accent);
+        }
+
+        .expense-table tr.total-row td {
+            color: var(--text-primary);
+        }
+
+        /* Hyp 10K */
+        .hyp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .hyp-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hyp-card .hyp-period {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .hyp-card .hyp-amount {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--danger);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .hyp-card .hyp-note {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Section headers inside tabs */
+        .tab-section-header {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 24px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-section-header:first-child {
+            margin-top: 0;
+        }
+
+        /* TER highlight */
+        .ter-highlight {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+
+        .ter-highlight .ter-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .ter-highlight .ter-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Risk mini-cards */
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        /* Returns table */
+        .returns-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .returns-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .returns-table td:first-child {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-align: left;
+        }
+
+        [dir="rtl"] .returns-table td:first-child {
+            text-align: right;
+        }
+
+        .returns-table td:not(:first-child) {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+
+        /* Holdings list */
+        .holdings-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .holdings-list li {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .holdings-list li span:first-child {
+            text-align: left;
+        }
+
+        [dir="rtl"] .holdings-list li span:first-child {
+            text-align: right;
+        }
+
+        .holdings-list li span:last-child {
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .holdings-list li:last-child {
+            border-bottom: none;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--accent);
+            text-decoration: none;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Financials table */
+        .financials-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .financials-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .financials-table td:first-child {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-align: left;
+        }
+
+        [dir="rtl"] .financials-table td:first-child {
+            text-align: right;
+        }
+
+        .financials-table td:last-child {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-primary);
+        }
+
+        /* Chart section */
+        .nav-chart-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .chart-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chart-btn {
+            padding: 4px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .chart-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Arabic font overrides for fund-specific elements */
+        [lang="ar"] .fund-hero-info h1,
+        [lang="ar"] .fund-manager,
+        [lang="ar"] .fund-objective,
+        [lang="ar"] .tab-section-header,
+        [lang="ar"] .fee-card .fee-label,
+        [lang="ar"] .ter-highlight .ter-label,
+        [lang="ar"] .chart-title,
+        [lang="ar"] .hyp-card .hyp-period,
+        [lang="ar"] .hyp-card .hyp-note,
+        [lang="ar"] .back-link,
+        [lang="ar"] .chart-btn {
+            font-family: var(--font-arabic);
+        }
+
+        /* Fund metadata: labels and text values get Arabic font */
+        [lang="ar"] .fund-profile .meta-label {
+            font-family: var(--font-arabic);
+            font-size: 0.72rem;
+        }
+
+        [lang="ar"] .fund-profile .meta-value {
+            font-family: var(--font-arabic);
+        }
+
+        /* Section headers, tab buttons, table labels, and nav label */
+        [lang="ar"] .section-title,
+        [lang="ar"] .tab-btn,
+        [lang="ar"] .nav-label,
+        [lang="ar"] .model-disclaimer,
+        [lang="ar"] .expense-table th,
+        [lang="ar"] .expense-table td:first-child,
+        [lang="ar"] .returns-table td:first-child,
+        [lang="ar"] .financials-table td:first-child,
+        [lang="ar"] .holdings-list li span:first-child {
+            font-family: var(--font-arabic);
+        }
+
+        /* Table first-column (text labels) get Arabic font */
+        [lang="ar"] .returns-table td:first-child,
+        [lang="ar"] .expense-table td:first-child,
+        [lang="ar"] .financials-table td:first-child,
+        [lang="ar"] .expense-table th {
+            font-family: var(--font-arabic);
+        }
+
+        /* Returns table header row: all cells get Arabic font */
+        [lang="ar"] .returns-table tr:first-child td {
+            font-family: var(--font-arabic);
+        }
+
+        @media (max-width: 768px) {
+            .fund-hero {
+                flex-direction: column;
+            }
+
+            .fund-nav-block {
+                text-align: left;
+            }
+
+            [dir="rtl"] .fund-nav-block {
+                text-align: right;
+            }
+
+            .return-badges {
+                justify-content: flex-start;
+            }
+
+            .hyp-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fee-schedule-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Stack TER highlight vertically */
+            .ter-highlight {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            /* Reduce chart height for mobile */
+            #nav-chart-container {
+                height: 280px !important;
+            }
+
+            /* Stack chart header controls below title */
+            .chart-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            /* Fund tables: ensure horizontal scroll with min-width */
+            .expense-table,
+            .returns-table,
+            .financials-table {
+                min-width: 480px;
+            }
+
+            /* Holdings list: prevent long names from overflowing */
+            .holdings-list li {
+                gap: 12px;
+            }
+
+            .holdings-list li span:first-child {
+                min-width: 0;
+                word-break: break-word;
+                white-space: normal;
+            }
+
+            /* Fund managers: comfortable spacing on mobile */
+            #tab-managers .holdings-list li {
+                padding: 10px 0;
+            }
+
+            /* Tabs nav: scrollable on mobile */
+            .tabs-nav {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                min-width: max-content;
+            }
+
+            .tab-btn {
+                white-space: nowrap;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fund-hero {
+                padding: 16px;
+            }
+
+            .fund-hero-info h1 {
+                font-size: 18px;
+            }
+
+            .fund-nav-block .nav-value {
+                font-size: 22px;
+            }
+
+            .fee-schedule-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Tighter table sizing on very small screens */
+            .expense-table,
+            .returns-table,
+            .financials-table {
+                min-width: 420px;
+                font-size: 12px;
+            }
+
+            .expense-table th,
+            .expense-table td,
+            .returns-table td,
+            .financials-table td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Skip to content</a>
+
+    <div class="sidebar-overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="homepage.html" class="brand">
+            <img src="assets/logo-icon.svg" alt="" style="height: 24px; width: auto;"> <span
+                data-i18n="sidebar_brand">Usool Research</span>
+        </a>
+        <div class="asset-toggle">
+            <a href="homepage.html" class="asset-toggle-btn" data-i18n="stocks">Stocks</a>
+            <a href="homepage.html?view=funds" class="asset-toggle-btn active" data-i18n="funds">Funds</a>
+        </div>
+        <div class="sidebar-header">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="search">Search</div>
+                <input type="text" id="fund-search-input" class="sidebar-search" data-i18n-placeholder="search_funds"
+                    placeholder="Search funds...">
+                <a href="homepage.html?view=funds" class="nav-item"
+                    style="margin-top: 8px; font-weight: 600; color: var(--accent);" data-i18n="fund_overview">Fund
+                    Overview</a>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="fund_categories">Fund Categories</div>
+                <div id="fund-category-list">
+                    <div style="padding: 12px; color: var(--text-muted); font-size: 12px;">Loading...</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="tools">Tools</div>
+                <a href="watchlist.html" class="nav-item" data-i18n="watchlist">My Watchlist</a>
+                <a href="portfolio.html" class="nav-item" data-i18n="portfolio_lab">Portfolio Lab</a>
+                <a href="tools/valuation-snapshot/index.html" class="nav-item" data-i18n="tools_hub">Tools Hub</a>
+                <a href="settings.html" class="nav-item" data-i18n="settings">Settings</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+        <header class="top-header">
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        </header>
+
+        <div class="content-scroll" id="main-content" role="main" tabindex="-1">
+            <div class="dashboard-container" id="dashboard-view">
+
+                <a href="javascript:history.back()" class="back-link">← <span data-i18n="back">Back</span></a>
+
+                <!-- LOADING SKELETON (shown while fund data is fetched) -->
+                <div id="fund-skeleton" aria-hidden="true">
+                    <div class="skeleton-hero">
+                        <div style="flex:1 1 240px;">
+                            <span class="skeleton skeleton-line" style="width:55%;height:22px;"></span>
+                            <span class="skeleton skeleton-line" style="width:35%;"></span>
+                        </div>
+                        <div style="flex:0 0 160px;">
+                            <span class="skeleton skeleton-line" style="width:80%;height:26px;margin-left:auto;"></span>
+                            <span class="skeleton skeleton-line" style="width:50%;margin-left:auto;"></span>
+                        </div>
+                    </div>
+                    <div class="skeleton-panel">
+                        <span class="skeleton skeleton-line" style="width:30%;"></span>
+                        <span class="skeleton skeleton-line" style="width:90%;"></span>
+                        <span class="skeleton skeleton-line" style="width:85%;"></span>
+                        <div class="skeleton skeleton-block" style="margin-top:12px;"></div>
+                    </div>
+                    <div class="skeleton-panel">
+                        <div class="skeleton skeleton-block"></div>
+                    </div>
+                </div>
+
+                <!-- HERO -->
+                <div class="fund-hero">
+                    <div class="fund-hero-info">
+                        <h1>
+                            <span class="fund-slug-tag" id="fund-id-tag">---</span>
+                            <span id="fund-name">Loading...</span>
+                            <button class="follow-btn" id="fund-follow-btn" onclick="toggleFundWatchlist()"
+                                style="display:none;" title="Follow">
+                                <span class="follow-icon" id="fund-follow-icon">☆</span>
+                                <span class="follow-label" id="fund-follow-label" data-i18n="follow">Follow</span>
+                            </button>
+                        </h1>
+                        <p class="fund-manager" id="fund-manager"></p>
+                    </div>
+                    <div class="fund-nav-block">
+                        <div class="nav-label" data-i18n="nav_per_unit">NAV / Unit</div>
+                        <div class="nav-value" id="fund-nav-value">---</div>
+                        <div class="nav-date" id="fund-nav-date"></div>
+                        <div class="return-badges" id="return-badges"></div>
+                    </div>
+                </div>
+
+                <!-- FUND PROFILE -->
+                <div class="fund-profile profile-section">
+                    <div class="section-header">
+                        <div class="section-title" data-i18n="fund_profile">Fund Profile</div>
+                    </div>
+                    <p id="fund-objective" class="fund-objective" style="display:none;"></p>
+                    <div class="metadata-grid" id="fund-metadata" style="margin-bottom: 0;"></div>
+                </div>
+
+                <!-- TABS -->
+                <div class="tabs-section">
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" data-tab="tab-fees" data-i18n="fees_costs">Fees & Costs</button>
+                        <button class="tab-btn" data-tab="tab-performance"
+                            data-i18n="fund_performance_tab">Performance</button>
+                        <button class="tab-btn" data-tab="tab-holdings" data-i18n="holdings_tab">Holdings</button>
+                        <button class="tab-btn" data-tab="tab-financials" data-i18n="financials_tab">Financials</button>
+                        <button class="tab-btn" data-tab="tab-managers" data-i18n="fund_managers">Fund Managers</button>
+                    </div>
+                </div>
+
+                <div class="tab-content">
+                    <!-- TAB 1: FEES & COSTS -->
+                    <div id="tab-fees" class="tab-pane active">
+                        <div class="tab-section-header" data-i18n="fee_schedule_tc">Maximum Allowable Fees
+                        </div>
+                        <div class="fee-schedule-grid" id="fee-schedule-grid"></div>
+
+                        <div class="tab-section-header" data-i18n="total_expense_ratio">Total Expense Ratio (TER)
+                        </div>
+                        <div class="risk-grid" id="ter-grid" style="display:none;"></div>
+
+                        <div class="tab-section-header" id="actual-expenses-header" data-i18n="actual_expenses">Actual
+                            Expenses (Annual Report)
+                        </div>
+                        <div
+                            style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px;">
+                            <table class="expense-table" id="expense-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="expense_item">Expense Item</th>
+                                        <th data-i18n="amount">Amount</th>
+                                        <th data-i18n="pct_of_aum">% of AUM</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expense-table-body">
+                                    <tr>
+                                        <td colspan="2" style="text-align:center;">--</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="tab-section-header" data-i18n="cost_of_investing">Cost of Investing — Hypothetical
+                            10,000 SAR Investment</div>
+                        <div class="model-disclaimer" data-i18n="hyp_10k_disclaimer">Assuming 5% annual return before
+                            fees, this is the estimated SAR
+                            amount paid in fees over time.</div>
+                        <div class="hyp-grid" id="hyp-grid"></div>
+                    </div>
+
+                    <!-- TAB 2: PERFORMANCE -->
+                    <div id="tab-performance" class="tab-pane">
+                        <!-- Sharpe Ratio highlight -->
+                        <div class="sharpe-highlight" id="sharpe-highlight" style="display:none;">
+                            <div class="tab-section-header" data-i18n="sharpe_ratio">Reward for Risk</div>
+                            <div class="risk-grid" id="sharpe-grid"></div>
+                        </div>
+
+                        <div class="tab-section-header" data-i18n="historical_returns">Historical Returns</div>
+                        <div
+                            style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 24px;">
+                            <table class="returns-table" id="returns-table">
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+                        <div class="tab-section-header" data-i18n="risk_metrics">Risk Metrics</div>
+                        <div class="risk-grid" id="risk-grid"></div>
+
+                        <div class="tab-section-header" data-i18n="nav_chart">NAV Chart</div>
+                        <div class="nav-chart-section">
+                            <div class="chart-header">
+                                <div class="chart-title" data-i18n="nav_history">NAV History</div>
+                                <div class="chart-controls" id="chart-controls">
+                                    <button class="chart-btn active" data-range="3M">3M</button>
+                                    <button class="chart-btn" data-range="1Y">1Y</button>
+                                    <button class="chart-btn" data-range="3Y">3Y</button>
+                                    <button class="chart-btn" data-range="MAX">MAX</button>
+                                </div>
+                            </div>
+                            <div id="nav-chart-container" style="height: 400px; width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: HOLDINGS -->
+                    <div id="tab-holdings" class="tab-pane">
+                        <div id="holdings-container">
+                            <div style="color:var(--text-muted);font-size:13px;text-align:center;padding:24px;">
+                                No holdings data available</div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: FINANCIALS -->
+                    <div id="tab-financials" class="tab-pane">
+                        <div class="tab-section-header" id="financials-header" data-i18n="fund_financials">Fund
+                            Financials</div>
+                        <div
+                            style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 24px;">
+                            <table class="financials-table" id="financials-table">
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: FUND MANAGERS -->
+                    <div id="tab-managers" class="tab-pane">
+                        <div id="mgmt-company-section" style="display:none;">
+                            <div class="tab-section-header" data-i18n="fund_manager_label">Fund Manager</div>
+                            <div
+                                style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+                                <ul class="holdings-list" id="mgmt-company-list"></ul>
+                            </div>
+                        </div>
+
+                        <div id="board-members-section" style="display:none;">
+                            <div class="tab-section-header" data-i18n="board_members">Board Members</div>
+                            <div
+                                style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+                                <ul class="holdings-list" id="board-members-list"></ul>
+                            </div>
+                        </div>
+
+                        <div id="shariah-advisors-section" style="display:none;">
+                            <div class="tab-section-header" data-i18n="shariah_advisors">Shariah Advisors</div>
+                            <div
+                                style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px;">
+                                <ul class="holdings-list" id="shariah-advisors-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="site-footer">
+                <p><span data-i18n="footer_contact">Contact Us</span>: </p>
+                <p style="margin-top: 8px;" class="site-footer-socials">
+                    
+                    <span class="footer-separator">|</span>
+                    
+                </p>
+                <p><span data-i18n="footer_disclaimer">For informational purposes only. Not investment advice.</span>
+                    <span class="footer-separator">|</span>
+                    <a href="terms.html" data-i18n="footer_terms_link">Terms of Service</a>
+                </p>
+            </footer>
+        </div>
+    </div>
+    
+    <script src="upgrade-modal.js?v=3"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await requireAuth();
+
+            // PRO GATE — commented out to allow free access (re-enable later if needed)
+            // const profile = await getUserProfile();
+            // const isPro = isProUser(profile);
+            // if (!isPro) {
+            //     const gatedTabs = ['tab-performance', 'tab-holdings'];
+            //     gatedTabs.forEach(tabId => {
+            //         const pane = document.getElementById(tabId);
+            //         if (pane) showUpgradeWall(pane);
+            //     });
+            // }
+        });
+    </script>
+    <script src="i18n.js?v=13"></script>
+    <script src="responsive.js?v=3"></script>
+    <script src="fund-app.js?v=8"></script>
+</body>
+
+</html>

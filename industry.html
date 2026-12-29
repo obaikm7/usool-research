@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="demo.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Industry Analysis | Usool Research</title>
+    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <style>
+        body {
+            visibility: hidden;
+        }
+
+        /* Industry Page Specific Styles */
+        .industry-page-header {
+            margin-bottom: 24px;
+        }
+
+        .industry-page-header h1 {
+            font-size: 28px;
+            color: var(--text-primary);
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .industry-page-header h1 .count-badge {
+            font-size: 14px;
+            background: var(--accent);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .industry-page-header p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-bottom: 24px;
+            align-items: stretch;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-card h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin: 0 0 16px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .chart-container {
+            position: relative;
+            min-height: 420px;
+            flex: 1;
+        }
+
+        .chart-container.tall {
+            height: 320px;
+        }
+
+        /* Clickable chart elements */
+        .chart-container canvas {
+            cursor: pointer;
+        }
+
+        /* Performance Chart Toggle */
+        .chart-toggle {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .chart-toggle button {
+            padding: 6px 14px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chart-toggle button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        /* EV Bar Chart - Full Width */
+        .ev-chart-section {
+            margin-bottom: 24px;
+        }
+
+        /* Metrics Table */
+        .metrics-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            overflow-x: auto;
+            box-shadow: var(--shadow-card);
+        }
+
+        .metrics-section h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin: 0;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            letter-spacing: 0.5px;
+        }
+
+        .metrics-table {
+            width: 100%;
+            min-width: 720px;
+            border-collapse: collapse;
+        }
+
+        .metrics-table th {
+            text-align: center;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .metrics-table th:first-child {
+            text-align: left;
+        }
+
+        [dir="rtl"] .metrics-table th:first-child {
+            text-align: right;
+        }
+
+        .metrics-table th:hover {
+            color: var(--accent);
+        }
+
+        .metrics-table th.group-header {
+            text-align: center;
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--accent);
+            color: var(--accent);
+            font-size: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .metrics-table th.group-header:hover {
+            cursor: default;
+            color: var(--accent);
+        }
+
+        /* Rowspan headers: match group-header accent border */
+        .metrics-table .header-group th[rowspan] {
+            border-bottom: 2px solid var(--accent);
+            vertical-align: bottom;
+            background: var(--bg-card);
+        }
+
+        /* Zebra striping for readability */
+        .metrics-table tbody tr:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+
+        /* Gap between column groups */
+        .metrics-table th.group-start,
+        .metrics-table td.group-start {
+            border-inline-start: 3px solid var(--border-color);
+        }
+
+        .metrics-table th.group-header.group-start {
+            border-inline-start: 3px solid var(--border-color);
+        }
+
+        .metrics-table th.sorted-asc::after {
+            content: ' ↑';
+            color: var(--accent);
+        }
+
+        .metrics-table th.sorted-desc::after {
+            content: ' ↓';
+            color: var(--accent);
+        }
+
+        .metrics-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 13px;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .metrics-table td:first-child {
+            text-align: left;
+        }
+
+        [dir="rtl"] .metrics-table td:first-child {
+            text-align: right;
+        }
+
+        .metrics-table td:last-child {
+            padding-inline-end: 20px;
+        }
+
+        .metrics-table tbody tr {
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .metrics-table tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .ticker-cell {
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .positive {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .negative {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .gov-score {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .gov-score .count {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .gov-low {
+            color: var(--success);
+        }
+
+        .gov-medium {
+            color: var(--warning);
+        }
+
+        .gov-high {
+            color: var(--danger);
+        }
+
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Skip to content</a>
+
+    <!-- SIDEBAR OVERLAY (for mobile) -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="homepage.html" class="brand">
+            <img src="assets/logo-icon.svg" alt="" style="height: 24px; width: auto;"> <span
+                data-i18n="sidebar_brand">Usool Research</span>
+        </a>
+
+        <!-- STOCKS / FUNDS TOGGLE -->
+        <div class="asset-toggle">
+            <a href="homepage.html" class="asset-toggle-btn active" data-i18n="stocks">Stocks</a>
+            <a href="homepage.html?view=funds" class="asset-toggle-btn" data-i18n="funds">Funds</a>
+        </div>
+
+        <div class="sidebar-header">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="search">Search</div>
+                <input type="text" id="sidebar-search" class="sidebar-search" data-i18n-placeholder="search_stocks"
+                    placeholder="Ticker or company...">
+                <a href="homepage.html" class="nav-item"
+                    style="margin-top: 8px; font-weight: 600; color: var(--accent);" data-i18n="market_overview">
+                    Market Overview</a>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="market_universe">Market Universe</div>
+                <div id="company-list">
+                    <div style="padding: 12px; color: var(--text-muted); font-size: 12px;">Loading...</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="tools">Tools</div>
+                <a href="watchlist.html" class="nav-item" data-i18n="watchlist">My Watchlist</a>
+                <a href="portfolio.html" class="nav-item" data-i18n="portfolio_lab">Portfolio Lab</a>
+                <a href="tools/valuation-snapshot/index.html" class="nav-item" data-i18n="tools_hub">Tools Hub</a>
+                <a href="settings.html" class="nav-item" data-i18n="settings">Settings</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+        <header class="top-header">
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        </header>
+
+        <div class="content-scroll" id="main-content" role="main" tabindex="-1">
+            <div class="dashboard-container">
+
+                <!-- HEADER -->
+                <div class="industry-page-header">
+                    <h1 id="industry-title">Loading...</h1>
+                    <p id="industry-subtitle" data-i18n="comparing_companies">Comparing companies in this sector</p>
+                </div>
+
+                <!-- CHARTS ROW 1: Pie + Performance -->
+                <div class="charts-grid">
+                    <!-- Revenue Pie Chart -->
+                    <div class="chart-card">
+                        <h3 data-i18n="revenue_market_share">Revenue Market Share (TTM)</h3>
+                        <div class="chart-container">
+                            <canvas id="revenue-pie-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Stock Performance Multi-line -->
+                    <div class="chart-card">
+                        <h3 data-i18n="stock_performance_normalized">Stock Performance (Normalized)</h3>
+                        <div class="chart-toggle">
+                            <button id="btn-3m" class="active" data-i18n="btn_3m">3 Months</button>
+                            <button id="btn-1y" data-i18n="btn_1y">1 Year</button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="performance-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHARTS ROW 2: EV Treemap -->
+                <div class="ev-chart-section">
+                    <div class="chart-card">
+                        <h3 data-i18n="ev_comparison">Enterprise Value Comparison</h3>
+                        <div id="ev-treemap"
+                            style="position:relative;width:100%;height:380px;border-radius:8px;overflow:hidden;"></div>
+                    </div>
+                </div>
+
+                <!-- METRICS TABLE -->
+                <div class="metrics-section">
+                    <h3 data-i18n="detailed_metrics">Detailed Metrics Comparison</h3>
+                    <table class="metrics-table">
+                        <thead>
+                            <tr class="header-group">
+                                <th rowspan="2" data-col="name" data-i18n="company"
+                                    style="border-inline-end:3px solid var(--border-color);">Company</th>
+                                <th colspan="4" class="group-header group-start" data-i18n="multiples">Multiples</th>
+                                <th colspan="2" class="group-header group-start" data-i18n="returns">Returns</th>
+                                <th colspan="2" class="group-header group-start" data-i18n="risk">Risk</th>
+                                <th colspan="2" class="group-header group-start" data-i18n="profitability_group">
+                                    Profitability</th>
+                                <th rowspan="2" data-col="governance_score" class="group-start" data-i18n="gov_score"
+                                    style="white-space:normal;max-width:80px;text-align:center;line-height:1.3;padding-inline-end:20px;">
+                                    Governance Score
+                                </th>
+                            </tr>
+                            <tr>
+                                <th data-col="pe_ratio" class="group-start" data-i18n="pe_ratio">P/E</th>
+                                <th data-col="pb_ratio" data-i18n="pb_ratio">P/B</th>
+                                <th data-col="ev_ebitda" data-i18n="ev_ebitda">EV/EBITDA</th>
+                                <th data-col="ev_sales" data-i18n="ev_sales">EV/Sales</th>
+                                <th data-col="div_yield" class="group-start" data-i18n="div_yield">Div Yield</th>
+                                <th data-col="return_1y" data-i18n="return_1y">1Y</th>
+                                <th data-col="beta" class="group-start" data-i18n="beta">Beta</th>
+                                <th data-col="de_ratio" data-i18n="de_ratio">D/E</th>
+                                <th data-col="roic" class="group-start" data-i18n="roic">ROIC</th>
+                                <th data-col="profit_margin" data-i18n="profit_margin">Margin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metrics-body">
+                            <tr>
+                                <td colspan="16" style="text-align:center;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div id="industry-table-pagination"
+                        style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--border-color);">
+                        <span id="industry-page-info" style="font-size:12px;color:var(--text-muted);"></span>
+                        <div style="display:flex;gap:8px;">
+                            <button id="industry-prev-btn" onclick="changeIndustryPage(-1)"
+                                style="padding:6px 14px;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-secondary);color:var(--text-primary);font-size:12px;cursor:pointer;">←
+                                Prev</button>
+                            <button id="industry-next-btn" onclick="changeIndustryPage(1)"
+                                style="padding:6px 14px;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-secondary);color:var(--text-primary);font-size:12px;cursor:pointer;">Next
+                                →</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <p>
+                    <span data-i18n="footer_contact">Contact Us</span>: 
+                </p>
+                <p style="margin-top: 8px;" class="site-footer-socials">
+            
+            <span class="footer-separator">|</span>
+            
+        </p>
+                <p>
+                    <span data-i18n="footer_disclaimer">For informational purposes only. Not investment advice.</span>
+                    <span class="footer-separator">|</span>
+                    <a href="terms.html" data-i18n="footer_terms_link">Terms of Service</a>
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="i18n.js?v=13"></script>
+    <script src="sanity.js?v=1"></script>
+    <script>
+        const API_BASE = '/api';
+
+        // Industry name mappings
+        const INDUSTRY_DISPLAY = {
+            'Telecommunication_Services': 'Telecom',
+            'Diversified_Financials': 'Financials',
+            'Real_Estate': 'Real Estate',
+            "Real_Estate_Mgmt_and_Dev't": 'Real Estate',
+            'Capital_Goods': 'Industrials',
+            'Food_and_Staples_Retailing': 'Retail',
+            'Food_Beverage_and_Tobacco': 'Food & Beverage',
+            'Food_and_Beverages': 'Food & Beverage',
+            'Consumer_Services': 'Consumer Services',
+            'Consumer_Discretionary_Distribution_and_Retail': 'Consumer Retail',
+            'Consumer_Durables_and_Apparel': 'Durables & Apparel',
+            'Consumer_Staples_Distribution_and_Retail': 'Consumer Staples',
+            'Media_and_Entertainment': 'Media',
+            'Health_Care_Equipment_and_Svcs': 'Healthcare',
+            'Health_Care_Equipment_and_Svc': 'Healthcare',
+            'Pharma_Biotech_and_LifeSciences': 'Pharma',
+            'Pharma,_Biotech_and_Life_Science': 'Pharma',
+            'Software_and_Services': 'Technology',
+            'Commercial_and_Professional_Svc': 'Professional Services',
+            'Financial_Services': 'Financial Services',
+            'Household_and_Personal_Products': 'Household Products',
+        };
+
+        // Chart colors palette
+        const COLORS = [
+            '#274A3A', '#2ecc71', '#3498db', '#9b59b6', '#e67e22',
+            '#1abc9c', '#e74c3c', '#34495e', '#f1c40f', '#95a5a6',
+            '#16a085', '#8e44ad', '#d35400', '#27ae60', '#2980b9'
+        ];
+
+        // State
+        let sector = '';
+        let industryData = null;
+        let performanceChart = null;
+        let sortCol = 'name';
+        let sortDir = 'asc';
+
+        // sane(), SANITY_BOUNDS, and format helpers (saneMultiple, sanePct, etc.)
+        // are provided by sanity.js (loaded before this script block)
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            setupTheme();
+            loadSidebar(); // Load company list for sidebar
+
+            // Get sector from URL
+            const params = new URLSearchParams(window.location.search);
+            sector = params.get('sector') || '';
+
+            if (!sector) {
+                document.getElementById('industry-title').textContent = 'No sector selected';
+                return;
+            }
+
+            loadIndustryData();
+            loadPerformanceData('3M');
+            setupEventListeners();
+        });
+
+        function setupTheme() {
+            const saved = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+        }
+
+        // Sidebar functions
+        async function loadSidebar() {
+            try {
+                const res = await fetch(`${API_BASE}/companies`);
+                if (!res.ok) throw new Error('Failed to load companies');
+                const companies = await res.json();
+                renderSidebar(companies);
+                setupSidebarSearch(companies);
+            } catch (err) {
+                document.getElementById('company-list').innerHTML =
+                    '<div style="padding: 12px; color: var(--text-muted); font-size: 12px;">Failed to load</div>';
+            }
+        }
+
+        function renderSidebar(companies) {
+            const companyList = document.getElementById('company-list');
+            companyList.innerHTML = '';
+
+            // Group companies by sector
+            const sectors = {};
+            companies.forEach(c => {
+                const s = c.sector || 'Other';
+                if (!sectors[s]) sectors[s] = [];
+                sectors[s].push(c);
+            });
+
+            // Sort sectors alphabetically by display name
+            const sortedSectors = Object.keys(sectors).sort((a, b) => getIndustryName(a).localeCompare(getIndustryName(b)));
+
+            sortedSectors.forEach(s => {
+                const sectorCompanies = sectors[s];
+                const displayName = getIndustryName(s);
+                const isCurrentSector = s === sector;
+
+                // Create industry group container
+                const groupDiv = document.createElement('div');
+                groupDiv.className = 'industry-group' + (isCurrentSector ? '' : ' collapsed');
+
+                // Industry header (clickable to industry page)
+                const headerDiv = document.createElement('a');
+                headerDiv.className = 'industry-header' + (isCurrentSector ? ' active' : '');
+                headerDiv.href = `industry.html?sector=${encodeURIComponent(s)}`;
+                headerDiv.innerHTML = `<span class="arrow">▼</span> ${displayName} <span class="count">(${sectorCompanies.length})</span>`;
+
+                // Toggle expand/collapse on arrow click
+                headerDiv.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('arrow')) {
+                        e.preventDefault();
+                        groupDiv.classList.toggle('collapsed');
+                    }
+                });
+
+                // Companies container
+                const companiesDiv = document.createElement('div');
+                companiesDiv.className = 'industry-companies';
+
+                sectorCompanies.forEach(company => {
+                    const div = document.createElement('div');
+                    div.className = 'nav-item indented';
+                    div.textContent = `${company.ticker} - ${company.name}`;
+                    div.onclick = () => window.location.href = `index.html?ticker=${company.ticker}`;
+                    companiesDiv.appendChild(div);
+                });
+
+                groupDiv.appendChild(headerDiv);
+                groupDiv.appendChild(companiesDiv);
+                companyList.appendChild(groupDiv);
+            });
+        }
+
+        function setupSidebarSearch(companies) {
+            const searchInput = document.getElementById('sidebar-search');
+            if (!searchInput) return;
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                if (!query) {
+                    renderSidebar(companies);
+                    return;
+                }
+
+                const filtered = companies.filter(c =>
+                    c.ticker.toLowerCase().includes(query) ||
+                    c.name.toLowerCase().includes(query)
+                );
+                renderSidebar(filtered);
+            });
+        }
+
+        function setupEventListeners() {
+            // Performance period toggle
+            document.getElementById('btn-3m').addEventListener('click', () => {
+                document.getElementById('btn-3m').classList.add('active');
+                document.getElementById('btn-1y').classList.remove('active');
+                loadPerformanceData('3M');
+            });
+
+            document.getElementById('btn-1y').addEventListener('click', () => {
+                document.getElementById('btn-1y').classList.add('active');
+                document.getElementById('btn-3m').classList.remove('active');
+                loadPerformanceData('1Y');
+            });
+
+            // Table sorting (only for headers with data-col)
+            document.querySelectorAll('.metrics-table th[data-col]').forEach(th => {
+                th.addEventListener('click', () => sortTable(th.dataset.col));
+            });
+        }
+
+        let sectorType = 'standard'; // 'standard', 'bank', 'insurance'
+
+        async function loadIndustryData() {
+            try {
+                const session = await getSession();
+                const headers = session ? { 'Authorization': `Bearer ${session.access_token}` } : {};
+                const res = await fetch(`${API_BASE}/industry/${encodeURIComponent(sector)}`, { headers });
+
+                if (!res.ok) throw new Error('Failed to load industry data');
+
+                industryData = await res.json();
+                sectorType = industryData.sector_type || 'standard';
+
+                // Update header
+                const displayName = getIndustryName(sector);
+                document.getElementById('industry-title').innerHTML =
+                    `${displayName} <span class="count-badge">${industryData.company_count} ${getLabel('companies')}</span>`;
+                document.getElementById('industry-subtitle').textContent =
+                    `${getLabel('comparing_companies')} `;
+
+                // Update page title
+                document.title = `${displayName} | Usool Research`;
+
+                // Rebuild table headers for sector type
+                rebuildTableHeaders(sectorType);
+
+                // Update revenue pie chart label for sector type
+                const pieLabelEl = document.querySelector('.chart-card h3[data-i18n="revenue_market_share"]');
+                if (pieLabelEl) {
+                    if (sectorType === 'bank') {
+                        pieLabelEl.textContent = getLabel('operating_income_ttm') || 'Operating Income (TTM)';
+                    } else if (sectorType === 'insurance') {
+                        pieLabelEl.textContent = getLabel('net_earned_premiums_ttm') || 'Net Earned Premiums (TTM)';
+                    }
+                }
+
+                // Update EV chart label for bank/insurance (they don't use EV)
+                const evLabelEl = document.querySelector('.chart-card h3[data-i18n="ev_comparison"]');
+                if (evLabelEl) {
+                    if (sectorType === 'bank' || sectorType === 'insurance') {
+                        evLabelEl.textContent = getLabel('market_cap_comparison') || 'Market Cap Comparison';
+                    }
+                }
+
+                // Render charts
+                renderRevenuePieChart();
+                renderEVTreemap();
+                renderMetricsTable();
+
+            } catch (err) {
+                document.getElementById('industry-title').textContent = 'Error loading sector';
+            }
+        }
+
+        function rebuildTableHeaders(type) {
+            const thead = document.querySelector('.metrics-table thead');
+            if (!thead) return;
+
+            if (type === 'bank') {
+                thead.innerHTML = `
+                    <tr class="header-group">
+                        <th rowspan="2" data-col="name" data-i18n="company"
+                            style="border-inline-end:3px solid var(--border-color);">${getLabel('company') || 'Company'}</th>
+                        <th colspan="4" class="group-header group-start" data-i18n="multiples">${getLabel('multiples') || 'Multiples'}</th>
+                        <th colspan="2" class="group-header group-start" data-i18n="returns">${getLabel('returns') || 'Returns'}</th>
+                        <th colspan="3" class="group-header group-start">${getLabel('asset_quality_capital') || 'Asset Quality & Capital'}</th>
+                        <th colspan="4" class="group-header group-start" data-i18n="profitability_group">${getLabel('profitability_group') || 'Profitability'}</th>
+                        <th rowspan="2" data-col="governance_score" class="group-start" data-i18n="gov_score"
+                            style="white-space:normal;max-width:80px;text-align:center;line-height:1.3;padding-inline-end:20px;">
+                            ${getLabel('gov_score') || 'Governance Score'}
+                        </th>
+                    </tr>
+                    <tr>
+                        <th data-col="pe_ratio" class="group-start" data-i18n="pe_ratio">P/E</th>
+                        <th data-col="pb_ratio" data-i18n="pb_ratio">P/B</th>
+                        <th data-col="price_to_ppop">P/PPOP</th>
+                        <th data-col="price_to_deposits">P/Dep</th>
+                        <th data-col="div_yield" class="group-start" data-i18n="div_yield">${getLabel('div_yield') || 'Div Yield'}</th>
+                        <th data-col="return_1y" data-i18n="return_1y">1Y</th>
+                        <th data-col="npl_ratio_pct" class="group-start">${getLabel('npl_pct') || 'NPL %'}</th>
+                        <th data-col="casa_ratio">${getLabel('casa_pct') || 'CASA %'}</th>
+                        <th data-col="cet1_pct">${getLabel('cet1_pct') || 'CET1 %'}</th>
+                        <th data-col="nim" class="group-start">NIM</th>
+                        <th data-col="cost_to_income">Cost/Inc</th>
+                        <th data-col="roe">ROE</th>
+                        <th data-col="roa">ROA</th>
+                    </tr>`;
+            } else if (type === 'insurance') {
+                thead.innerHTML = `
+                    <tr class="header-group">
+                        <th rowspan="2" data-col="name" data-i18n="company"
+                            style="border-inline-end:3px solid var(--border-color);">${getLabel('company') || 'Company'}</th>
+                        <th colspan="3" class="group-header group-start" data-i18n="multiples">${getLabel('multiples') || 'Multiples'}</th>
+                        <th colspan="2" class="group-header group-start" data-i18n="returns">${getLabel('returns') || 'Returns'}</th>
+                        <th colspan="5" class="group-header group-start" data-i18n="profitability_group">${getLabel('profitability_group') || 'Profitability'}</th>
+                        <th rowspan="2" data-col="governance_score" class="group-start" data-i18n="gov_score"
+                            style="white-space:normal;max-width:80px;text-align:center;line-height:1.3;padding-inline-end:20px;">
+                            ${getLabel('gov_score') || 'Governance Score'}
+                        </th>
+                    </tr>
+                    <tr>
+                        <th data-col="pe_ratio" class="group-start" data-i18n="pe_ratio">P/E</th>
+                        <th data-col="pb_ratio" data-i18n="pb_ratio">P/B</th>
+                        <th data-col="price_to_insurance_revenue">P/Ins Rev</th>
+                        <th data-col="div_yield" class="group-start" data-i18n="div_yield">${getLabel('div_yield') || 'Div Yield'}</th>
+                        <th data-col="return_1y" data-i18n="return_1y">1Y</th>
+                        <th data-col="combined_ratio" class="group-start">Combined</th>
+                        <th data-col="loss_ratio">Loss</th>
+                        <th data-col="expense_ratio">Expense</th>
+                        <th data-col="roe">ROE</th>
+                        <th data-col="retention_ratio_pct">Retention</th>
+
+                    </tr>`;
+            }
+            // Standard: keep existing HTML headers (no rebuild needed)
+
+            // Re-bind sort handlers
+            document.querySelectorAll('.metrics-table th[data-col]').forEach(th => {
+                th.addEventListener('click', () => sortTable(th.dataset.col));
+            });
+        }
+
+        async function loadPerformanceData(period) {
+            try {
+                const session = await getSession();
+                const headers = session ? { 'Authorization': `Bearer ${session.access_token}` } : {};
+                const res = await fetch(`${API_BASE}/industry/${encodeURIComponent(sector)}/prices?period=${period}`, { headers });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                renderPerformanceChart(data.series, period);
+            } catch (err) {
+                console.warn('[industry] performance load failed:', err);
+                try {
+                    const ctx = document.getElementById('performance-chart').getContext('2d');
+                    if (performanceChart) { performanceChart.destroy(); performanceChart = null; }
+                    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+                    ctx.font = '14px Inter';
+                    ctx.fillStyle = '#888';
+                    ctx.textAlign = 'center';
+                    const _msg = (typeof getLabel === 'function' && getLabel('load_error')) ? getLabel('load_error') : 'Unable to load price data';
+                    ctx.fillText(_msg, ctx.canvas.width / 2, ctx.canvas.height / 2);
+                } catch (e) {}
+            }
+        }
+
+        function renderRevenuePieChart() {
+            const ctx = document.getElementById('revenue-pie-chart').getContext('2d');
+            const companies = industryData.companies.filter(c => c.revenue_ttm && c.revenue_ttm > 0);
+
+            if (companies.length === 0) {
+                ctx.font = '14px Inter';
+                ctx.fillStyle = '#888';
+                ctx.textAlign = 'center';
+                ctx.fillText('No revenue data available', ctx.canvas.width / 2, ctx.canvas.height / 2);
+                return;
+            }
+
+            // If many items, increase container height and move legend to bottom
+            const manyItems = companies.length > 8;
+            if (manyItems) {
+                ctx.canvas.parentElement.style.height = (280 + Math.min(companies.length - 8, 12) * 18) + 'px';
+            }
+
+            // Store tickers for click navigation
+            const tickers = companies.map(c => c.ticker);
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: companies.map(c => `${c.name} (${c.ticker})`),
+                    datasets: [{
+                        data: companies.map(c => c.revenue_ttm),
+                        backgroundColor: COLORS.slice(0, companies.length),
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    onClick: (e, elements) => {
+                        if (elements.length > 0) {
+                            const idx = elements[0].index;
+                            window.location.href = `index.html?ticker=${tickers[idx]}`;
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: manyItems ? 'bottom' : 'right',
+                            labels: {
+                                font: { size: manyItems ? 10 : 11 },
+                                padding: manyItems ? 6 : 8,
+                                usePointStyle: true
+                            },
+                            onHover: (e, legendItem, legend) => {
+                                e.native.target.style.cursor = 'pointer';
+                                e.native.target.title = 'Click to view company details →';
+                            },
+                            onLeave: (e) => {
+                                e.native.target.style.cursor = 'default';
+                                e.native.target.title = '';
+                            },
+                            onClick: (e, legendItem, legend) => {
+                                // Navigate instead of toggle
+                                const idx = legendItem.index;
+                                window.location.href = `index.html?ticker=${tickers[idx]}`;
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => {
+                                    const value = ctx.raw;
+                                    const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                    const pct = ((value / total) * 100).toFixed(1);
+                                    return `${formatRevenue(value)} (${pct}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderPerformanceChart(series, period) {
+            const ctx = document.getElementById('performance-chart').getContext('2d');
+
+            // Destroy existing chart
+            if (performanceChart) {
+                performanceChart.destroy();
+            }
+
+            if (!series || series.length === 0) {
+                ctx.font = '14px Inter';
+                ctx.fillStyle = '#888';
+                ctx.textAlign = 'center';
+                ctx.fillText('No price data available', ctx.canvas.width / 2, ctx.canvas.height / 2);
+                return;
+            }
+
+            // Store tickers for click navigation
+            const tickers = series.map(s => s.ticker);
+
+            // Get all unique dates
+            const allDates = [...new Set(series.flatMap(s => s.data.map(d => d.date)))].sort();
+
+            const datasets = series.map((s, i) => ({
+                label: `${s.name} (${s.ticker})`,
+                data: allDates.map(date => {
+                    const point = s.data.find(d => d.date === date);
+                    return point ? point.value : null;
+                }),
+                borderColor: COLORS[i % COLORS.length],
+                backgroundColor: 'transparent',
+                borderWidth: 2,
+                tension: 0.3,
+                pointRadius: 0,
+                pointHoverRadius: 4
+            }));
+
+            performanceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: allDates,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { size: 10 },
+                                boxWidth: 12,
+                                padding: 8,
+                                usePointStyle: true
+                            },
+                            onHover: (e, legendItem, legend) => {
+                                e.native.target.style.cursor = 'pointer';
+                                e.native.target.title = 'Click to view company details →';
+                            },
+                            onLeave: (e) => {
+                                e.native.target.style.cursor = 'default';
+                                e.native.target.title = '';
+                            },
+                            onClick: (e, legendItem, legend) => {
+                                // Navigate to company page instead of toggle
+                                const idx = legendItem.datasetIndex;
+                                window.location.href = `index.html?ticker=${tickers[idx]}`;
+                            }
+                        },
+                        tooltip: {
+                            bodyFont: { size: 11 },
+                            titleFont: { size: 11 },
+                            padding: 8,
+                            boxPadding: 2,
+                            itemSort: (a, b) => (b.raw || 0) - (a.raw || 0),
+                            callbacks: {
+                                label: (ctx) => `${ctx.dataset.label}: ${ctx.raw?.toFixed(1) || '-'}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            ticks: {
+                                maxTicksLimit: 6,
+                                font: { size: 10 }
+                            },
+                            grid: { display: false }
+                        },
+                        y: {
+                            display: true,
+                            title: { display: true, text: 'Price Index (100 = Start)', font: { size: 10 } },
+                            ticks: {
+                                font: { size: 10 },
+                                callback: v => v.toFixed(0)
+                            },
+                            grid: { color: 'rgba(128,128,128,0.1)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- Squarify Treemap Algorithm ---
+        function squarify(items, x, y, w, h) {
+            const rects = [];
+            if (!items.length || w <= 0 || h <= 0) return rects;
+            const total = items.reduce((s, d) => s + d.value, 0);
+            if (total <= 0) return rects;
+            const sorted = items.slice().sort((a, b) => b.value - a.value);
+            layoutStrip(sorted, 0, total, x, y, w, h, rects);
+            return rects;
+        }
+        function layoutStrip(items, idx, total, x, y, w, h, rects) {
+            if (idx >= items.length) return;
+            const remaining = items.slice(idx);
+            const remTotal = remaining.reduce((s, d) => s + d.value, 0);
+            if (remaining.length === 1) {
+                rects.push({ ...remaining[0], x, y, w, h });
+                return;
+            }
+            const vertical = w >= h;
+            const side = vertical ? h : w;
+            let strip = [], stripTotal = 0, bestRatio = Infinity;
+            for (let i = 0; i < remaining.length; i++) {
+                const test = stripTotal + remaining[i].value;
+                const testStrip = [...strip, remaining[i]];
+                const frac = test / remTotal;
+                const stripSide = vertical ? w * frac : h * frac;
+                let worstRatio = 0;
+                for (const s of testStrip) {
+                    const itemSide = (s.value / test) * side;
+                    const r = Math.max(stripSide / itemSide, itemSide / stripSide);
+                    if (r > worstRatio) worstRatio = r;
+                }
+                if (worstRatio > bestRatio && strip.length > 0) break;
+                bestRatio = worstRatio;
+                strip.push(remaining[i]);
+                stripTotal = test;
+            }
+            const frac = stripTotal / remTotal;
+            const stripSize = vertical ? w * frac : h * frac;
+            let offset = 0;
+            for (const s of strip) {
+                const itemSize = (s.value / stripTotal) * side;
+                if (vertical) {
+                    rects.push({ ...s, x: x, y: y + offset, w: stripSize, h: itemSize });
+                } else {
+                    rects.push({ ...s, x: x + offset, y: y, w: itemSize, h: stripSize });
+                }
+                offset += itemSize;
+            }
+            if (vertical) {
+                layoutStrip(items, idx + strip.length, total, x + stripSize, y, w - stripSize, h, rects);
+            } else {
+                layoutStrip(items, idx + strip.length, total, x, y + stripSize, w, h - stripSize, rects);
+            }
+        }
+
+        function renderEVTreemap() {
+            const container = document.getElementById('ev-treemap');
+            // For banks/insurance, use market_cap instead of enterprise_value
+            const useMarketCap = (sectorType === 'bank' || sectorType === 'insurance');
+            const sizeKey = useMarketCap ? 'market_cap' : 'enterprise_value';
+            const sizeLabel = useMarketCap ? 'MCap' : 'EV';
+            const noDataMsg = useMarketCap ? 'No market cap data available' : 'No EV data available';
+
+            const companies = industryData.companies
+                .filter(c => c[sizeKey] && c[sizeKey] > 0)
+                .sort((a, b) => b[sizeKey] - a[sizeKey]);
+
+            if (companies.length === 0) {
+                container.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:14px;">${noDataMsg}</div>`;
+                return;
+            }
+
+            // Top 10 + grouped remainder
+            let displayCompanies = companies;
+            if (companies.length > 10) {
+                const top10 = companies.slice(0, 10);
+                const rest = companies.slice(10);
+                const restVal = rest.reduce((s, c) => s + c[sizeKey], 0);
+                const restObj = { name: `+${rest.length} More`, ticker: '', _isRest: true };
+                restObj[sizeKey] = restVal;
+                displayCompanies = [...top10, restObj];
+            }
+
+            const maxVal = Math.max(...displayCompanies.map(c => c[sizeKey]));
+            const items = displayCompanies.map((c, i) => {
+                const scaled = Math.sqrt(c[sizeKey] / maxVal);
+                return {
+                    value: Math.max(scaled, 0.08),
+                    label: `${c.name}`,
+                    ticker: c.ticker,
+                    valB: (c[sizeKey] / 1e9).toFixed(1),
+                    color: c._isRest ? '#999' : COLORS[i % COLORS.length],
+                    _isRest: c._isRest || false
+                };
+            });
+
+            const W = container.clientWidth;
+            const H = container.clientHeight;
+            const rects = squarify(items, 0, 0, W, H);
+            container.innerHTML = '';
+
+            rects.forEach(r => {
+                const div = document.createElement('div');
+                const isClickable = !r._isRest;
+                div.style.cssText = `position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${r.color};box-sizing:border-box;border:1.5px solid var(--bg-card);display:flex;flex-direction:column;align-items:center;justify-content:center;${isClickable ? 'cursor:pointer;' : ''}overflow:hidden;transition:filter 0.2s,box-shadow 0.2s;`;
+                const area = r.w * r.h;
+                const totalArea = W * H;
+                const pct = area / totalArea;
+                const isLarge = r.w > 70 && r.h > 44;
+                const isMedium = r.w > 50 && r.h > 28;
+                if (isLarge) {
+                    const fontSize = Math.max(10, Math.min(15, Math.sqrt(pct) * 48));
+                    div.innerHTML = `<span style="color:#fff;font-weight:700;font-size:${fontSize}px;text-align:center;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,0.4);padding:4px;">${r.label}</span><span style="color:rgba(255,255,255,0.8);font-size:${Math.max(9, fontSize - 3)}px;font-family:'JetBrains Mono',monospace;font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,0.3);">${r.ticker} · ${r.valB}B</span>`;
+                } else if (isMedium) {
+                    div.innerHTML = `<span style="color:#fff;font-weight:600;font-size:9px;text-align:center;line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,0.4);padding:2px;">${r.ticker}</span>`;
+                }
+                div.title = `${r.label} (${r.ticker})\n${sizeLabel}: SAR ${r.valB}B`;
+                div.addEventListener('mouseenter', () => { div.style.filter = 'brightness(1.2)'; div.style.boxShadow = 'inset 0 0 0 2px rgba(255,255,255,0.5)'; });
+                div.addEventListener('mouseleave', () => { div.style.filter = ''; div.style.boxShadow = ''; });
+                if (isClickable) div.addEventListener('click', () => { window.location.href = `index.html?ticker=${r.ticker}`; });
+                container.appendChild(div);
+            });
+        }
+
+        let industryPage = 0;
+        const INDUSTRY_PAGE_SIZE = 10;
+
+        function changeIndustryPage(delta) {
+            let companies = [...industryData.companies];
+            if (sortCol) {
+                companies.sort((a, b) => {
+                    let aVal = a[sortCol], bVal = b[sortCol];
+                    if (aVal === null) return 1;
+                    if (bVal === null) return -1;
+                    if (typeof aVal === 'number') return sortDir === 'asc' ? aVal - bVal : bVal - aVal;
+                    return sortDir === 'asc' ? String(aVal).localeCompare(String(bVal)) : String(bVal).localeCompare(String(aVal));
+                });
+            }
+            const maxPage = Math.max(0, Math.ceil(companies.length / INDUSTRY_PAGE_SIZE) - 1);
+            industryPage = Math.max(0, Math.min(maxPage, industryPage + delta));
+            renderMetricsTable();
+        }
+
+        function renderMetricsTable() {
+            const tbody = document.getElementById('metrics-body');
+
+            if (!industryData.companies.length) {
+                tbody.innerHTML = '<tr><td colspan="16" style="text-align:center;">No data</td></tr>';
+                document.getElementById('industry-table-pagination').style.display = 'none';
+                return;
+            }
+
+            let companies = [...industryData.companies];
+
+            // Apply sorting
+            if (sortCol) {
+                companies.sort((a, b) => {
+                    let aVal = a[sortCol];
+                    let bVal = b[sortCol];
+                    if (aVal === null) return 1;
+                    if (bVal === null) return -1;
+                    if (typeof aVal === 'number') {
+                        return sortDir === 'asc' ? aVal - bVal : bVal - aVal;
+                    }
+                    return sortDir === 'asc'
+                        ? String(aVal).localeCompare(String(bVal))
+                        : String(bVal).localeCompare(String(aVal));
+                });
+            }
+
+            const totalPages = Math.ceil(companies.length / INDUSTRY_PAGE_SIZE);
+            const start = industryPage * INDUSTRY_PAGE_SIZE;
+            const pageCompanies = companies.slice(start, start + INDUSTRY_PAGE_SIZE);
+
+            // Sector-specific row templates
+            if (sectorType === 'bank') {
+                tbody.innerHTML = pageCompanies.map(c => `
+                    <tr onclick="window.location.href='index.html?ticker=${c.ticker}'" style="cursor:pointer;">
+                        <td class="ticker-cell">${c.name} (${c.ticker})</td>
+                        <td class="group-start">${saneMultiple(c.pe_ratio, 500)}</td>
+                        <td>${saneMultiple(c.pb_ratio, 100)}</td>
+                        <td>${saneMultiple(c.price_to_ppop, 200)}</td>
+                        <td>${saneMultiple(c.price_to_deposits, 20)}</td>
+                        <td class="group-start">${sanePct(c.div_yield, 0, 0.5)}</td>
+                        <td class="${getColorClass(c.return_1y)}">${sanePct(c.return_1y, -1, 10)}</td>
+                        <td class="group-start">${sanePctRaw(c.npl_ratio_pct, 0, 100)}</td>
+                        <td>${c.casa_ratio != null ? sanePct(c.casa_ratio, 0, 1) : '-'}</td>
+                        <td>${sanePctRaw(c.cet1_pct, 0, 100)}</td>
+                        <td class="group-start">${sanePct(c.nim, 0, 0.2)}</td>
+                        <td>${sanePct(c.cost_to_income, 0, 2)}</td>
+                        <td class="${getColorClass(c.roe)}">${sanePct(c.roe, -2, 2)}</td>
+                        <td>${sanePct(c.roa, -0.5, 0.5)}</td>
+                        <td class="group-start gov-score ${getGovClass(c.governance_score)}">${scoreToGrade(c.governance_score)}</td>
+                    </tr>
+                `).join('');
+            } else if (sectorType === 'insurance') {
+                tbody.innerHTML = pageCompanies.map(c => `
+                    <tr onclick="window.location.href='index.html?ticker=${c.ticker}'" style="cursor:pointer;">
+                        <td class="ticker-cell">${c.name} (${c.ticker})</td>
+                        <td class="group-start">${saneMultiple(c.pe_ratio, 500)}</td>
+                        <td>${saneMultiple(c.pb_ratio, 100)}</td>
+                        <td>${saneMultiple(c.price_to_insurance_revenue, 50)}</td>
+                        <td class="group-start">${sanePct(c.div_yield, 0, 0.5)}</td>
+                        <td class="${getColorClass(c.return_1y)}">${sanePct(c.return_1y, -1, 10)}</td>
+                        <td class="group-start">${sanePct(c.combined_ratio, 0, 5)}</td>
+                        <td>${sanePct(c.loss_ratio, 0, 5)}</td>
+                        <td>${sanePct(c.expense_ratio, 0, 5)}</td>
+                        <td class="${getColorClass(c.roe)}">${sanePct(c.roe, -2, 2)}</td>
+                        <td>${sanePct(c.retention_ratio_pct, 0, 2)}</td>
+                        <td class="group-start gov-score ${getGovClass(c.governance_score)}">${scoreToGrade(c.governance_score)}</td>
+                    </tr>
+                `).join('');
+            } else {
+                // Standard
+                tbody.innerHTML = pageCompanies.map(c => `
+                    <tr onclick="window.location.href='index.html?ticker=${c.ticker}'" style="cursor:pointer;">
+                        <td class="ticker-cell">${c.name} (${c.ticker})</td>
+                        <td class="group-start">${saneMultiple(c.pe_ratio, 500)}</td>
+                        <td>${saneMultiple(c.pb_ratio, 100)}</td>
+                        <td>${saneMultiple(c.ev_ebitda, 200)}</td>
+                        <td>${saneMultiple(c.ev_sales, 200)}</td>
+                        <td class="group-start">${sanePct(c.div_yield, 0, 0.5)}</td>
+                        <td class="${getColorClass(c.return_1y)}">${sanePct(c.return_1y, -1, 10)}</td>
+                        <td class="group-start">${saneFixed(c.beta, -2, 10, 2)}</td>
+                        <td>${saneFixed(c.de_ratio, 0, 50, 2)}</td>
+                        <td class="group-start ${getColorClass(c.roic)}">${sanePct(c.roic, -1, 5)}</td>
+                        <td class="${getColorClass(c.profit_margin)}">${sanePct(c.profit_margin, -5, 1)}</td>
+                        <td class="group-start gov-score ${getGovClass(c.governance_score)}">${scoreToGrade(c.governance_score)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // Pagination
+            document.getElementById('industry-page-info').textContent = `${start + 1}–${Math.min(start + INDUSTRY_PAGE_SIZE, companies.length)} of ${companies.length}`;
+            document.getElementById('industry-prev-btn').disabled = industryPage === 0;
+            document.getElementById('industry-next-btn').disabled = industryPage >= totalPages - 1;
+            document.getElementById('industry-prev-btn').style.opacity = industryPage === 0 ? '0.4' : '1';
+            document.getElementById('industry-next-btn').style.opacity = industryPage >= totalPages - 1 ? '0.4' : '1';
+        }
+
+        function sortTable(col) {
+            // Update sort state
+            if (sortCol === col) {
+                sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortCol = col;
+                sortDir = 'asc';
+            }
+
+            // Update header classes
+            document.querySelectorAll('.metrics-table th').forEach(th => {
+                th.classList.remove('sorted-asc', 'sorted-desc');
+                if (th.dataset.col === sortCol) {
+                    th.classList.add(sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+                }
+            });
+
+            renderMetricsTable();
+        }
+
+        // Formatting helpers
+        function formatPercent(val) {
+            if (val === null || val === undefined) return '-';
+            const pct = (val * 100).toFixed(1);
+            return val > 0 ? '+' + pct + '%' : pct + '%';
+        }
+
+        function formatRevenue(val) {
+            if (val >= 1e9) return 'SAR ' + (val / 1e9).toFixed(1) + 'B';
+            if (val >= 1e6) return 'SAR ' + (val / 1e6).toFixed(0) + 'M';
+            return 'SAR ' + val.toFixed(0);
+        }
+
+        function getColorClass(val) {
+            if (val === null || val === undefined) return '';
+            return val > 0 ? 'positive' : val < 0 ? 'negative' : '';
+        }
+
+        function getGovClass(score) {
+            if (score === null || score === undefined) return '';
+            if (score >= 80) return 'gov-low';  // A grade - good governance
+            if (score >= 60) return 'gov-medium'; // B/C grade - moderate
+            return 'gov-high'; // D/F grade - needs improvement
+        }
+
+        function scoreToGrade(score) {
+            if (score === null || score === undefined) return '-';
+            if (score >= 80) return 'A';
+            if (score >= 60) return 'B';
+            if (score >= 40) return 'C';
+            if (score >= 20) return 'D';
+            return 'F';
+        }
+    </script>
+    
+    <script src="upgrade-modal.js?v=3"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await requireAuth();
+            document.body.style.visibility = 'visible';
+        });
+    </script>
+    <script src="responsive.js?v=3"></script>
+</body>
+
+</html>

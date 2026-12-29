@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="demo.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Saudi Arabia Stock Market Research & Tools | أبحاث سوق الأسهم السعودي وأدوات التقييم | Usool Research</title>
+    <meta name="description" content="Saudi Arabia stock market research, professional valuation tools, governance tracking, and financial metrics for Tadawul-listed companies. أبحاث سوق الأسهم السعودي المستقلة وأدوات التقييم المهني.">
+    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <script src="libs/lightweight-charts.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR OVERLAY (for mobile) -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="homepage.html" class="brand">
+            <img src="assets/logo-icon.svg" alt="" style="height: 24px; width: auto;"> <span
+                data-i18n="sidebar_brand">Usool Research</span>
+        </a>
+
+        <!-- STOCKS / FUNDS TOGGLE -->
+        <div class="asset-toggle">
+            <a href="homepage.html" class="asset-toggle-btn active" data-i18n="stocks">Stocks</a>
+            <a href="homepage.html?view=funds" class="asset-toggle-btn" data-i18n="funds">Funds</a>
+        </div>
+
+        <div class="sidebar-header">
+            <!-- Search Section -->
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="search">Search</div>
+                <input type="text" class="sidebar-search" data-i18n-placeholder="search_stocks"
+                    placeholder="Ticker or company...">
+                <a href="homepage.html" class="nav-item"
+                    style="margin-top: 8px; font-weight: 600; color: var(--accent);" data-i18n="market_overview">
+                    Market Overview</a>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="market_universe">Market Universe</div>
+                <div id="company-list">
+                    <!-- JS Injected -->
+                    <div class="nav-item">Loading universe...</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="tools">Tools</div>
+                <a href="watchlist.html" class="nav-item" data-i18n="watchlist">My Watchlist</a>
+                <a href="portfolio.html" class="nav-item" data-i18n="portfolio_lab">Portfolio Lab</a>
+                <a href="tools/valuation-snapshot/index.html" class="nav-item" data-i18n="tools_hub">Tools Hub</a>
+                <a href="settings.html" class="nav-item" data-i18n="settings">Settings</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- RIGHT AREA -->
+    <div class="main-area">
+        <!-- TOP NAVBAR -->
+        <header class="top-header">
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        </header>
+
+        <!-- DASHBOARD SCROLL -->
+        <div class="content-scroll">
+            <div class="dashboard-container" id="dashboard-view">
+
+                <!-- HERO CARD -->
+                <div class="company-hero">
+                    <div class="hero-info">
+                        <h1>
+                            <span class="ticker-tag" id="company-ticker">---</span>
+                            <span id="company-name">Select Company</span>
+                            <button class="follow-btn" id="follow-btn" onclick="toggleWatchlist()" style="display:none;"
+                                title="Follow">
+                                <span class="follow-icon" id="follow-icon">☆</span>
+                                <span class="follow-label" id="follow-label" data-i18n="follow">Follow</span>
+                            </button>
+                        </h1>
+                        <div class="company-full-name" id="company-full-name"></div>
+
+                    </div>
+                    <!-- Price Section -->
+                    <div class="hero-price">
+                        <div class="price-value" id="company-price">---</div>
+                        <div class="price-currency" data-i18n="sar_share">SAR / Share</div>
+                        <div class="price-currency" style="font-size: 11px; margin-top: 4px;" id="price-date"><span
+                                data-i18n="as_of">As of</span>
+                            --/--</div>
+                    </div>
+                </div>
+
+                <!-- DESCRIPTION SECTION & METADATA -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <div class="section-title" data-i18n="company_profile">Company Profile</div>
+                    </div>
+                    <p id="company-description" class="profile-text" style="margin-bottom: 24px;">
+                        Select a company to view its profile.
+                    </p>
+
+                    <!-- MOVED METADATA GRID HERE -->
+                    <div class="metadata-grid" style="margin-bottom: 0;">
+                        <div class="meta-item">
+                            <span class="meta-label" data-i18n="sector">SECTOR</span>
+                            <span class="meta-value" id="company-sector">--</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label" data-i18n="fiscal_year_end">FY END</span>
+                            <span class="meta-value" id="fiscal-year-end">--</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label" data-i18n="latest_filing">LATEST FILING</span>
+                            <span class="meta-value" id="latest-report-label">--</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label" data-i18n="shares_outstanding">SHARES OUT</span>
+                            <span class="meta-value" id="shares-outstanding">--</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label" data-i18n="market_cap">MARKET CAP</span>
+                            <span class="meta-value" id="market-cap">--</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label" data-i18n="enterprise_value">ENTERPRISE VAL.</span>
+                            <span class="meta-value" id="enterprise-value">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Geographic Concentration Row -->
+                    <div id="geo-concentration-row" class="metadata-grid" style="margin-top: 16px; display: none;">
+                        <div class="meta-item" style="grid-column: span 6;">
+                            <span class="meta-label">REVENUE BY GEOGRAPHY</span>
+                            <span class="meta-value" id="geo-concentration" style="font-size: 13px;">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Customer Concentration Row -->
+                    <div id="cust-concentration-row" class="metadata-grid" style="margin-top: 8px; display: none;">
+                        <div class="meta-item" style="grid-column: span 6;">
+                            <span class="meta-label">CUSTOMER CONCENTRATION</span>
+                            <span class="meta-value" id="cust-concentration" style="font-size: 13px;">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WHAT CHANGED (Feature E) — populated by app.js; hidden when no prior run / no change -->
+                <div id="whats-changed-card" style="display:none"></div>
+
+                <!-- TABS NAVIGATION -->
+                <div class="tabs-section">
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" data-tab="tab-valuation" data-i18n="valuation">Key
+                            Metrics</button>
+                        <button class="tab-btn" data-tab="tab-financials" data-i18n="financial_highlights">Financial
+                            Highlights</button>
+                        <button class="tab-btn" data-tab="tab-governance" data-i18n="governance">Governance</button>
+                        <button class="tab-btn" data-tab="tab-quality" data-i18n="qr_title">Quality Radar</button>
+                        <button class="tab-btn" data-tab="tab-performance" data-i18n="stock_performance">Stock
+                            Performance</button>
+                        <button class="tab-btn" data-tab="tab-chart" data-i18n="chart">Chart</button>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT AREA -->
+                <div class="tab-content">
+
+                    <!-- TAB 1: KEY METRICS (formerly Valuation) -->
+                    <div id="tab-valuation" class="tab-pane active">
+                        <!-- MODEL DISCLAIMER -->
+                        <div class="model-disclaimer" data-i18n="model_disclaimer">Data based on historical financial
+                            reports and market data. Derived metrics are estimates.</div>
+
+                        <!-- KEY VALUE METRICS ROW -->
+                        <div class="damodaran-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 24px;">
+                            <div class="metric-card highlight-card">
+                                <div class="metric-label" data-i18n="roic_wacc_gap">VALUE CREATION</div>
+                                <div class="metric-value large-value" id="roic-wacc-gap">--</div>
+                                <div class="metric-sub" data-i18n="roic_vs_wacc_sub">Excess Return on Capital</div>
+                            </div>
+                            <div class="metric-card highlight-card">
+                                <div class="metric-label" data-i18n="ev_fcff_label">CASH FLOW PAYBACK</div>
+                                <div class="metric-value large-value" id="ev-fcff-value">--</div>
+                                <div class="metric-sub" data-i18n="ev_fcff_sub">Years of cash flows to cover Enterprise
+                                    Value</div>
+                            </div>
+                        </div>
+
+
+                        <!-- STORY SECTION -->
+                        <div id="story-section" class="story-section" style="display:none;">
+                            <div class="story-label" data-i18n="the_story">The Story</div>
+                            <div class="story-oneliner" id="story-oneliner"></div>
+                            <div class="story-source" id="story-source"></div>
+                        </div>
+
+
+                        <!-- ROW 1: PERFORMANCE + GROWTH/PROFITABILITY CONTEXT -->
+                        <div class="valuation-row">
+                            <div class="d-col">
+                                <div class="d-header" data-i18n="performance">PERFORMANCE</div>
+                                <div class="d-sub-header" data-i18n="returns_distributions">Returns & Distributions
+                                </div>
+                                <div class="driver-group">
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="div_yield">DIV YIELD</div>
+                                        <div class="mini-sub" data-i18n="div_yield_sub">Trailing 12 Months</div>
+                                        <div class="value" id="div-yield">--</div>
+                                    </div>
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="fundamental_growth">SUSTAINABLE GROWTH RATE</div>
+                                        <div class="mini-sub" data-i18n="fundamental_growth_sub">Reinvestment-based
+                                        </div>
+                                        <div class="value" id="rating-value">--</div>
+                                    </div>
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="payout_ratio">PAYOUT RATIO</div>
+                                        <div class="mini-sub" data-i18n="payout_ratio_sub">Dividends / Net Income</div>
+                                        <div class="value" id="payout-ratio">--</div>
+                                    </div>
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="profit_margin">PROFIT MARGIN</div>
+                                        <div class="value" id="profit-margin-value">--</div>
+                                    </div>
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="roic">ROIC</div>
+                                        <div class="mini-sub" data-i18n="roic_sub">Return on Invested Capital</div>
+                                        <div class="value" id="roic-value">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-col context-col">
+                                <div class="d-header" data-i18n="growth_profitability_context">GROWTH & PROFITABILITY
+                                    CONTEXT</div>
+                                <div class="d-sub-header">&nbsp;</div>
+                                <div class="context-box collapsible" id="growth-context">
+                                    <span class="context-text" id="market-growth-text">--</span>
+                                </div>
+                                <div class="context-box collapsible" id="profitability-context">
+                                    <span class="context-text" id="profitability-text">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROW 2: RISK PROFILE + RISK CONTEXT -->
+                        <div class="valuation-row">
+                            <div class="d-col">
+                                <div class="d-header" data-i18n="risk_profile">RISK PROFILE</div>
+                                <div class="d-sub-header" data-i18n="cost_funding_leverage">Cost of funding and leverage
+                                </div>
+                                <div class="driver-group">
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="beta">BETA</div>
+                                        <div class="mini-sub" data-i18n="beta_sub">Market Sensitivity</div>
+                                        <div class="value" id="beta-value">--</div>
+                                    </div>
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="cost_of_equity">COST OF EQUITY</div>
+                                        <div class="mini-sub" data-i18n="cost_of_equity_sub">Required Equity Return
+                                        </div>
+                                        <div class="value" id="ke-value">--</div>
+                                    </div>
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="debt_equity">DEBT / EQUITY</div>
+                                        <div class="value" id="de-ratio-value">--</div>
+                                    </div>
+                                    <!-- Bank-specific health metrics (hidden by default, shown via JS) -->
+                                    <div class="mini-card" id="ldr-card" style="display:none">
+                                        <div class="label" data-i18n="ldr_label">Loan / Deposit</div>
+                                        <div class="mini-sub" data-i18n="ldr_sub">Funding Stability</div>
+                                        <div class="value" id="ldr-value">--</div>
+                                    </div>
+                                    <div class="mini-card" id="casa-card" style="display:none">
+                                        <div class="label" data-i18n="casa_label">CASA Ratio</div>
+                                        <div class="mini-sub" data-i18n="casa_sub">Low-Cost Funding</div>
+                                        <div class="value" id="casa-value">--</div>
+                                    </div>
+                                    <div class="mini-card" id="ecl-card" style="display:none">
+                                        <div class="label" data-i18n="ecl_label">ECL Coverage</div>
+                                        <div class="mini-sub" data-i18n="ecl_sub">Provision Adequacy</div>
+                                        <div class="value" id="ecl-value">--</div>
+                                    </div>
+                                    <div class="mini-card" id="car-card" style="display:none">
+                                        <div class="label" data-i18n="car_label">Capital Adequacy</div>
+                                        <div class="mini-sub" data-i18n="car_sub">Total CAR</div>
+                                        <div class="value" id="car-value">--</div>
+                                    </div>
+                                    <div class="mini-card" id="npl-card" style="display:none">
+                                        <div class="label" data-i18n="npl_label">NPL Ratio</div>
+                                        <div class="mini-sub" data-i18n="npl_sub">Non-Performing Loans</div>
+                                        <div class="value" id="npl-value">--</div>
+                                    </div>
+                                    <!-- Insurance-specific health metrics (hidden by default, shown via JS) -->
+                                    <div class="mini-card" id="ins-combined-card" style="display:none">
+                                        <div class="label" data-i18n="combined_ratio_label">Combined Ratio</div>
+                                        <div class="mini-sub" data-i18n="combined_ratio_sub">Underwriting Efficiency
+                                        </div>
+                                        <div class="value" id="ins-combined-value">--</div>
+                                    </div>
+                                    <div class="mini-card" id="ins-loss-card" style="display:none">
+                                        <div class="label" data-i18n="loss_ratio_label">Loss Ratio</div>
+                                        <div class="mini-sub" data-i18n="loss_ratio_sub">Claims / Premiums</div>
+                                        <div class="value" id="ins-loss-value">--</div>
+                                    </div>
+                                    <div class="mini-card" id="ins-expense-card" style="display:none">
+                                        <div class="label" data-i18n="expense_ratio_label">Expense Ratio</div>
+                                        <div class="mini-sub" data-i18n="expense_ratio_sub">OpEx / Premiums</div>
+                                        <div class="value" id="ins-expense-value">--</div>
+                                    </div>
+                                    <div class="mini-card" id="ins-retention-card" style="display:none">
+                                        <div class="label" data-i18n="retention_ratio_label">Retention Ratio</div>
+                                        <div class="mini-sub" data-i18n="retention_ratio_sub">Est. from Balance Sheet
+                                        </div>
+                                        <div class="value" id="ins-retention-value">--</div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="d-col context-col">
+                                <div class="d-header" data-i18n="risk_context">RISK CONTEXT</div>
+                                <div class="d-sub-header">&nbsp;</div>
+                                <div class="context-box collapsible" id="risk-context">
+                                    <span class="context-text" id="risk-text">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROW 3: MARKET PRICING + CONCLUSION -->
+                        <div class="valuation-row">
+                            <div class="d-col">
+                                <div class="d-header" data-i18n="market_pricing">MARKET PRICING</div>
+                                <div class="d-sub-header" data-i18n="what_market_paying">What the market is paying today
+                                </div>
+                                <div class="driver-group">
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="ev_ebitda">EV / EBITDA</div>
+                                        <div class="value" id="ev-ebitda">--</div>
+                                    </div>
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="ev_sales">EV / SALES</div>
+                                        <div class="value" id="ev-sales">--</div>
+                                    </div>
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="price_book">PRICE/BOOK</div>
+                                        <div class="value" id="pb-ratio">--</div>
+                                    </div>
+                                    <div class="mini-card">
+                                        <div class="label" data-i18n="price_earnings">PRICE/EARNINGS</div>
+                                        <div class="value" id="pe-ratio">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-col context-col">
+                                <div class="d-header" data-i18n="bottom_line">BOTTOM LINE</div>
+                                <div class="d-sub-header">&nbsp;</div>
+                                <div class="context-box collapsible" id="conclusion-context">
+                                    <span class="context-text" id="conclusion-text">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: FINANCIAL HIGHLIGHTS -->
+                    <div id="tab-financials" class="tab-pane">
+                        <div class="table-section" style="border:none; box-shadow:none;">
+                            <div class="table-wrapper">
+                                <table id="financials-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Metric</th>
+                                            <th>TTM</th>
+                                            <th>2025</th>
+                                            <th>2024</th>
+                                            <th>2023</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-footnote"><sup>*</sup> <span data-i18n="adjusted_metrics_note">Derived or
+                                    adjusted metrics.</span></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: GOVERNANCE -->
+                    <div id="tab-governance" class="tab-pane">
+                        <div class="governance-header">
+                            <span class="section-label" data-i18n="governance_considerations">Potential Governance
+                                Considerations</span>
+                        </div>
+                        <div id="governance-issues-container" class="governance-grid">
+                            <!-- JS populates cards here -->
+                        </div>
+                        <div id="governance-empty" class="governance-empty" style="display:none;">
+                            <span class="empty-icon">—</span>
+                            <p data-i18n="no_governance_issues">No governance considerations detected</p>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3.5: QUALITY RADAR -->
+                    <div id="tab-quality" class="tab-pane">
+                        <div id="quality-radar-container"></div>
+                    </div>
+
+                    <!-- TAB 4: STOCK PERFORMANCE -->
+                    <div id="tab-performance" class="tab-pane">
+                        <div class="damodaran-grid" style="grid-template-columns: 1fr 2fr;">
+                            <!-- COL 1: ACTIVITY & RISK -->
+                            <div class="d-col">
+                                <div class="d-header" data-i18n="trading_activity">TRADING ACTIVITY</div>
+                                <div class="d-sub-header" data-i18n="liquidity_volatility_1y">Liquidity & Volatility
+                                    (1Y)</div>
+                                <div class="metric-card">
+                                    <div class="metric-label" data-i18n="adv_1y">ADV (1Y)</div>
+                                    <div class="metric-value" id="adv-value">--</div>
+                                    <div class="metric-sub" data-i18n="avg_daily_volume">Avg Daily Volume (Shares)</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label" data-i18n="volatility_1y">VOLATILITY (1Y)</div>
+                                    <div class="metric-value" id="volatility-value">--</div>
+                                    <div class="metric-sub" data-i18n="annualized_std_dev">Annualized Std Dev</div>
+                                </div>
+                            </div>
+
+                            <!-- COL 2: HISTORICAL RETURNS -->
+                            <div class="d-col">
+                                <div class="d-header" data-i18n="historical_returns">HISTORICAL RETURNS</div>
+                                <div class="d-sub-header" data-i18n="total_return_relative">Total Return (Abs) &
+                                    Relative to Peers</div>
+                                <div class="table-wrapper" style="margin-top:10px;">
+                                    <table style="width:100%; border-collapse: collapse; font-size: 13px;">
+                                        <thead>
+                                            <tr
+                                                style="text-align: start; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">
+                                                <th style="padding: 8px;" data-i18n="period">Period</th>
+                                                <th data-i18n="return_label">Return</th>
+                                                <th data-i18n="relative_vs_sector">Relative (vs Sector)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody style="color: var(--text-primary);">
+                                            <tr style="border-bottom: 1px solid var(--bg-secondary);">
+                                                <td style="padding: 8px;" data-i18n="period_3m">3 Months</td>
+                                                <td id="ret-3m" style="font-family: 'JetBrains Mono', monospace;">--
+                                                </td>
+                                                <td id="rel-ret-3m" style="font-family: 'JetBrains Mono', monospace;">--
+                                                </td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid var(--bg-secondary);">
+                                                <td style="padding: 8px;" data-i18n="period_6m">6 Months</td>
+                                                <td id="ret-6m" style="font-family: 'JetBrains Mono', monospace;">--
+                                                </td>
+                                                <td id="rel-ret-6m" style="font-family: 'JetBrains Mono', monospace;">--
+                                                </td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid var(--bg-secondary);">
+                                                <td style="padding: 8px;" data-i18n="period_1y">1 Year</td>
+                                                <td id="ret-1y"
+                                                    style="font-family: 'JetBrains Mono', monospace; font-weight:600;">
+                                                    --</td>
+                                                <td id="rel-ret-1y" style="font-family: 'JetBrains Mono', monospace;">--
+                                                </td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid var(--bg-secondary);">
+                                                <td style="padding: 8px;" data-i18n="period_3y">3 Years (Ann.)</td>
+                                                <td id="ret-3y" style="font-family: 'JetBrains Mono', monospace;">--
+                                                </td>
+                                                <td id="rel-ret-3y" style="font-family: 'JetBrains Mono', monospace;">--
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px;" data-i18n="period_5y">5 Years (Ann.)</td>
+                                                <td id="ret-5y" style="font-family: 'JetBrains Mono', monospace;">--
+                                                </td>
+                                                <td id="rel-ret-5y" style="font-family: 'JetBrains Mono', monospace;">--
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: CHART -->
+                    <div id="tab-chart" class="tab-pane">
+                        <div class="chart-section"
+                            style="margin-bottom: 24px; background: var(--bg-secondary); border-radius: 12px; padding: 20px; border: 1px solid var(--border-color);">
+                            <div class="chart-header"
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                <div class="chart-title" style="font-weight: 600; color: var(--text-primary);">Price
+                                    History</div>
+                                <div class="chart-controls" style="display: flex; gap: 8px;">
+                                    <button class="chart-btn" data-range="1M">1M</button>
+                                    <button class="chart-btn active" data-range="3M">3M</button>
+                                    <button class="chart-btn" data-range="6M">6M</button>
+                                    <button class="chart-btn" data-range="1Y">1Y</button>
+                                    <button class="chart-btn" data-range="3Y">3Y</button>
+                                    <button class="chart-btn" data-range="5Y">5Y</button>
+                                </div>
+                            </div>
+                            <div id="tv-chart-container" style="height: 400px; width: 100%;"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <p>
+                    <span data-i18n="footer_contact">Contact Us</span>: 
+                </p>
+                <p style="margin-top: 8px;" class="site-footer-socials">
+            
+            <span class="footer-separator">|</span>
+            
+        </p>
+                <p>
+                    <span data-i18n="footer_disclaimer">For informational purposes only. Not investment advice.</span>
+                    <span class="footer-separator">|</span>
+                    <a href="terms.html" data-i18n="footer_terms_link">Terms of Service</a>
+                </p>
+            </footer>
+        </div>
+    </div>
+    
+    <script src="upgrade-modal.js?v=3"></script>
+    <script>
+        // Auth guard: require login, gate Pro tabs
+        document.addEventListener('DOMContentLoaded', async () => {
+            await requireAuth();
+
+            // PRO GATE — commented out to allow free access (re-enable later if needed)
+            // const profile = await getUserProfile();
+            // const isPro = isProUser(profile);
+            // if (!isPro) {
+            //     const gatedTabs = ['tab-governance', 'tab-financials'];
+            //     gatedTabs.forEach(tabId => {
+            //         const pane = document.getElementById(tabId);
+            //         if (pane) showUpgradeWall(pane);
+            //     });
+            // }
+        });
+    </script>
+    <script src="i18n.js?v=13"></script>
+    <script src="responsive.js?v=3"></script>
+    <script src="app.js?v=39"></script>
+</body>
+
+</html>

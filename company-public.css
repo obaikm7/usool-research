@@ -1,0 +1,890 @@
+/* ========================================================
+   USOOL RESEARCH — PUBLIC COMPANY SNAPSHOT PAGES STYLES
+   ======================================================== */
+
+/* ── Page wrapper ── */
+.sp-wrapper {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 140px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ── Company Header ── */
+.sp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--ur-cream-dark);
+    padding-bottom: 24px;
+    gap: 20px;
+}
+
+.sp-header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.sp-ticker-badge {
+    font-family: var(--font-mono);
+    background-color: var(--ur-cream-dark);
+    color: var(--ur-green);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.sp-company-name {
+    font-family: var(--font-en);
+    color: var(--ur-green);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.sp-company-fullname {
+    font-family: var(--font-en);
+    color: var(--ur-text-secondary);
+    font-size: 1rem;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+.sp-price-block {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.sp-price-value {
+    font-family: var(--font-mono);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ur-green);
+    line-height: 1.1;
+}
+
+.sp-price-currency {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ur-text-secondary);
+    margin-left: 4px;
+}
+
+.sp-price-date {
+    font-size: 0.8rem;
+    color: var(--ur-text-muted);
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* ── At a Glance Grid ── */
+.sp-glance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.sp-glance-card {
+    background-color: var(--ur-white);
+    border: 1px solid var(--ur-cream-dark);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.sp-glance-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.sp-glance-value {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ur-green);
+    direction: ltr;
+    display: inline-block;
+}
+
+.sp-glance-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ur-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sp-glance-sub {
+    font-size: 0.75rem;
+    color: var(--ur-text-muted);
+    font-weight: 500;
+}
+
+/* ── Company Profile Card ── */
+.sp-profile-card {
+    background-color: var(--ur-white);
+    border: 1px solid var(--ur-cream-dark);
+    border-radius: 8px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sp-profile-title {
+    font-family: var(--font-en);
+    color: var(--ur-green);
+    font-size: 1.4rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--ur-cream);
+    padding-bottom: 12px;
+}
+
+.sp-profile-text {
+    color: var(--ur-text);
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.sp-profile-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    border-top: 1px solid var(--ur-cream);
+    padding-top: 24px;
+}
+
+.sp-profile-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sp-profile-meta-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ur-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sp-profile-meta-value {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--ur-text);
+    font-weight: 600;
+}
+
+/* Geo & Customer Concentration rows */
+.sp-geo-row, .sp-cust-row {
+    border-top: 1px solid var(--ur-cream);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.sp-geo-label, .sp-cust-label {
+    font-weight: 600;
+    color: var(--ur-text-secondary);
+}
+
+.sp-geo-value, .sp-cust-value {
+    font-family: var(--font-mono);
+    color: var(--ur-green-light);
+    font-weight: 600;
+}
+
+/* ── Hero Metric Cards ── */
+.sp-hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.sp-hero-card {
+    background-color: var(--ur-white);
+    border: 1px solid var(--ur-cream-dark);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.sp-hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background-color: var(--ur-teal);
+}
+
+.sp-hero-card.sp-negative::before {
+    background-color: #C0392B;
+}
+
+.sp-hero-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ur-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sp-hero-value {
+    font-family: var(--font-mono);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ur-teal);
+    line-height: 1.1;
+    margin: 4px 0;
+    direction: ltr;
+    display: inline-block;
+}
+
+.sp-hero-card.sp-negative .sp-hero-value {
+    color: #C0392B;
+}
+
+.sp-hero-sub {
+    font-size: 0.8rem;
+    color: var(--ur-text-secondary);
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+/* ── The Story Section ── */
+.sp-story-card {
+    background-color: var(--ur-white);
+    border: 1px solid var(--ur-cream-dark);
+    border-radius: 8px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-left: 4px solid var(--ur-teal);
+}
+
+.sp-story-title {
+    font-family: var(--font-en);
+    color: var(--ur-green);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.sp-story-text {
+    color: var(--ur-green-dark);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.sp-story-source {
+    align-self: flex-end;
+    font-size: 0.8rem;
+    color: var(--ur-text-muted);
+    font-weight: 500;
+}
+
+/* ── Metrics Sections ── */
+.sp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sp-section-title {
+    font-family: var(--font-en);
+    color: var(--ur-green);
+    font-size: 1.4rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--ur-cream-dark);
+    padding-bottom: 8px;
+}
+
+.sp-metrics-list {
+    background-color: var(--ur-white);
+    border: 1px solid var(--ur-cream-dark);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sp-metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--ur-cream);
+}
+
+.sp-metric-row:last-child {
+    border-bottom: none;
+}
+
+.sp-metric-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sp-metric-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ur-text);
+}
+
+.sp-metric-sublabel {
+    font-size: 0.75rem;
+    color: var(--ur-text-muted);
+    font-weight: 500;
+}
+
+.sp-metric-value {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ur-green);
+    direction: ltr;
+    display: inline-block;
+}
+
+/* ── Context Narrative Cards ── */
+.sp-context-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.sp-context-card {
+    background-color: var(--ur-white);
+    border: 1px solid var(--ur-cream-dark);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sp-context-title {
+    font-family: var(--font-en);
+    color: var(--ur-green);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.sp-context-text {
+    color: var(--ur-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ── Related Research Article Link ── */
+.sp-article-card {
+    background: linear-gradient(135deg, var(--ur-white) 0%, var(--ur-cream) 100%);
+    border: 1px solid var(--ur-sand-light);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    position: relative;
+    text-decoration: none;
+}
+
+.sp-article-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--ur-sand);
+}
+
+.sp-article-tag {
+    background-color: var(--ur-sand);
+    color: var(--ur-white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.sp-article-title {
+    font-family: var(--font-en);
+    color: var(--ur-green);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 4px 0;
+}
+
+.sp-article-note {
+    font-size: 0.9rem;
+    color: var(--ur-sand-dark);
+    font-weight: 600;
+}
+
+/* ── CTA Box ── */
+.sp-cta-box {
+    background-color: var(--ur-green);
+    color: var(--ur-white);
+    border-radius: 12px;
+    padding: 48px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.sp-cta-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ur-teal), var(--ur-sand));
+}
+
+.sp-cta-heading {
+    font-family: var(--font-en);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ur-white);
+    line-height: 1.2;
+}
+
+.sp-cta-text {
+    font-size: 1.05rem;
+    color: var(--ur-cream);
+    max-width: 600px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.sp-cta-button {
+    background-color: var(--ur-teal);
+    color: var(--ur-white);
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    box-shadow: 0 4px 14px rgba(10, 186, 181, 0.4);
+    display: inline-block;
+}
+
+.sp-cta-button:hover {
+    background-color: var(--ur-teal-light);
+    transform: translateY(-1px);
+}
+
+.sp-cta-note {
+    font-size: 0.85rem;
+    color: var(--ur-cream-dark);
+    opacity: 0.8;
+}
+
+/* ── Disclaimer ── */
+.sp-disclaimer {
+    font-size: 0.8rem;
+    color: var(--ur-text-muted);
+    text-align: center;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--ur-cream-dark);
+    padding-top: 24px;
+}
+
+/* ── Utility ── */
+.sp-positive {
+    color: var(--ur-teal) !important;
+}
+
+.sp-negative {
+    color: #C0392B !important;
+}
+
+.sp-muted {
+    color: var(--ur-text-muted);
+}
+
+.sp-mono {
+    font-family: var(--font-mono) !important;
+}
+
+.sp-hidden {
+    display: none !important;
+}
+
+/* ── Language Switcher specific ── */
+.sp-lang-toggle {
+    background: none;
+    border: 1px solid var(--ur-cream-dark);
+    color: var(--ur-text);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out);
+}
+
+.sp-lang-toggle:hover {
+    border-color: var(--ur-green-light);
+    background-color: var(--ur-cream-dark);
+}
+
+/* ── RTL Overrides ── */
+[data-lang="ar"] .sp-wrapper,
+[data-lang="ar"] .sp-header,
+[data-lang="ar"] .sp-profile-card,
+[data-lang="ar"] .sp-section-title,
+[data-lang="ar"] .sp-metric-row,
+[data-lang="ar"] .sp-story-card,
+[data-lang="ar"] .sp-context-card,
+[data-lang="ar"] .sp-cta-box,
+[data-lang="ar"] .sp-article-card {
+    font-family: var(--font-ar);
+}
+
+[data-lang="ar"] .sp-header-left {
+    align-items: flex-start; /* in RTL, flex-start is the right side */
+    text-align: right;
+}
+
+[data-lang="ar"] .sp-price-block {
+    text-align: left;
+    align-items: flex-end; /* in RTL, flex-end is the left side */
+}
+
+[data-lang="ar"] .sp-metric-left {
+    text-align: right; /* force all metric labels/sublabels to right-align */
+}
+
+[data-lang="ar"] .sp-glance-card {
+    text-align: right; /* align all at-a-glance card texts to the right */
+}
+
+[data-lang="ar"] .sp-profile-card {
+    text-align: right;
+}
+
+[data-lang="ar"] .sp-profile-meta-item {
+    text-align: right;
+}
+
+[data-lang="ar"] .sp-story-card {
+    border-left: none;
+    border-right: 4px solid var(--ur-teal);
+    text-align: right;
+}
+
+[data-lang="ar"] .sp-hero-card {
+    text-align: right;
+}
+
+[data-lang="ar"] .sp-hero-card::before {
+    left: auto;
+    right: 0;
+}
+
+[data-lang="ar"] .sp-context-card {
+    text-align: right;
+}
+
+[data-lang="ar"] .sp-article-card {
+    align-items: flex-start; /* in RTL, flex-start is the right side */
+    text-align: right;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .sp-wrapper {
+        padding-top: 110px;
+        gap: 24px;
+    }
+    
+    .sp-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+    
+    [data-lang="ar"] .sp-header {
+        flex-direction: column;
+    }
+    
+    .sp-price-block {
+        text-align: left;
+        align-items: flex-start;
+        border-top: 1px dashed var(--ur-cream-dark);
+        padding-top: 16px;
+    }
+    
+    [data-lang="ar"] .sp-price-block {
+        text-align: right;
+        align-items: flex-start; /* in RTL, flex-start is the right side */
+    }
+    
+    .sp-glance-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .sp-profile-meta {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .sp-context-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sp-glance-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sp-profile-card {
+        padding: 20px;
+    }
+    
+    .sp-profile-meta {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .sp-hero-metrics {
+        grid-template-columns: 1fr;
+    }
+    
+    .sp-story-card {
+        padding: 20px;
+    }
+    
+    .sp-metric-row {
+        padding: 12px 16px;
+    }
+    
+    .sp-cta-box {
+        padding: 32px 20px;
+    }
+    
+    .sp-cta-heading {
+        font-size: 1.4rem;
+    }
+}
+ 
+/* ── Governance Section ── */
+.sp-gov-section {
+    margin-top: 8px;
+}
+
+.sp-gov-summary {
+    font-size: 0.95rem;
+    color: var(--ur-text-secondary);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.sp-gov-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sp-gov-card {
+    background-color: var(--ur-white);
+    border: 1px solid var(--ur-cream-dark);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    border-left: 4px solid var(--ur-sand);
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.sp-gov-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.sp-gov-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.sp-gov-badge {
+    background-color: var(--ur-cream-dark);
+    color: var(--ur-sand-dark);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+}
+
+.sp-gov-category {
+    color: var(--ur-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sp-gov-card-title {
+    color: var(--ur-green-dark);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sp-gov-card-desc {
+    color: var(--ur-text);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.sp-gov-mitigation {
+    background-color: var(--ur-cream);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: var(--ur-green-dark);
+    line-height: 1.5;
+    border-left: 2px solid var(--ur-teal);
+}
+
+.sp-gov-cta-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.sp-gov-more-btn {
+    background-color: var(--ur-white);
+    border: 1.5px solid var(--ur-sand);
+    color: var(--ur-sand-dark);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s var(--ease-out);
+    display: inline-block;
+    text-align: center;
+}
+
+.sp-gov-more-btn:hover {
+    background-color: var(--ur-sand);
+    color: var(--ur-white);
+    transform: translateY(-1px);
+}
+
+/* RTL Overrides for Governance */
+[data-lang="ar"] .sp-gov-card {
+    border-left: none;
+    border-right: 4px solid var(--ur-sand);
+    text-align: right;
+}
+
+[data-lang="ar"] .sp-gov-mitigation {
+    border-left: none;
+    border-right: 2px solid var(--ur-teal);
+    text-align: right;
+}
+
+/* ── Peer Companies Grid ── */
+.sp-peers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.sp-peer-card {
+    background-color: var(--ur-white);
+    border: 1px solid var(--ur-cream-dark);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.sp-peer-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--ur-green-light);
+}
+
+.sp-peer-ticker {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ur-teal);
+}
+
+.sp-peer-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ur-green);
+    line-height: 1.3;
+}
+
+.sp-peer-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--ur-text-muted);
+    font-weight: 500;
+    margin-top: auto;
+}
+
+[data-lang="ar"] .sp-peer-card {
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .sp-peers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .sp-peers-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
