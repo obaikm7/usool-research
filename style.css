@@ -1366,6 +1366,14 @@ body.compact .nav-item {
     content: " ▴ less";
 }
 
+html[lang="ar"] .context-box::after {
+    content: " ▾ المزيد";
+}
+
+html[lang="ar"] .context-box.expanded::after {
+    content: " ▴ أقل";
+}
+
 /* =========================================
    GOVERNANCE TAB
    ========================================= */

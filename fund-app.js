@@ -518,7 +518,7 @@ function renderPerformanceTab() {
             if (r.value != null && r.peer != null) {
                 relFmt = formatReturn(r.value - r.peer);
             }
-            return `<tr><td><span dir="ltr">${r.label}</span></td><td>${formatted}</td><td>${relFmt}</td></tr>`;
+            return `<tr><td><span dir="auto">${r.label}</span></td><td>${formatted}</td><td>${relFmt}</td></tr>`;
         }).join('');
     } else {
         tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">No performance data</td></tr>';
