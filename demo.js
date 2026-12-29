@@ -11,7 +11,7 @@
         const days = { '3M': 90, '1Y': 365, '3Y': 1095 }[period]; if (!days) return rows;
         const from = new Date(LAST - days * 864e5).toISOString().slice(0, 10); return rows.filter(r => r.date >= from);
     };
-    async function serve(path, q) {
+    async function serve(path, q, body) {
         let m;
         if (path === '/companies/search') {
             let rows = await read('search'); const text = (q.get('q') || '').toLowerCase();
@@ -20,6 +20,7 @@
             return q.get('lite') === 'true' ? rows.slice(0, 25) : rows;
         }
         if (/watchlist/.test(path)) return { in_watchlist: false };
+        if (path === '/portfolio/analyze') return window.analyzeBasket(body, read);
         if (path === '/homepage/prices') return read('homepage_prices_' + (q.get('period') || '3M'));
         if (path === '/public/valuation-snapshot') return read('snapshot_' + file(q.get('sector') || ''));
         if ((m = path.match(/^\/industry\/([^/]+)\/prices$/))) return read('industry_' + file(decodeURIComponent(m[1])) + '_prices_' + (q.get('period') || '3M'));
@@ -33,7 +34,10 @@
     window.fetch = async function (url, options) {
         const u = new URL(typeof url === 'string' ? url : url.url, location.href), k = u.pathname.indexOf('/api/');
         if (k < 0) return real(url, options);
-        try { return answer(await serve(u.pathname.slice(k + 4), u.searchParams)); } catch (e) { return answer({ detail: 'Not in this copy' }, 404); }
+        try {
+            const out = await serve(u.pathname.slice(k + 4), u.searchParams, options && options.body ? JSON.parse(options.body) : null);
+            return out && out.error ? answer({ detail: out.error }, 400) : answer(out);
+        } catch (e) { return answer({ detail: 'Not in this copy' }, 404); }
     };
     window.apiFetch = (url, options) => window.fetch(url, options);
 
@@ -50,7 +54,7 @@
 
     const style = document.createElement('style');
     style.textContent = `html, body { overflow-x: clip; } .skip-link:not(:focus), .skip-to-content:not(:focus) { left: 0 !important; clip-path: inset(50%) !important; }
-      .demo-hide, #update-banner, #follow-btn, .follow-btn, #whats-changed, .whats-changed, .whats-changed-card, a[href="watchlist.html"], a[href="portfolio.html"], a[href="settings.html"], a[href*="login.html"], a[href="terms.html"], .pf-contact, .nav-stale-flag, #whats-changed-card, .gov-category-tag, .gov-agency-badge, [data-col="governance_score"], [data-i18n="gov_score"], td.gov-score, td.gov-low, td.gov-medium, td.gov-high { display: none !important; }
+      .demo-hide, #update-banner, #follow-btn, .follow-btn, #whats-changed, .whats-changed, .whats-changed-card, a[href="watchlist.html"], a[href="settings.html"], a[href*="login.html"], a[href="terms.html"], .pf-contact, .nav-stale-flag, #whats-changed-card, .gov-category-tag, .gov-agency-badge, [data-col="governance_score"], [data-i18n="gov_score"], td.gov-score, td.gov-low, td.gov-medium, td.gov-high { display: none !important; }
       #demo-gate { position: fixed; inset: 0; z-index: 99999; background: #f5f5f0; display: flex; align-items: center; justify-content: center; font-family: Montserrat, 'Noto Kufi Arabic', sans-serif; }
       #demo-gate form { background: #fff; border: 1px solid #e3e3da; border-radius: 14px; padding: 34px 30px; width: min(360px, 86vw); text-align: center; box-shadow: 0 8px 30px rgba(38,70,57,.08); }
       #demo-gate h1 { font-size: 22px; color: #264a3b; margin: 12px 0 6px; } #demo-gate p { font-size: 14px; color: #5b6660; margin: 0 0 18px; line-height: 1.5; }

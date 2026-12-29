@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="demo.js"></script>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Portfolio Lab | Usool Research</title>
+    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="libs/chart.umd.js" defer></script>
+    <style>
+        body {
+            visibility: hidden;
+        }
+
+        /* Asset Toggle (Stocks / Funds) */
+        .asset-toggle {
+            display: flex;
+            gap: 0;
+            margin: 12px 16px 8px;
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            padding: 3px;
+            border: 1px solid var(--border);
+        }
+
+        .asset-toggle-btn {
+            flex: 1;
+            padding: 7px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .asset-toggle-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .asset-toggle-btn:hover:not(.active) {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        /* ── Portfolio Lab ── */
+        .pl-header {
+            margin-bottom: 24px;
+        }
+
+        .pl-header h1 {
+            font-size: 24px;
+            color: var(--text-primary);
+            margin: 0 0 8px 0;
+        }
+
+        .pl-header p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin: 0;
+            max-width: 760px;
+            line-height: 1.6;
+        }
+
+        .pl-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .pl-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 4px 0;
+        }
+
+        .pl-card-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0 0 16px 0;
+            line-height: 1.5;
+        }
+
+        .pl-section-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 16px 0 8px 0;
+        }
+
+        /* Starter chips + actions */
+        .pl-starters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .pl-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+
+        .pl-chip:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .pl-chip.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .pl-chip.primary:hover {
+            opacity: 0.9;
+            color: #fff;
+        }
+
+        .pl-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-style: italic;
+            margin: 4px 0 0 0;
+        }
+
+        /* Search + autocomplete */
+        .pl-search-wrap {
+            position: relative;
+            max-width: 460px;
+        }
+
+        .pl-search-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .pl-search-input:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .pl-autocomplete {
+            position: absolute;
+            top: calc(100% + 4px);
+            inset-inline-start: 0;
+            inset-inline-end: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+            max-height: 280px;
+            overflow-y: auto;
+            z-index: 50;
+            display: none;
+        }
+
+        .pl-autocomplete.open {
+            display: block;
+        }
+
+        .pl-ac-item {
+            padding: 9px 14px;
+            font-size: 13px;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .pl-ac-item:last-child {
+            border-bottom: none;
+        }
+
+        .pl-ac-item:hover,
+        .pl-ac-item.active {
+            background: var(--bg-secondary);
+        }
+
+        .pl-ac-item .ac-ticker {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .pl-ac-item .ac-name {
+            color: var(--text-secondary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .pl-ac-empty {
+            padding: 10px 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Basket tray */
+        .pl-basket-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 18px 0 10px 0;
+        }
+
+        .pl-basket-count {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .pl-basket-count b {
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .pl-clear-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .pl-clear-btn:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .pl-tray {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 40px;
+            padding: 10px;
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+        }
+
+        .pl-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px 6px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-primary);
+        }
+
+        .pl-tag .tag-ticker {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .pl-tag .tag-remove {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1;
+            padding: 0 2px;
+        }
+
+        .pl-tag .tag-remove:hover {
+            color: var(--danger);
+        }
+
+        .pl-tray-empty {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+            align-self: center;
+        }
+
+        /* Controls row */
+        .pl-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 20px;
+            align-items: flex-end;
+        }
+
+        .pl-control {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pl-control-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .pl-segmented {
+            display: inline-flex;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3px;
+        }
+
+        .pl-seg-btn {
+            border: none;
+            background: transparent;
+            padding: 7px 13px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+
+        .pl-seg-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .pl-select,
+        .pl-number {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .pl-number {
+            width: 130px;
+            font-family: 'JetBrains Mono', monospace;
+            direction: ltr;
+        }
+
+        .pl-analyze-btn {
+            padding: 11px 28px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: opacity 0.2s;
+        }
+
+        .pl-analyze-btn:hover {
+            opacity: 0.9;
+        }
+
+        .pl-analyze-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .pl-inline-msg {
+            font-size: 12px;
+            color: var(--danger);
+            margin-top: 10px;
+            min-height: 16px;
+        }
+
+        /* Compliance ribbon */
+        .pl-ribbon {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-inline-start: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .pl-ribbon .ribbon-icon {
+            flex-shrink: 0;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* Results scaffolding */
+        #pl-results {
+            display: none;
+        }
+
+        .pl-results-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .pl-results-head h2 {
+            font-size: 20px;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .pl-view-toggle {
+            display: inline-flex;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3px;
+        }
+
+        .pl-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 18px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .pl-meta-row .meta-k {
+            color: var(--text-muted);
+        }
+
+        .pl-meta-row .meta-v {
+            font-weight: 600;
+            color: var(--text-primary);
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Planner cards */
+        .pl-planner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .pl-planner-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .pl-planner-card .pc-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .pl-planner-card .pc-value {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 8px 0 2px 0;
+            font-family: 'JetBrains Mono', monospace;
+            direction: ltr;
+        }
+
+        .pl-planner-card .pc-bench {
+            font-size: 12px;
+            color: var(--text-secondary);
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .pl-planner-card .pc-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        /* Analyst metric grid */
+        .pl-metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .pl-metric {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .pl-metric .m-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .pl-metric .m-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            direction: ltr;
+        }
+
+        .pl-metric .m-bench {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            direction: ltr;
+        }
+
+        .positive { color: var(--success); }
+        .negative { color: var(--danger); }
+
+        /* Chart cards */
+        .pl-chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .pl-chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pl-chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .pl-chart-card .cc-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 2px 0;
+        }
+
+        .pl-chart-card .cc-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin: 0 0 14px 0;
+        }
+
+        .pl-canvas-wrap {
+            position: relative;
+            height: 260px;
+        }
+
+        /* Correlation heatmap */
+        .pl-heatmap {
+            overflow-x: auto;
+        }
+
+        .pl-heatmap table {
+            border-collapse: collapse;
+            font-size: 11px;
+            margin: 0 auto;
+        }
+
+        .pl-heatmap th {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 4px 6px;
+            white-space: nowrap;
+        }
+
+        .pl-heatmap th.corner {
+            background: transparent;
+        }
+
+        .pl-heatmap td {
+            width: 34px;
+            height: 30px;
+            text-align: center;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            border: 1px solid var(--bg-card);
+            direction: ltr;
+        }
+
+        /* Arabic font override for RTL */
+        [lang="ar"] .pl-header,
+        [lang="ar"] .pl-card,
+        [lang="ar"] .pl-chip,
+        [lang="ar"] .pl-tag,
+        [lang="ar"] .pl-seg-btn,
+        [lang="ar"] .pl-planner-card,
+        [lang="ar"] .pl-metric,
+        [lang="ar"] .pl-chart-card,
+        [lang="ar"] .pl-ribbon {
+            font-family: var(--font-arabic);
+        }
+
+        /* Numbers stay LTR even in RTL */
+        [lang="ar"] .pc-value,
+        [lang="ar"] .m-value,
+        [lang="ar"] .pl-number,
+        [lang="ar"] .pl-heatmap td {
+            direction: ltr;
+        }
+    </style>
+    <style>.pl-chart-card { min-width: 0; } .pl-heatmap { overflow-x: auto; } [lang="ar"] .pc-bench, [lang="ar"] .m-bench { direction: rtl !important; unicode-bidi: isolate; }</style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Skip to content</a>
+
+    <!-- SIDEBAR OVERLAY (for mobile) -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="homepage.html" class="brand">
+            <img src="assets/logo-icon.svg" alt="" style="height: 24px; width: auto;"> <span
+                data-i18n="sidebar_brand">Usool Research</span>
+        </a>
+
+        <!-- STOCKS / FUNDS TOGGLE -->
+        <div class="asset-toggle">
+            <a href="homepage.html" class="asset-toggle-btn active" data-i18n="stocks">Stocks</a>
+            <a href="homepage.html?view=funds" class="asset-toggle-btn" data-i18n="funds">Funds</a>
+        </div>
+
+        <div class="sidebar-header">
+            <!-- Search Section -->
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="search">Search</div>
+                <input type="text" class="sidebar-search" data-i18n-placeholder="search_stocks"
+                    placeholder="Ticker or company...">
+                <a href="homepage.html" class="nav-item"
+                    style="margin-top: 8px; font-weight: 600; color: var(--accent);" data-i18n="market_overview">
+                    Market Overview</a>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="market_universe">Market Universe</div>
+                <div id="company-list">
+                    <div class="nav-item">Loading universe...</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="nav-section">
+                <div class="nav-header" data-i18n="tools">Tools</div>
+                <a href="portfolio.html" class="nav-item active" data-i18n="portfolio_lab">Portfolio Lab</a>
+                <a href="tools/index.html" class="nav-item" data-i18n="tools_hub">Tools Hub</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- RIGHT AREA -->
+    <div class="main-area">
+        <!-- TOP NAVBAR -->
+        <header class="top-header">
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content-scroll" id="main-content" role="main" tabindex="-1">
+            <div class="dashboard-container">
+
+                <div class="pl-header">
+                    <h1 data-i18n="pl_title">Portfolio Lab</h1>
+                    <p data-i18n="pl_subtitle">Assemble a basket of Tadawul-listed names and review its descriptive
+                        historical risk profile against the market.</p>
+                </div>
+
+                <!-- COMPLIANCE RIBBON (also restated from API response after analyze) -->
+                <div class="pl-ribbon" id="pl-compliance-ribbon">
+                    <span class="ribbon-icon">i</span>
+                    <span data-i18n="pl_not_advice" id="pl-compliance-text">Descriptive historical risk, not investment advice.</span>
+                </div>
+
+                <!-- ── BUILD / SELECTION ── -->
+                <div class="pl-card">
+                    <div class="pl-card-title" data-i18n="pl_build_heading">Build a basket</div>
+                    <div class="pl-card-sub" data-i18n="pl_build_sub">Start from a sector, then add or remove names. Weighting is applied automatically.</div>
+
+                    <!-- Starters -->
+                    <div class="pl-section-label" data-i18n="pl_starters_label">Starting points</div>
+                    <div class="pl-starters">
+                        <select class="pl-select" id="pl-sector-starter">
+                            <option value="" data-i18n="pl_select_sector">Choose a sector</option>
+                        </select>
+                        <button class="pl-chip" id="pl-starter-large" type="button">
+                            <span data-i18n="pl_starter_blue">Large-cap sample</span>
+                        </button>
+                    </div>
+                    <p class="pl-note" data-i18n="pl_starters_note">Convenience starting points you can edit. These are
+                        not recommendations or rankings.</p>
+
+                    <!-- Search + add -->
+                    <div class="pl-section-label" data-i18n="pl_search_placeholder" style="margin-top:18px;">Add a
+                        company by name or ticker…</div>
+                    <div class="pl-search-wrap">
+                        <input type="text" class="pl-search-input" id="pl-search" autocomplete="off"
+                            data-i18n-placeholder="pl_search_placeholder" placeholder="Add a company by name or ticker…">
+                        <div class="pl-autocomplete" id="pl-autocomplete"></div>
+                    </div>
+
+                    <!-- Basket tray -->
+                    <div class="pl-basket-head">
+                        <div class="pl-basket-count">
+                            <span data-i18n="pl_basket">Basket</span>:
+                            <b id="pl-basket-count">0</b>
+                            <span data-i18n="pl_holdings_count">names</span>
+                        </div>
+                        <button class="pl-clear-btn" id="pl-clear-basket" type="button"
+                            data-i18n="pl_clear_basket">Clear</button>
+                    </div>
+                    <div class="pl-tray" id="pl-tray">
+                        <span class="pl-tray-empty" data-i18n="pl_basket_empty">No names added yet. Add companies above
+                            or choose a sector.</span>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="pl-controls">
+                        <div class="pl-control">
+                            <span class="pl-control-label" data-i18n="pl_weighting">Weighting</span>
+                            <div class="pl-segmented" id="pl-weighting">
+                                <button class="pl-seg-btn active" data-weighting="equal"
+                                    data-i18n="pl_weighting_equal">Equal</button>
+                                <button class="pl-seg-btn" data-weighting="cap"
+                                    data-i18n="pl_weighting_cap">Cap-weighted</button>
+                                <button class="pl-seg-btn" data-weighting="invvol"
+                                    data-i18n="pl_weighting_invvol">Inverse volatility</button>
+                            </div>
+                        </div>
+                        <div class="pl-control">
+                            <span class="pl-control-label" data-i18n="pl_window">Window</span>
+                            <div class="pl-segmented" id="pl-window">
+                                <button class="pl-seg-btn active" data-window="max"
+                                    data-i18n="pl_window_max">Max</button>
+                                <button class="pl-seg-btn" data-window="5y" data-i18n="pl_window_5y">5Y</button>
+                                <button class="pl-seg-btn" data-window="3y" data-i18n="pl_window_3y">3Y</button>
+                                <button class="pl-seg-btn" data-window="1y" data-i18n="pl_window_1y">1Y</button>
+                            </div>
+                        </div>
+                        <div class="pl-control">
+                            <span class="pl-control-label" data-i18n="pl_scale_amount">Starting amount (SAR)</span>
+                            <input type="number" class="pl-number" id="pl-scale-amount" value="100000" min="1000"
+                                step="1000">
+                        </div>
+                        <div class="pl-control">
+                            <button class="pl-analyze-btn" id="pl-analyze-btn" type="button"
+                                data-i18n="pl_analyze">Analyze basket</button>
+                        </div>
+                    </div>
+                    <div class="pl-inline-msg" id="pl-inline-msg"></div>
+                </div>
+
+                <!-- ── RESULTS ── -->
+                <div id="pl-results">
+
+                    <div class="pl-results-head">
+                        <h2 data-i18n="pl_results_heading">Risk dashboard</h2>
+                        <div class="pl-view-toggle" id="pl-view-toggle">
+                            <button class="pl-seg-btn active" data-view="planner"
+                                data-i18n="pl_view_planner">Planner view</button>
+                            <button class="pl-seg-btn" data-view="analyst"
+                                data-i18n="pl_view_analyst">Analyst view</button>
+                        </div>
+                    </div>
+
+                    <!-- Persistent survivorship banner -->
+                    <div class="pl-ribbon" id="pl-survivorship">
+                        <span class="ribbon-icon">!</span>
+                        <span data-i18n="pl_survivorship_banner">Computed on currently-listed names only. Past behaviour
+                            is descriptive and is not a prediction of future results.</span>
+                    </div>
+
+                    <!-- Effective window / counts / missing -->
+                    <div class="pl-meta-row" id="pl-meta-row"></div>
+
+                    <!-- PLANNER VIEW -->
+                    <div id="pl-planner-view">
+                        <div class="pl-planner-grid" id="pl-planner-grid"></div>
+                    </div>
+
+                    <!-- ANALYST VIEW -->
+                    <div id="pl-analyst-view" style="display:none;">
+                        <div class="pl-metric-grid" id="pl-metric-grid"></div>
+                    </div>
+
+                    <!-- Charts: growth + drawdown -->
+                    <div class="pl-chart-grid">
+                        <div class="pl-chart-card">
+                            <div class="cc-title" data-i18n="pl_growth_chart_title">Growth of starting amount</div>
+                            <div class="cc-sub" data-i18n="pl_growth_chart_sub">Where a starting balance would have
+                                ended, based on currently-listed names.</div>
+                            <div class="pl-canvas-wrap"><canvas id="pl-growth-chart"></canvas></div>
+                        </div>
+                        <div class="pl-chart-card">
+                            <div class="cc-title" data-i18n="pl_drawdown_chart_title">Drawdown (underwater)</div>
+                            <div class="cc-sub" data-i18n="pl_drawdown_chart_sub">Decline from the prior peak, over time.
+                            </div>
+                            <div class="pl-canvas-wrap"><canvas id="pl-drawdown-chart"></canvas></div>
+                        </div>
+                    </div>
+
+                    <!-- Charts: composition + correlation -->
+                    <div class="pl-chart-grid">
+                        <div class="pl-chart-card">
+                            <div class="cc-title" data-i18n="pl_composition_title">Composition</div>
+                            <div class="cc-sub" data-i18n="pl_composition_sub">Applied weights by holding.</div>
+                            <div class="pl-canvas-wrap"><canvas id="pl-composition-chart"></canvas></div>
+                            <div id="pl-sector-mix"></div>
+                        </div>
+                        <div class="pl-chart-card">
+                            <div class="cc-title" data-i18n="pl_correlation_title">Correlation</div>
+                            <div class="cc-sub" data-i18n="pl_correlation_sub">How closely the daily returns of the
+                                holdings moved together.</div>
+                            <div class="pl-heatmap" id="pl-heatmap"></div>
+                        </div>
+                    </div>
+
+                    <!-- Quality fingerprint -->
+                    <div class="pl-chart-card" style="margin-bottom:20px;">
+                        <div class="cc-title" data-i18n="pl_quality_title">Quality fingerprint</div>
+                        <div class="cc-sub" data-i18n="pl_quality_sub">Average descriptive profile of the holdings,
+                            relative to sector peers.</div>
+                        <div id="pl-quality"></div>
+                    </div>
+
+                    <!-- Disclaimer from API -->
+                    <div class="pl-ribbon" id="pl-disclaimer" style="border-inline-start-color:var(--text-muted);">
+                        <span class="ribbon-icon" style="color:var(--text-muted);">§</span>
+                        <span id="pl-disclaimer-text"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <p>
+                    <span data-i18n="footer_contact">Contact Us</span>: 
+                </p>
+                <p style="margin-top: 8px;" class="site-footer-socials">
+            
+            <span class="footer-separator">|</span>
+            
+        </p>
+                <p>
+                    <span data-i18n="footer_disclaimer">For informational purposes only. Not investment advice.</span>
+                    <span class="footer-separator">|</span>
+                    <a href="terms.html" data-i18n="footer_terms_link">Terms of Service</a>
+                </p>
+            </footer>
+        </div>
+    </div>
+    
+    <script src="upgrade-modal.js?v=3"></script>
+    <script>
+        // Pro gate — identical pattern to screener.html
+        document.addEventListener('DOMContentLoaded', async () => {
+            const isPro = await requirePro(false);
+            if (!isPro) {
+                const container = document.querySelector('.dashboard-container');
+                if (container) showUpgradeWall(container);
+                document.body.style.visibility = 'visible';
+                return;
+            }
+            document.body.style.visibility = 'visible';
+        });
+    </script>
+    <script src="i18n.js?v=14"></script>
+    <script src="responsive.js?v=3"></script>
+    <script src="portfolio-engine.js"></script>
+    <script src="portfolio.js?v=2"></script>
+</body>
+
+</html>

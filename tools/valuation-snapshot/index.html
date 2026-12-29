@@ -33,8 +33,7 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/logo-icon.svg">
 
     <!-- Chart.js CDN (Matches Homepage) -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="../../libs/chart.umd.js" defer></script>
     <!-- Supabase + Auth Scripts -->
     
     <script src="../../upgrade-modal.js?v=3"></script>
@@ -503,7 +502,7 @@
             <a href="../../homepage.html" class="nav-link" data-i18n="nav_companies">Companies</a>
             <a href="../../homepage.html?view=funds" class="nav-link" data-i18n="nav_funds">Funds</a>
             
-            <a href="../../tools/valuation-snapshot/index.html" class="nav-link" data-i18n="nav_tools">Tools</a>
+            <a href="../../tools/index.html" class="nav-link" data-i18n="nav_tools">Tools</a>
             
         </div>
         <div class="nav-actions">
@@ -526,7 +525,7 @@
 
         <!-- HERO SECTION -->
         <section class="vs-hero">
-            <h1 class="vs-hero-title" id="vs-title">Valuation Snapshot</h1>
+            <h1 class="vs-hero-title" id="vs-title">Valuation Map</h1>
             <p class="vs-hero-subtitle" id="vs-subtitle">Visualize relative pricing, multiples, and fundamental growth
                 metrics across Saudi sectors.</p>
         </section>
@@ -595,7 +594,7 @@
                     <a href="../../homepage.html" data-i18n="nav_companies">Companies</a>
                     <a href="../../homepage.html?view=funds" data-i18n="nav_funds">Funds</a>
                     
-                    <a href="../../tools/valuation-snapshot/index.html" data-i18n="nav_tools">Tools</a>
+                    <a href="../../tools/index.html" data-i18n="nav_tools">Tools</a>
                     
                     
                     
@@ -644,7 +643,7 @@
         const TXT = {
             en: {
                 back_link: "← Home",
-                title: "Valuation Snapshot",
+                title: "Valuation Map",
                 subtitle: "Visualize relative pricing, multiples, and fundamental growth metrics across Saudi sectors.",
                 lbl_sector: "Sector / Industry",
                 lbl_yaxis: "Y-Axis (Expected Driver)",
@@ -673,7 +672,7 @@
             },
             ar: {
                 back_link: "← الرئيسية",
-                title: "نظرة على التقييم",
+                title: "خريطة التقييم",
                 subtitle: "استعرض التسعير النسبي والمضاعفات ومقاييس النمو الأساسي عبر قطاعات السوق السعودي.",
                 lbl_sector: "القطاع / الصناعة",
                 lbl_yaxis: "المحور الصادي (المحرك المتوقع)",
@@ -984,7 +983,7 @@
                             ticks: {
                                 callback: v => {
                                     const isPercentX = activeXAxis === 'fundamental_growth' || activeXAxis === 'cost_of_equity' || activeXAxis === 'roic' || activeXAxis === 'div_yield';
-                                    return isPercentX ? `${v.toFixed(1)}%` : `${v.toFixed(1)}x`;
+                                    return isPercentX ? `\u200e${v.toFixed(1)}%` : `${v.toFixed(1)}x`;
                                 }
                             },
                             grid: { color: 'rgba(128,128,128,0.1)' }
@@ -998,7 +997,7 @@
                             ticks: {
                                 callback: v => {
                                     const isPercentY = activeYAxis === 'fundamental_growth' || activeYAxis === 'cost_of_equity' || activeYAxis === 'roic' || activeYAxis === 'div_yield';
-                                    return isPercentY ? `${v.toFixed(1)}%` : `${v.toFixed(1)}x`;
+                                    return isPercentY ? `\u200e${v.toFixed(1)}%` : `${v.toFixed(1)}x`;
                                 }
                             },
                             grid: { color: 'rgba(128,128,128,0.1)' }
@@ -1042,8 +1041,8 @@
             const canvasRect = event.chart.canvas.getBoundingClientRect();
             const xOffset = isRTL ? -280 : 20;
 
-            tooltipBox.style.left = (event.x + xOffset) + 'px';
-            tooltipBox.style.top = (event.y - 80) + 'px';
+            tooltipBox.style.left = Math.max(8, Math.min(event.x + xOffset, event.chart.width - 268)) + 'px';
+            tooltipBox.style.top = Math.max(8, event.y - 80) + 'px';
             tooltipBox.style.display = 'block';
             tooltipBox.style.opacity = '1';
         }

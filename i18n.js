@@ -662,8 +662,8 @@ const LABELS = {
         pl_window_label: "Window analyzed",
         pl_surviving: "Names included",
         pl_missing: "Excluded (no usable history)",
-        pl_vs_benchmark: "vs Total Market",
-        pl_benchmark_name: "Total Market (TR)",
+        pl_vs_benchmark: "vs TASI",
+        pl_benchmark_name: "TASI",
         pl_portfolio: "Portfolio",
         // Metric labels
         pl_cagr: "Annualized return (CAGR)",
@@ -1382,8 +1382,8 @@ const LABELS = {
         pl_window_label: "الفترة المحلَّلة",
         pl_surviving: "الأسماء المشمولة",
         pl_missing: "المستبعَدة (لا يوجد تاريخ كافٍ)",
-        pl_vs_benchmark: "مقابل السوق الكلي",
-        pl_benchmark_name: "السوق الكلي (عائد إجمالي)",
+        pl_vs_benchmark: "مقابل تاسي",
+        pl_benchmark_name: "تاسي",
         pl_portfolio: "المحفظة",
         // Metric labels
         pl_cagr: "العائد السنوي المركّب",

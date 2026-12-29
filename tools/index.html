@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="../demo.js"></script>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools | Usool Research</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../landing.css?v=1.6"><link rel="icon" type="image/svg+xml" href="../assets/logo-icon.svg">
+    <style>.tool-page{max-width:1080px;margin:0 auto;padding:140px 24px 90px} .tool-page h1{font-size:2.2rem;margin:0 0 10px} .tool-lead{color:#5b6660;font-size:1.05rem;margin:0 0 34px;line-height:1.6}
+    .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px} .tool-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e3e3da;border-radius:14px;padding:24px;text-decoration:none;color:inherit;transition:box-shadow .15s}
+    .tool-card:hover{box-shadow:0 8px 26px rgba(38,70,57,.12)} .tool-card h2{font-size:1.15rem;margin:0 0 8px;color:#264a3b} .tool-card p{margin:0 0 18px;line-height:1.55;color:#4c5650;flex:1} .tool-card span{font-weight:600;color:#264a3b}</style>
+</head>
+<body>
+    <nav class="landing-nav" id="landing-nav">
+        <a href="../homepage.html" class="nav-brand" aria-label="Usool Research"><img src="../assets/logo-ar.svg" alt="Usool Research" class="nav-brand-logo"></a>
+        <div class="nav-primary" id="nav-primary"><a href="../homepage.html" class="nav-link" data-en="Companies" data-ar="الشركات">Companies</a><a href="../homepage.html?view=funds" class="nav-link" data-en="Funds" data-ar="الصناديق">Funds</a><a href="../tools/index.html" class="nav-link" data-en="Tools" data-ar="الأدوات">Tools</a></div>
+        <div class="nav-actions"><a href="#" class="lang-toggle" id="lang-toggle">عربي</a><button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-primary"><span></span><span></span><span></span></button></div>
+    </nav>
+    <main id="main-content" class="tool-page"><h1 data-en="Tools" data-ar="الأدوات">Tools</h1>
+<p class="tool-lead" data-en="Tools for Saudi companies and funds, built on the same clean data as the rest of the site." data-ar="أدوات للشركات والصناديق السعودية، مبنية على البيانات المنقّاة نفسها في بقية الموقع.">Tools for Saudi companies and funds, built on the same clean data as the rest of the site.</p>
+<div class="tool-grid"><a class="tool-card" href="valuation-snapshot/index.html"><h2 data-en="Valuation Map" data-ar="خريطة التقييم">Valuation Map</h2><p data-en="Compare the price of each company with its expected growth, by sector." data-ar="قارن سعر كل شركة بنموها المتوقع، حسب القطاع.">Compare the price of each company with its expected growth, by sector.</p><span data-en="Open →" data-ar="افتح ←">Open →</span></a><a class="tool-card" href="../screener.html"><h2 data-en="Company Screener" data-ar="فرز الشركات">Company Screener</h2><p data-en="Filter the companies by price, growth, quality, dividends and size." data-ar="صفِّ الشركات حسب السعر والنمو والجودة والتوزيعات والحجم.">Filter the companies by price, growth, quality, dividends and size.</p><span data-en="Open →" data-ar="افتح ←">Open →</span></a><a class="tool-card" href="../fund-screener.html"><h2 data-en="Fund Screener" data-ar="فرز الصناديق">Fund Screener</h2><p data-en="Filter the funds by return, risk, size and yearly cost." data-ar="صفِّ الصناديق حسب العائد والمخاطر والحجم والتكلفة السنوية.">Filter the funds by return, risk, size and yearly cost.</p><span data-en="Open →" data-ar="افتح ←">Open →</span></a><a class="tool-card" href="fund-cost-calculator/index.html"><h2 data-en="Fund Cost Calculator" data-ar="حاسبة تكلفة الصناديق">Fund Cost Calculator</h2><p data-en="See what up to three funds cost over the years that you plan to stay." data-ar="اعرف كم تكلّفك ثلاثة صناديق خلال السنوات التي تنوي الاستثمار فيها.">See what up to three funds cost over the years that you plan to stay.</p><span data-en="Open →" data-ar="افتح ←">Open →</span></a><a class="tool-card" href="../portfolio.html"><h2 data-en="Portfolio Lab" data-ar="مختبر المحفظة">Portfolio Lab</h2><p data-en="Build a portfolio and see its past risk against the market." data-ar="كوّن محفظة وشاهد مخاطرها السابقة مقارنة بالسوق.">Build a portfolio and see its past risk against the market.</p><span data-en="Open →" data-ar="افتح ←">Open →</span></a></div></main>
+    <script>
+    function show(lang) { const r = document.documentElement; r.lang = lang; r.dataset.lang = lang; r.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.querySelectorAll('[data-en]').forEach(e => e.textContent = e.dataset[lang]);
+        document.getElementById('lang-toggle').textContent = lang === 'ar' ? 'English' : 'عربي'; document.title = lang === 'ar' ? 'الأدوات | أصول ريسيرش' : 'Tools | Usool Research'; }
+    let now = new URLSearchParams(location.search).get('lang') || localStorage.getItem('usool_lang') || 'en'; show(now);
+    document.getElementById('lang-toggle').addEventListener('click', e => { e.preventDefault(); now = now === 'ar' ? 'en' : 'ar'; localStorage.setItem('usool_lang', now); show(now); });
+    </script>
+</body>
+</html>
