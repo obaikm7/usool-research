@@ -399,9 +399,9 @@ const LABELS = {
 
         // Upgrade Modal
         upgrade_title: "A smarter capital market starts with informed investors",
-        upgrade_desc: "Join the Vision — unlock the powerful stock screener and extend your watchlist beyond 5 companies. Just 25 SAR/month.",
-        upgrade_price: "25",
-        upgrade_currency: "SAR/month",
+        upgrade_desc: "Join the Vision — unlock the powerful stock screener and extend your watchlist beyond 5 companies.",
+        upgrade_price: "",
+        upgrade_currency: "",
         upgrade_trial: "Cancel anytime",
         upgrade_start: "Subscribe Now",
         upgrade_later: "Maybe Later",
@@ -1251,9 +1251,9 @@ const LABELS = {
 
         // Upgrade Modal
         upgrade_title: "تطوير السوق المالي يبدأ من وعي المستثمر",
-        upgrade_desc: "انضم للرؤية — افتح أداة فرز الأسهم المتقدمة ووسّع قائمة المتابعة لأكثر من 5 شركات. فقط 25 ريال شهرياً.",
-        upgrade_price: "25",
-        upgrade_currency: "ريال/شهرياً",
+        upgrade_desc: "انضم للرؤية — افتح أداة فرز الأسهم المتقدمة ووسّع قائمة المتابعة لأكثر من 5 شركات.",
+        upgrade_price: "",
+        upgrade_currency: "",
         upgrade_trial: "إلغاء في أي وقت",
         upgrade_start: "اشترك الآن",
         upgrade_later: "لاحقاً",

@@ -239,8 +239,8 @@ async function initUpgradeBanner() {
     `;
 
     const msgText = isRTL
-        ? 'تطوير السوق المالي يبدأ من وعي المستثمر. انضم للرؤية — ٢٥ ريال شهرياً فقط'
-        : 'A smarter capital market starts with informed investors. Join the Vision — just 25 SAR/month';
+        ? 'تطوير السوق المالي يبدأ من وعي المستثمر.'
+        : 'A smarter capital market starts with informed investors.';
     const btnText = isRTL ? 'اشترك الآن' : 'Go Pro';
 
     banner.innerHTML = `
